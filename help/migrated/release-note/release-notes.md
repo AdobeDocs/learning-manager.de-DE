@@ -7,9 +7,9 @@ exl-id: ae9251b6-5326-42c2-881e-2ab3393d9e17
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: ba51f210cd63e074c009aa167173cfee35a44fe1
+source-git-commit: ef9a0b2025b894d8bf1211ab868d6a8e21426570
 workflow-type: tm+mt
-source-wordcount: '40347'
+source-wordcount: '40424'
 ht-degree: 55%
 ---
 # Versionshinweise zu Adobe Learning Manager
@@ -64,6 +64,10 @@ Der Live Hub unterstützt jetzt Sessions mit bis zu 5.000 Teilnehmern, mehrsprac
 **Model Context Protocol-Server für den Teilnehmerassistenten:** Teilnehmer können über einen Model Context Protocol (MCP)-Server auf den Learning Manager über Tools zugreifen, die sie bereits verwenden, z. B. ChatGPT, Claude und benutzerdefinierte Agenten. Administratoren konfigurieren den Server in der Integrationsadministrator-App. Es bietet Such- und Listenregistrierungen, Lernobjektabrufen, Benutzerprofil abrufen, Fragen zu Lerninhalten beantworten und Funktionen für personalisierte Lernpfade.
 
 [Weitere Informationen](/help/migrated/integration-admin/feature-summary/configure-alm-mcp-server.md)
+
+**LTI-Unterstützung für NRPS:** Adobe Learning Manager liest jetzt benutzerdefinierte Teilnehmerattribute über den optionalen Endpunkt der Names and Role Provisioning Services der Interoperabilität von Lernwerkzeugen. Sie werden auch von der Startanforderung gelesen. Attribute wie Land oder Stadt werden in gruppierbaren Profilfeldern gespeichert. Startparameter benötigen ein erforderliches Präfix, damit Adobe Learning Manager sie erkennt. Einige Lernsysteme, z. B. Moodle, unterstützen diesen Endpunkt nicht. Weitere Informationen finden Sie in der Integrationsdokumentation.
+
+[Weitere Informationen](/help/migrated/integration-admin/feature-summary/lti-support-for-nrps.md)
 
 **Email Builder für Kurse und Instanzen:** Das vollständige Email Builder-Erlebnis ist jetzt für E-Mails auf Kurs- und Instanzebene verfügbar. Administratoren definieren Kontolayouts und Vorlagen, und Autoren passen Kurs- und Instanz-E-Mails an, während sie das Layout und die Formatierung übernehmen. Eine Vorlage wird mit dem nächstgelegenen verfügbaren Layout verknüpft, und Sie können die Verknüpfung einer Vorlage aufheben, um sie unabhängig voneinander zu bearbeiten. Die Einstellungen für **Banner** und **Signatur** wurden von der Registerkarte **Einstellungen**, die entfernt wurde, in **Globales Layout** verschoben. Wenn Email Builder bereits für Ihr Konto aktiviert ist, erhalten Sie diese Änderungen automatisch.
 
