@@ -3,9 +3,9 @@ description: Erfahren Sie, wie Sie die Board-Abonnementeinstellungen und Abonnen
 jcr-language: en_us
 title: API-Änderungen im November 2026
 exl-id: 9b2d3856-810c-4352-bf18-667f698d4d70
-source-git-commit: 4234f3cc3b9d77a7f9d197d2df2160ec62edd6d6
+source-git-commit: 030a9e5a75f26d10140d086ec7f00c293fe68641
 workflow-type: tm+mt
-source-wordcount: '5724'
+source-wordcount: '9743'
 ht-degree: 4%
 ---
 
@@ -2067,4 +2067,641 @@ Ein häufiger Anwendungsfall ist das automatische Einrichten einer Zoom-Verbindu
 5. Rufen Sie `POST /ctr/xtsas/{connectionId}/enable` mit `val` auf `true` oder `false` an, um die Verbindung zu aktivieren oder zu deaktivieren. Rufen Sie dann &quot;`GET /ctr/xtsas`&quot; an und überprüfen Sie das Flag &quot;`enabled`&quot;, um den Status zu bestätigen.
 6. Um die Anmeldeinformationen später zu ändern, wiederholen Sie die Schritte 2 und 3 mit der Verbindungs-ID.
 
+## API-Referenz für die Suche nach öffentlichem Katalog
 
+Verwenden Sie die API für die öffentliche Katalogsuche, um die Lernobjekte, die Sie in Adobe Learning Manager mit dem öffentlichen Katalog veröffentlichen, zu suchen, aufzulisten und zu filtern. Rufen Sie die API in Ihrem benutzerdefinierten oder Headless-Frontend auf, um Katalogseiten, Suchfelder, Filter und Kursverfügbarkeitsanzeigen für Besucher zu erstellen, die nicht angemeldet sind.
+
+Die API gibt nur Lernobjekte zurück, die über den öffentlichen Katalog verfügbar sind.
+
+### Vorbereitung
+
+1. Ein Administrator aktiviert den öffentlichen Katalog und wählt die zu legend Kataloge aus.
+2. Kopieren Sie die **URL des Suchdiensts** aus **Einstellungen** > **Öffentlicher Katalog** > **Datenübermittlung**. Dazu gehören Ihre Umgebung, Konto-ID und UUID.
+3. Fügen Sie die Domänen Ihres Front-Ends **Aufgelistete Domänen zulassen** hinzu. Dies ist erforderlich, wenn Sie Inhalte über Ihr eigenes benutzerdefiniertes oder Headless-Frontend bereitstellen.
+
+#### Basis-URL und Endpunkte
+
+Jeder Endpunkt verwendet die folgende Basis-URL. Kopieren Sie sie aus dem Feld **URL des Suchdiensts**. Baue es nicht von Hand.
+
+[https://{host}/almsearch/api/v1/{env}/{accountId}/{uuid}](https://{host}/almsearch/api/v1/{env}/{accountId}/{uuid})
+
+| **Pfadparameter** | **Typ** | **Beschreibung** |
+|----|----|----|
+| env | Zeichenfolge | Umgebungssegment, z. B. stage1. |
+| accountId | Zeichenfolge | Ihre Adobe Learning Manager-Konto-ID, eine 64-Bit-Ganzzahl, die als Zeichenfolge geschrieben wurde. |
+| uuid | Zeichenfolge | Die Identifizierung, die Anforderungen an Ihr Konto autorisiert. |
+
+Bei Pfaden wird zwischen Groß- und Kleinschreibung unterschieden. Beispielsweise ist Suchfilter klein geschrieben.
+
+| **Methode** | **Pfad** | **Zweck** |
+|----|----|----|
+| POST | /search | Suchen Sie nach Lernobjekten oder listen Sie sie auf. |
+| GET | /filterableData | Rufen Sie die in Ihrem Konto verfügbaren Filterwerte ab. |
+| GET | /learningObjectIds | Listen Sie die IDs öffentlicher Lernobjekte auf. |
+| GET | /loSummary | Rufen Sie Lizenz- und Wartelistendaten für die Instanzen eines Kurses ab. |
+| POST | /kategorien | Erhaltet Kataloge, Empfehlungsrollen und Empfehlungsprodukte. |
+| POST | /searchfilters | Schlagen Sie Namen für Kataloge, Kenntnisse und Tags als Besuchertypen vor. |
+
+Alle erfolgreichen Antworten verwenden HTTP 200. Für eine POST-Anforderung ist ein JSON-Textkörper erforderlich, auch wenn alle Felder optional sind. Senden Sie {} statt keinen Text. GET-Anfragen haben keine Leiche.
+
+### Autorisierung
+
+Die API verwendet kein Trägertoken. Die Konto-ID und UUID in der URL autorisieren jede Anforderung. Wenn die UUID nicht mit der Konfiguration Ihres Kontos übereinstimmt, geben die meisten Endpunkte HTTP 401 zurück.
+
+UUID als Geheimnis behandeln:
+
+* Übertragen Sie die URL nicht an öffentliche Repositorys.
+* Entfernen Sie die UUID aus Protokollen und freigegebenen Beispielen.
+* Wenn Sie die API über den Browsercode aufrufen, kann jeder, der Ihre Seite anzeigt, die URL sehen. Rufen Sie die API auf Ihrem Server auf, wenn Sie die URL privat halten müssen.
+
+Die API definiert keine Antwort auf die Ratenbegrenzung. Ihre Bereitstellung kann zusätzliche Zugriffskontrollen anwenden, z. B. zulässige Domänen.
+
+### Regeln für Anforderungen und Antworten
+
+| **Konvention** | **Details** |
+|----|----|
+| Anforderungsheader | Inhaltstyp senden: Anwendung/JSON auf POST Anfragen. Annehmen senden: Anwendung/JSON auf alle Anfragen. |
+| Antwortcodierung | JSON, UTF-8. |
+| IDs | IDs sind Zeichenfolgen. |
+| Arrays | Sets werden als Arrays mit unterschiedlichen Werten in nicht garantierter Reihenfolge zurückgegeben. |
+| Nullwerte | In den meisten Antworten werden Eigenschaften ausgelassen, die keinen Wert haben. Leere Arrays und Objekte werden im Allgemeinen nicht ausgelassen. |
+| Unbekannte Anfragefelder | Unbekannte Felder der obersten Ebene werden ignoriert. Unbekannte Schlüssel in filters.term, filters.terms und filters.range geben einen Fehler zurück. |
+| Beispiele | Beispiele in dieser Literaturstelle verwenden synthetische Daten. |
+
+Nicht jedes Lernobjekt enthält jedes Feld. Ein Feld in einem Beispiel garantiert nicht, dass jede Antwort dieses Feld enthält.
+
+### Lernobjekte, die die API zurückgibt
+
+`Search`, `learningObjectIds` und die Empfehlungsdaten in `categories` geben nur dann ein Lernobjekt zurück, wenn alle folgenden Werte wahr sind:
+
+* Es handelt sich um einen Kurs, einen Lernpfad, eine Zertifizierung oder eine Arbeitshilfe.
+* Es wird veröffentlicht und ist für die Registrierung geöffnet oder auf andere Weise aktiv.
+* Es gehört zu einem Katalog, der aktiviert und öffentlich ist. Wenn der Standardkatalog aktiviert und öffentlich ist, erfüllen alle Lernobjekte in Ihrem Konto diese Bedingung.
+* Sie ist über **Öffentlicher Katalog** für Ihr Konto verfügbar.
+
+Durch Antworten werden interne Werte an öffentliche Werte Kamera bewogen. Lernpfade werden als learningProgram angezeigt, und alle qualifizierenden Status werden als **Veröffentlicht** angezeigt.
+
+Andere Endpunkte verwenden unterschiedliche Geltungsbereiche, die in ihren Abschnitten beschrieben werden.
+
+### POST /search
+
+Durchsucht öffentliche Lernobjekte. Wenn die Abfrage NULL, ausgelassen oder leer ist, werden die Lernobjekte stattdessen im Endpunkt aufgelistet.
+
+```
+POST {baseUrl}/search?page=0&size=10\
+Content-Type: application/json
+```
+
+#### Abfrageparameter
+
+| **Name** | **Typ** | **Standard** | **Beschreibung** |
+|----|----|----|----|
+| Seite | Ganzzahl | 0 | Null-basierte Seitenzahl. Der Offset ist die Größe der Seite *. |
+| Umfang | Ganzzahl | 10 | Anzahl der Ergebnisse pro Seite. Der Höchstwert beträgt 1000. |
+
+Dieser Endpunkt verwendet einen Offset-Seitenumbruch. Sehr umfangreiche Seiten können aufgrund von Beschränkungen für das Back-End-Ergebnisfenster fehlschlagen.
+
+#### Anforderungstext
+
+| **Feld** | **Typ** | **Erforderlich** | **Beschreibung** |
+|----|----|----|----|
+| Abfrage | Zeichenfolge | Nein | Suchtext. Wenn diese Spalte leer oder nicht angegeben ist, listet der Endpunkt Lernobjekte auf. |
+| Filter | Einspruch | Nein | Anzuwendende Filter Senden Sie {}, um keine Filter zu erhalten. Siehe [Filter](https://word-edit.officeapps.live.com/we/wordeditorframe.aspx?new=1&ui=en-US&rs=en-US&mscc=1&hid=70F851A2-90AA-0001-383D-04A932A38E59&wopisrc=https%3A%2F%2Fadobe.sharepoint.com%2Fsites%2FD-ALP%2F_vti_bin%2Fwopi.ashx%2Ffiles%2Fbdc33f847de7467794be30f88524d995&wdenableroaming=1&jsapi=1&jsapiver=inline&corrid=4f2836e3-4a21-a03e-e084-535bf4331d78&usid=4f2836e3-4a21-a03e-e084-535bf4331d78&newsession=1&sftc=1&uih=sharepointcom&uihit=docaspx-inline&muv=1&ats=PairwiseBroker&cac=1&sams=1&mtf=1&sfp=1&sdp=1&hch=1&hwfh=1&dchat=1&afdflight=63&sc=%7B%22pmo%22%3A%22https%3A%2F%2Fadobe.sharepoint.com%22%2C%22pmshare%22%3Atrue%7D&wdlcid=en-US&ctp=LeastProtected&rct=Normal&csiro=1&wdredirectionreason=Unified_SingleFlush&wdorigin=Other#filters). |
+| sort | Einspruch | Nein | Sortierreihenfolge. Siehe [Sortieren](https://word-edit.officeapps.live.com/we/wordeditorframe.aspx?new=1&ui=en-US&rs=en-US&mscc=1&hid=70F851A2-90AA-0001-383D-04A932A38E59&wopisrc=https%3A%2F%2Fadobe.sharepoint.com%2Fsites%2FD-ALP%2F_vti_bin%2Fwopi.ashx%2Ffiles%2Fbdc33f847de7467794be30f88524d995&wdenableroaming=1&jsapi=1&jsapiver=inline&corrid=4f2836e3-4a21-a03e-e084-535bf4331d78&usid=4f2836e3-4a21-a03e-e084-535bf4331d78&newsession=1&sftc=1&uih=sharepointcom&uihit=docaspx-inline&muv=1&ats=PairwiseBroker&cac=1&sams=1&mtf=1&sfp=1&sdp=1&hch=1&hwfh=1&dchat=1&afdflight=63&sc=%7B%22pmo%22%3A%22https%3A%2F%2Fadobe.sharepoint.com%22%2C%22pmshare%22%3Atrue%7D&wdlcid=en-US&ctp=LeastProtected&rct=Normal&csiro=1&wdredirectionreason=Unified_SingleFlush&wdorigin=Other#sort). |
+| Lang | Zeichenfolgen-Array | Nein | Geordnete Gebietsschemaeinstellungen für den Antworttext, z. B. [&quot;en_US&quot;,&quot;fr_FR&quot;]. |
+| queryMatchType | Zeichenfolge | Nein | Legen Sie das Präfix &quot;phrase_prefix&quot; so fest, dass es mit dem Anfang der Phrasen übereinstimmt, was für typeahead geeignet ist. Bei jedem anderen Wert (oder keinem Wert) wird die Standardstrategie verwendet. |
+| includeOrQueryInSearch | boolesch | Nein | Der Standardwert ist true. Wendet die Standardtextübereinstimmung so an, dass auch Ergebnisse angezeigt werden, die einigen Wörtern entsprechen. Keine Auswirkungen im Listenmodus oder mit dem Präfix &quot;phrase_prefix&quot;. |
+
+**Textsuche.** Eine Textabfrage durchsucht lokalisierte Namen und Beschreibungen in verschiedenen Gebietsschemas, einschließlich Kenntnissen und Katalognamen. Namensübereinstimmungen rangieren höher als Beschreibungsübereinstimmungen.
+
+**Lokalisierung.** lang die Sprache des Textes in der Antwort. Es schränkt nicht ein, welche lokalisierten Felder übereinstimmen können. Die API vergleicht die ersten beiden Buchstaben jeder Voreinstellung in der richtigen Reihenfolge und greift auf den ersten verfügbaren nicht leeren Wert zurück. Ein lokalisiertes Feld kann eine leere Zeichenfolge sein. Für eine Übersicht und lange Beschreibungen lautet das Standardgebietsschema en_US.
+
+#### Sortieren
+
+| **Feld** | **Typ** | **Beschreibung** |
+|----|----|----|
+| name | Zeichenfolge | Sortierendes Feld. dateCreated und publishDate sind unterstützte Aliase für das Erstellungs- und das Veröffentlichungsdatum. |
+| anordnen | Zeichenfolge | asc oder desc, keine Unterscheidung nach Groß-/Kleinschreibung. |
+
+Wenn Sie &quot;Sortierung&quot; weglassen, geben Textsuchen Ergebnisse in der Relevanzreihenfolge zurück. Nur publishDate und dateCreated sind dokumentierte Sortierfelder. Andere Felder werden nicht validiert, und ein nicht unterstütztes Feld oder eine ungültige Reihenfolge können dazu führen, dass die Anforderung fehlschlägt.
+
+#### Filter
+
+Bei allen Filterschlüsseln wird zwischen Groß- und Kleinschreibung unterschieden.
+
+| **Feld** | **Typ** | **Kombination** |
+|----|----|----|
+| Konditionen | Objekt: Filterschlüssel → Zeichenfolgen-Array | ODER innerhalb einer Taste. UND zwischen Tasten. |
+| Begriff | Objekt: → | Einzelwertige Filter. |
+| Bereich | Objekt: Filterschlüssel → Array von Bereichsobjekten | ODER zwischen Bereichen für denselben Schlüssel. UND zwischen Tasten. |
+
+**filter.terms Schlüssel**
+
+Alle Werte sind Arrays von Zeichenfolgen, einschließlich numerischer IDs und Ebenen.
+
+| **Schlüssel** | **Werte und Verhalten** |
+|----|----|
+| loType | course, learningProgram, certification, jobAid. |
+| loID | Bis zu **25** typisierte IDs, z. B. course:101. Leere IDs werden akzeptiert, können jedoch mit mehreren Typen übereinstimmen. Unbekannte IDs geben keinen Fehler zurück. Sie passen zu nichts. |
+| Tags | Exakte Tag-Zeichenfolgen. |
+| Autoren | Autor **IDs**, keine Anzeigenamen. |
+| deliveryType | Klassenzimmer, Virtuelles Klassenzimmer, Gemischt, Selbststudium, Aktivität. |
+| loSkillNames | Genaue Namen der Kenntnisse. |
+| loSkillLevels | ID-Zeichenfolgen der Kenntnisstufe. |
+| catalogNames | Katalognamen. Nur aktivierte Kataloge stimmen überein. Unbekannte Namen stimmen mit nichts überein. |
+| Städte | Genaue Städtenamen. Das Antwortfeld hat den Namen &quot;city&quot;. |
+| Verwendbarkeit | seatAvailable, waitlistAvailable Mehrere Werte werden mit ODER kombiniert. Klassenzimmer, virtuelles Klassenzimmer und gemischte Kurse müssen über eine Instanz mit der Markierung verfügen. Andere Lernobjekte bestehen diesen Filter. |
+| recommendationRoleNames | Genaue Namen für Empfehlungsrollen. |
+| recommendationProductNames | Genaue Produktnamen für Empfehlungen. |
+| recommendationRoleLevels | Zeichenfolgen auf Empfehlungsrollenebene. |
+| recommendationProductLevels | Zeichenfolgen auf Produktebene für Empfehlungen. |
+
+Rollen- und Produktnamen und -ebenen werden unabhängig voneinander gefiltert. Filterungen über einen Namen und eine Ebene bedeuten nicht, dass die Ebene zu diesem Namen gehört.
+
+**filter.term Schlüssel**
+
+| **Schlüssel** | **Wert** | **Verhalten** |
+|----|----|----|
+| enrollmentDeadlinePassed | Zeichenfolge &quot;true&quot; oder &quot;false&quot; | Trotz des Namens bleiben mit &quot;true&quot; Lernobjekte erhalten, deren letzte Registrierungsfrist noch nicht verstrichen ist oder die keine Frist haben. &quot;false&quot; fügt keine Einschränkung hinzu. Senden Sie eine Zeichenfolge, keine JSON-boolesche Zeichenfolge. |
+
+**filters.range Schlüssel**
+
+Jedes Range-Objekt verfügt über optionale Zeichenfolgenfelder gt, get, lt und lte. Diese sind exklusive und inklusive Unter- und Obergrenzen.
+
+| **Schlüssel** | **Gebundenes Format** |
+|----|----|
+| Dauer | Numerische Zeichenfolge in derselben Einheit wie das Feld für die Antwort auf die Dauer. |
+| publishDate | Datums-/Uhrzeitzeichenfolge. |
+| dateCreated | Datums-/Uhrzeitzeichenfolge. |
+| averageRating | Numerische Zeichenfolge auf einer Skala von 0 bis 5, z. B. &quot;4,5&quot;. |
+| ratingsCount | Numerische Zeichenfolge. |
+| Preis | Numerische Zeichenfolge. Die API stellt keine Währung bereit und konvertiert keine Währungen. |
+| sessionStartTime | Datums-/Uhrzeitzeichenfolge, abgeglichen mit den Startzeiten der Sitzung. |
+| sessionEndTime | Datums-/Uhrzeitzeichenfolge, abgeglichen mit den Sitzungsendzeiten. |
+
+**Datums-/Uhrzeitformat:** JJJJ-MM-TT&#39;T&#39;HH:mm:ss.SSS&#39;Z&#39;, z. B. 2026-11-01T00:00:00.000Z. UTC verwenden.
+
+**Bereichsregeln**
+
+* Verwenden Sie höchstens eine Untergrenze (gt oder get) und eine Obergrenze (lt oder lte) pro Bereich. Kombinieren Sie get nicht mit get oder lt mit let.
+* Sitzungsbereiche erfordern **sowohl** sessionStartTime als auch sessionEndTime, wobei jedes Bereichsobjekt ein nicht leeres Objekt aufweist.
+* Die Startgrenzen für die Sitzung dürfen nicht vor dem Beginn des aktuellen Tages (UTC) liegen.
+* Wenn Sie eine Anfangsuntergrenze angeben, kann die Spanne bis zur letzten Endgrenze nicht negativ sein und darf **366 Kalendertage** nicht überschreiten.
+
+#### Beispielanforderung
+
+```
+BASE_URL='https://search.example.com/almsearch/api/v1/stage1/950001/REPLACE_WITH_UUID'
+curl --request POST "$BASE_URL/search?page=0&size=10" 
+--header 'Content-Type: application/json' 
+--header 'Accept: application/json' 
+--data '{
+"query": "leadership",
+"lang": ["en_US"],
+"queryMatchType": "phrase_and_match",
+"includeOrQueryInSearch": true,
+"filters": {
+"terms": {
+"loType": ["course"],
+"deliveryType": ["Self Paced"]
+},
+"range": {
+"averageRating": [{"gte": "4.0"}]
+}
+},
+"sort": {"name": "publishDate", "order": "desc"}
+}'
+```
+
+Um Lernobjekte aufzulisten, senden Sie `{"filters":{},"lang":["en_US"]}` an dieselbe URL.
+
+#### Antwort
+
+| **Feld** | **Typ** | **Beschreibung** |
+|----|----|----|
+| Ergebnisse | Array von PublicSearchResponse | Die aktuelle Seite. [], wenn nichts übereinstimmt. |
+| anfordern | Einspruch | Die Anforderung, wie sie vom Dienst interpretiert wurde, einschließlich der Standardwerte. Es ist nicht unbedingt identisch mit dem, was Sie geschickt haben. |
+| self | Zeichenfolge | Absolute URL für die aktuelle Seite. |
+| next | Zeichenfolge | URL für die nächste Seite. Wird ausgelassen, wenn die Seite weniger Ergebnisse als die Größe enthält. Eine vollständige letzte Seite kann immer noch die nächste enthalten, und danach werden keine Ergebnisse zurückgegeben. |
+| Zählung | Ganzzahl | Die Gesamtzahl der Übereinstimmungen, nicht die Seitenlänge. Bei sehr großen Ergebnismengen kann die Summe näherungsweise sein. |
+
+Senden Sie eine **-POST-Anforderung mit demselben Hauptteil** an die nächste URL, um die nächste Seite abzurufen. Sende keine GET-Anfrage. Die nächste URL behält Seite und Größe bei und behält andere Abfrageparameter nicht bei.
+
+```
+{
+"results": [
+{
+"loId": "course:101",
+"loType": "course",
+"status": "Published",
+"name": "Leadership foundations",
+"briefDescription": "Build leadership skills.",
+"deliveryType": "Self Paced",
+"duration": 3600,
+"authors": ["Example Author"],
+"tags": ["leadership"],
+"catalogInfo": [{"id": "10", "name": "Default Catalog"}]
+}
+],
+"request": {
+"filters": {},
+"lang": ["en_US"],
+"includeOrQueryInSearch": true
+},
+"self": "<https://search.example.com/almsearch/api/v1/stage1/950001/REPLACE_WITH_UUID/search?page=0&size=10>",
+"count": 1
+}
+```
+
+### GET /filterableData
+
+Gibt die Filterwerte zurück, die in Ihrem Konto vorhanden sind. Verwenden Sie sie zum Erstellen von Filtersteuerelementen. Es ist nicht an eine Suchabfrage gebunden. Es werden keine Parameter übernommen und keine Seitenumbrüche erstellt.
+
+`GET {baseUrl}/filterableData`
+
+`curl "$BASE_URL/filterableData" --header 'Accept: application/json'`
+
+#### Antwort
+
+| **Feld** | **Typ** | **Beschreibung** |
+|----|----|----|
+| Konditionen | Objekt: Filterschlüssel → Zeichenfolgen-Array | Verfügbare mehrwertige Filter. |
+| Bereich | Objekt: Filterschlüssel → Zeichenfolgen-Array | Die verschiedenen Werte, die existieren. Dies sind keine Mindest- und Höchstgrenzen oder vordefinierte Buckets. |
+| Begriff | Objekt: Filterschlüssel → Zeichenfolgen-Array | Verfügbare Filterdaten mit einem einzelnen Wert. |
+
+Jeder Filter gibt bis zu **1000** unterschiedliche Werte zurück. Filter ohne Werte sind nicht vorhanden. terms.availability enthält immer seatAvailable und waitlistAvailable. range.averageRating-Werte verwenden eine eindezimale 0-5-Skala.
+
+```
+{
+"terms": {
+"loType": ["course", "learningProgram"],
+"deliveryType": ["Self Paced"],
+"tags": ["leadership"],
+"catalogNames": ["Default Catalog"],
+"loId": ["course:101", "learningProgram:102"],
+"availability": ["seatAvailable", "waitlistAvailable"]
+},
+"range": {
+"duration": ["3600"],
+"averageRating": ["4.5"],
+"ratingsCount": ["12"]
+},
+"term": {}
+}
+```
+
+**Wichtig:** Übergeben Sie nicht jeden zurückgegebenen Facettenwert direkt in /Suchfilter. Die Werte von &quot;author&quot; sind insbesondere Anzeigenamen, aber der Suchfilter von &quot;author&quot; erwartet Autoren-IDs. Werte für &quot;enrollment-deadline&quot; sind Deadlines, nicht die Zeichenfolgen &quot;true&quot; und &quot;false&quot;, die vom Filter &quot;enrollmentDeadlinePassed&quot; erwartet werden.
+
+Wenn die UUID ungültig ist, gibt der Endpunkt HTTP 401 mit {} zurück.
+
+### GET /learningObjectIds
+
+Listet die eingegebenen IDs öffentlicher Lernobjekte auf. Es werden keine Parameter übernommen und keine Seitenumbrüche erstellt.
+
+`GET {baseUrl}/learningObjectIds`
+
+`bash`
+
+`curl "\$BASE_URL/learningObjectIds" --header 'Accept: application/json'`
+
+#### Antwort
+
+| **Feld** | **Typ** | **Beschreibung** |
+|----|----|----|
+| loIds | Zeichenfolgen-Array | Unterschiedliche IDs, z. B. course:101, learningProgram:102, certification:103 und jobAid:104. [], wenn keine vorhanden sind. |
+
+Der Endpunkt gibt höchstens **10,000** IDs zurück, sodass nicht garantiert wird, dass es sich um einen vollständigen Export handelt. Eine Bestellung ist nicht garantiert.
+
+```
+{
+"loIds": ["course:101", "learningProgram:102", "jobAid:104"]
+}
+```
+
+### GET /loSummary
+
+Gibt die Lizenz- und Wartelistendaten für jede Instanz eines Kurses zurück.
+
+`GET {baseUrl}/loSummary?loId=course%3A101`
+
+| **Abfrageparameter** | **Typ** | **Erforderlich** | **Beschreibung** |
+|----|----|----|----|
+| loID | Zeichenfolge | Ja | Die eingegebene ID eines Kurses, z. B. course:101. Die API verwendet den Teil nach dem letzten Doppelpunkt als Kurs-ID. |
+
+```
+curl --get "$BASE_URL/loSummary"
+--data-urlencode 'loId=course:101'
+--header 'Accept: application/json'
+```
+
+#### Antwort
+
+| **Feld** | **Typ** | **Beschreibung** |
+|----|----|----|
+| Ergebnisse | Array von LOSummaryResponseEntity | Bis zu **1000** Instanzzusammenfassungen. Nicht paginiert. |
+| Zählung | Ganzzahl | Übereinstimmungen insgesamt. Kann die Anzahl der zurückgegebenen Einträge überschreiten. |
+
+```
+{
+"results": [
+{
+"instanceId": "201",
+"courseId": "101",
+"accountId": "950001",
+"seatConsumed": 15,
+"seatLimit": 20,
+"waitlistLimit": null,
+"waitlistCount": 0,
+"seatAvailable": true,
+"waitlistAvailable": true
+}
+],
+"count": 1
+}
+```
+
+Wenn nichts übereinstimmt, lautet die Antwort `{"results":[],"count":0}`. Wenn Sie loId auslassen, gibt der Endpunkt HTTP 400 zurück. Wenn die UUID ungültig ist, wird HTTP 401 mit `{"results":null,"count":0}` zurückgegeben.
+
+Dieser Endpunkt überprüft die UUID, das Konto und den Kurs. Es wird nicht überprüft, ob der Kurs selbst über den öffentlichen Katalog verfügbar ist. Verwenden Sie `search`, um nach öffentlichen Kursen zu suchen.
+
+Eine HTTP 200-Antwort mit einem leeren oder teilweisen Textkörper beweist nicht immer, dass jede Suche erfolgreich war.
+
+### POST/Kategorien
+
+Ruft Kataloge, Empfehlungsrollen und Empfehlungsprodukte ab
+
+```
+POST {baseUrl}/categories
+Content-Type: application/json
+```
+
+#### Anforderungstext
+
+| **Feld** | **Typ** | **Standard** | **Beschreibung** |
+|----|----|----|----|
+| includeCatalogInfo | boolesch | falsch | Kataloge einschließen. |
+| includeRecommendationsRoles | boolesch | falsch | Empfehlungsrollen einbeziehen. |
+| includeRecommendationsProducts | boolesch | falsch | Empfehlungsprodukte einbeziehen. |
+| catalogIds | Zeichenfolgen-Array | Ohne | Gibt nur diese Kataloge zurück, z. B. [&quot;10&quot;,&quot;11&quot;]. |
+| roleIds | Zeichenfolgen-Array | Ohne | Gibt nur diese Rollen zurück. Akzeptiert &quot;923&quot; oder &quot;recommendationRole:924&quot;. |
+| productIds | Zeichenfolgen-Array | Ohne | Nur diese Produkte zurückgeben. Akzeptiert &quot;23&quot; oder &quot;recommendationProduct:24&quot;. |
+| Lang | Zeichenfolge | Ohne | Akzeptiert, aber ändert die Antwort derzeit nicht. |
+| Seite | Ganzzahl | 0 | Null-basierte Seite, die separat auf jede Kategorieliste angewendet wird, die Sie nicht nach ID filtern. |
+| Umfang | Ganzzahl | 10 | Seitengröße für jede Kategorieliste, nicht für die gesamte Antwort. |
+
+Verhalten, das Sie kennen sollten:
+
+* {} gibt {} zurück. Eine ID-Liste aktiviert nicht das zugehörige Flag &quot;Einschließen&quot;. Auch das Flag setzen.
+* Eine nicht leere ID-Liste &quot;**&quot; umgeht die Seitenumbrüche &quot;**&quot; für ihre Kategorie, bis zu 10.000 Einträge. Eine leere Liste bedeutet keinen ID-Filter.
+* Bei Rollen- und Produkt-IDs verwendet die API den Teil nach dem letzten Doppelpunkt und nur, wenn er numerisch ist. Ungültige Einträge werden verworfen. Eine nicht leere Liste, die nur ungültige IDs enthält, gibt keine Einträge zurück. Es wird nicht auf eine ungefilterte Liste zurückgesetzt.
+* Die Antwortreihenfolge entspricht nicht der Anforderungsreihenfolge.
+
+#### Beispielanforderung
+
+```
+{
+"includeRecommendationRoles": true,
+"includeRecommendationProducts": true,
+"includeCatalogInfo": true,
+"catalogIds": ["10"],
+"roleIds": ["recommendationRole:923"],
+"productIds": ["recommendationProduct:23"],
+"lang": "en_US",
+"page": 0,
+"size": 10
+}
+```
+
+#### Antwort
+
+| **Feld** | **Typ** | **Beschreibung** |
+|----|----|----|
+| catalogInfo | Array von CatalogInfo | Nur vorhanden, wenn angefordert und nicht leer. Nur öffentliche Kataloge aktiviert. |
+| recommendationRoles | Array von RecommendationsRoleInfo | Nur vorhanden, wenn angefordert und nicht leer. |
+| recommendationProducts | Array von RecommendationsRoleInfo | Nur vorhanden, wenn angefordert und nicht leer. Die gleiche Form wie die Rollen. |
+
+Rollen und Produkte stammen aus den Lernobjekten, die im öffentlichen Katalog sichtbar sind. Ohne ID-Filter haben Einträge einen Namen und Ebenen, aber keine ID. Mit einem ID-Filter werden IDs als `recommendationRole` zurückgegeben:<id> und `recommendationProduct`:<id>. Jede Rolle erhält dieselbe kontoweite Gruppe von Ebenen. Die Ebenen werden nicht pro Rollenname zugeordnet. Dasselbe gilt für Produkte.
+
+```
+{
+"catalogInfo": [
+{"id": "10", "name": "Leadership", "description": "Leadership learning"}
+],
+"recommendationRoles": [
+{"id": "recommendationRole:923", "name": "Manager", "levels": ["1", "2"]}
+],
+"recommendationProducts": [
+{"id": "recommendationProduct:23", "name": "Example Product", "levels": ["1"]}
+]
+}
+```
+
+Wenn keine Einträge vorhanden sind, lautet die Antwort {}. Wenn die UUID ungültig ist, gibt der Endpunkt HTTP 401 zurück. Ein unerwarteter Fehler gibt HTTP 500 mit {} zurück.
+
+```
+curl --request POST "$BASE_URL/categories"
+--header 'Content-Type: application/json'
+--data '{"includeCatalogInfo":true,"page":0,"size":10}'
+```
+
+### POST /searchfilters
+
+Schlagen Sie Namen für Kataloge, Kenntnisse und Tags als Besuchertypen vor. Es durchsucht keine Lernobjekte.
+
+```
+POST {baseUrl}/searchfilters
+Content-Type: application/json
+```
+
+#### Anforderungstext
+
+| **Feld** | **Typ** | **Standard** | **Beschreibung** |
+|----|----|----|----|
+| Abfrage | Zeichenfolge | Ohne | Der bisher eingegebene Text. Wenn NULL oder leer, gibt der Endpunkt HTTP 200 mit {} zurück. Der Dienst verkleinert und schneidet die Abfrage zu. |
+| filterLoType | Zeichenfolge | Ohne | Erforderlich, wenn die Abfrage einen Wert hat. Katalog, Kenntnisse, Tag oder eine durch Kommas getrennte Kombination. Groß- und Kleinschreibung werden nicht berücksichtigt. |
+| Umfang | Ganzzahl | 10 | Maximale Übereinstimmungen, die **für jeden Typ** abgerufen wurden, nicht die Gesamtantwortlänge. |
+
+Duplizierte Typen werden entfernt. Unbekannte Typen werden ignoriert, wenn mindestens ein gültiger Typ erhalten bleibt. Wenn kein gültiger Typ erhalten bleibt, gibt der Endpunkt HTTP 500 mit {} zurück. Wenn filterLoType fehlt oder für eine nicht leere Abfrage leer ist, gibt der Endpunkt HTTP 400 zurück.
+
+Verlassen Sie sich nicht darauf, dass eine Abfrage, die nur Leerräume enthält, sich wie eine leere Zeichenfolge verhält.
+
+#### Antwort
+
+| **Feld** | **Typ** | **Beschreibung** |
+|----|----|----|
+| Kataloge | Zeichenfolgen-Array | Katalognamen. Nur vorhanden, wenn Sie den Katalog angefordert haben. |
+| Kenntnisse | Zeichenfolgen-Array | Namen der Kenntnisse. Nur vorhanden, wenn Sie Kenntnisse angefordert haben. |
+| Tags | Zeichenfolgen-Array | Tag-Namen. Nur vorhanden, wenn Sie Tag angefordert haben. |
+
+Ein angeforderter Typ ohne Übereinstimmungen gibt [] zurück. Ein Typ, den Sie nicht angefordert haben, wird ausgelassen. Ergebnisse sind Namen, keine IDs. Die Dienstgrenzwerte stimmen mit der Größe überein, bevor doppelte Namen entfernt werden, sodass Sie weniger eindeutige Namen als die Größe erhalten können. Es wird keine Reihenfolge, keine Zählung oder kein Seitenumbruch angegeben.
+
+Bei der Zuordnung wird der Anfang des eingegebenen Ausdrucks verwendet. Katalognamen stammen aus aktivierten, öffentlichen Katalogen. Kenntnisse und Tags sind nicht auf die Lernobjekte in einer aktuellen Suche beschränkt.
+
+```
+curl --request POST "$BASE_URL/searchfilters"
+--header 'Content-Type: application/json'
+--data '{"query":"lead","filterLoType":"catalog,skill,tag","size":10}'
+```
+
+```
+{
+"catalogs": ["Leadership"],
+"skills": ["Leadership fundamentals"],
+"tags": ["leadership"]
+}
+```
+
+### Antwortschemas
+
+#### PublicSearchResponse
+
+Felder ohne Wert werden ausgelassen. Welche Felder angezeigt werden, hängt vom Lernobjekttyp und seinen Daten ab.
+
+| **Feld** | **Typ** | **Beschreibung** |
+|----|----|----|
+| loID | Zeichenfolge | Eingegebene ID, \&lt;loType\>:\&lt;id\>. |
+| loType | Zeichenfolge | course, learningProgram, certification oder jobAid. |
+| Status | Zeichenfolge | Veröffentlicht. |
+| name | Zeichenfolge | Lokalisierter Name. Kann eine leere Zeichenfolge sein. |
+| Beschreibung | Zeichenfolge | Lokalisierte Übersicht für Kurse, Lernpfade und Zertifizierungen. Nicht ausgefüllt für Arbeitshilfen. |
+| briefDescription | Zeichenfolge | Lokalisierte Kurzbeschreibung. Kann eine leere Zeichenfolge sein. |
+| deliveryType | Zeichenfolge | Klassenzimmer, virtuelles Klassenzimmer, Gemischt, Selbststudium oder Aktivität. Ein unbekannter Rohwert wird unverändert zurückgegeben. |
+| Dauer | Ganzzahl | Dauer, ohne Einheitenkonvertierung. |
+| publishDate | Zeichenfolge | Veröffentlichungsdatum. |
+| dateCreated | Zeichenfolge | Erstellungsdatum: |
+| Autoren | Zeichenfolgen-Array | Anzeigenamen von Autoren. [], wenn keiner vorhanden ist. Der Autorenfilter verwendet IDs. |
+| Tags | Zeichenfolgen-Array | Tags für Kurse und Arbeitshilfen. |
+| loSkillNames | Zeichenfolgen-Array | Namen der Kenntnisse. |
+| loSkillLevels | Zeichenfolgen-Array | IDs auf Kenntnisstufe, keine Beschriftungen anzeigen. |
+| averageRating | Tage | Durchschnittliche Bewertung für Kurse und Lernpfade. Siehe [Hinweise zur Nutzung](https://word-edit.officeapps.live.com/we/wordeditorframe.aspx?new=1&ui=en-US&rs=en-US&mscc=1&hid=70F851A2-90AA-0001-383D-04A932A38E59&wopisrc=https%3A%2F%2Fadobe.sharepoint.com%2Fsites%2FD-ALP%2F_vti_bin%2Fwopi.ashx%2Ffiles%2Fbdc33f847de7467794be30f88524d995&wdenableroaming=1&jsapi=1&jsapiver=inline&corrid=4f2836e3-4a21-a03e-e084-535bf4331d78&usid=4f2836e3-4a21-a03e-e084-535bf4331d78&newsession=1&sftc=1&uih=sharepointcom&uihit=docaspx-inline&muv=1&ats=PairwiseBroker&cac=1&sams=1&mtf=1&sfp=1&sdp=1&hch=1&hwfh=1&dchat=1&afdflight=63&sc=%7B%22pmo%22%3A%22https%3A%2F%2Fadobe.sharepoint.com%22%2C%22pmshare%22%3Atrue%7D&wdlcid=en-US&ctp=LeastProtected&rct=Normal&csiro=1&wdredirectionreason=Unified_SingleFlush&wdorigin=Other#usage-notes). |
+| ratingsCount | Ganzzahl | Anzahl der Bewertungen für Kurse und Lernpfade. |
+| thumbnailImageUrl | Zeichenfolge | Miniatur-URL. |
+| loInstances | Array von [LOInstance](https://word-edit.officeapps.live.com/we/wordeditorframe.aspx?new=1&ui=en-US&rs=en-US&mscc=1&hid=70F851A2-90AA-0001-383D-04A932A38E59&wopisrc=https%3A%2F%2Fadobe.sharepoint.com%2Fsites%2FD-ALP%2F_vti_bin%2Fwopi.ashx%2Ffiles%2Fbdc33f847de7467794be30f88524d995&wdenableroaming=1&jsapi=1&jsapiver=inline&corrid=4f2836e3-4a21-a03e-e084-535bf4331d78&usid=4f2836e3-4a21-a03e-e084-535bf4331d78&newsession=1&sftc=1&uih=sharepointcom&uihit=docaspx-inline&muv=1&ats=PairwiseBroker&cac=1&sams=1&mtf=1&sfp=1&sdp=1&hch=1&hwfh=1&dchat=1&afdflight=63&sc=%7B%22pmo%22%3A%22https%3A%2F%2Fadobe.sharepoint.com%22%2C%22pmshare%22%3Atrue%7D&wdlcid=en-US&ctp=LeastProtected&rct=Normal&csiro=1&wdredirectionreason=Unified_SingleFlush&wdorigin=Other#loinstance) | Instanzen für Kurse, Lernpfade und Zertifizierungen. Nicht zulässig für Arbeitshilfen. |
+| catalogInfo | Array von [CatalogInfo](https://word-edit.officeapps.live.com/we/wordeditorframe.aspx?new=1&ui=en-US&rs=en-US&mscc=1&hid=70F851A2-90AA-0001-383D-04A932A38E59&wopisrc=https%3A%2F%2Fadobe.sharepoint.com%2Fsites%2FD-ALP%2F_vti_bin%2Fwopi.ashx%2Ffiles%2Fbdc33f847de7467794be30f88524d995&wdenableroaming=1&jsapi=1&jsapiver=inline&corrid=4f2836e3-4a21-a03e-e084-535bf4331d78&usid=4f2836e3-4a21-a03e-e084-535bf4331d78&newsession=1&sftc=1&uih=sharepointcom&uihit=docaspx-inline&muv=1&ats=PairwiseBroker&cac=1&sams=1&mtf=1&sfp=1&sdp=1&hch=1&hwfh=1&dchat=1&afdflight=63&sc=%7B%22pmo%22%3A%22https%3A%2F%2Fadobe.sharepoint.com%22%2C%22pmshare%22%3Atrue%7D&wdlcid=en-US&ctp=LeastProtected&rct=Normal&csiro=1&wdredirectionreason=Unified_SingleFlush&wdorigin=Other#cataloginfo) | Kataloge mit dem Lernobjekt. |
+| Großstadt | Zeichenfolgen-Array | Städte, für Kurse. Der Eigenschaftsname ist Singular. |
+| recommendationRoles | Objektfeld | Empfehlungsrollen: id, name, levels. Wird ausgelassen, wenn leer. |
+| recommendationProducts | Objektfeld | Empfehlungsprodukte: id, name, levels. Wird ausgelassen, wenn leer. |
+
+In `recommendationRoles` und `recommendationProducts` werden Namen und Ebenen nicht gepaart. Jeder Name erhält den zusammengeführten Satz von Ebenen für dieses Lernobjekt. Verwenden Sie keine ID, die NULL enthält, z. B. `recommendationRole:null`.
+
+#### LOInstance
+
+| **Feld** | **Typ** | **Beschreibung** |
+|----|----|----|
+| id | Zeichenfolge | Instanz-ID. |
+| name | Zeichenfolge | Instanzname. |
+| Status | Zeichenfolge | Aktiv, Eingestellt oder Gelöscht. |
+| Preis | Tage | Der Preis des Lernobjekts, der bei jeder Instanz wiederholt wird. Es ist nicht ein separater Preis für jede Instanz. |
+
+#### LOSummaryResponseEntity
+
+| **Feld** | **Typ** | **Beschreibung** |
+|----|----|----|
+| instanceId | Zeichenfolge | Instanz-ID. |
+| courseId | Zeichenfolge | Kurs-ID. |
+| accountId | Zeichenfolge | Konto-ID. |
+| seatConsumed | Ganzzahl | Sitzplätze in Gebrauch. 0, wenn nicht vorhanden. |
+| seatLimit | Ganzzahl oder Null | Immer zurück. null bedeutet unbegrenzt. |
+| waitlistLimit | Ganzzahl oder Null | Immer zurück. null bedeutet unbegrenzt. |
+| waitlistCount | Ganzzahl | Anzahl der Teilnehmer auf Warteliste. 0, wenn nicht vorhanden. |
+| seatAvailable | boolesch | Gibt an, ob Plätze verfügbar sind. Nicht zulässig, wenn unbekannt. |
+| waitlistAvailable | boolesch | Gibt an, ob die Warteliste Teilnehmer akzeptiert. Nicht zulässig, wenn unbekannt. |
+
+#### CatalogInfo
+
+| **Feld** | **Typ** | **Beschreibung** |
+|-------------|----------|----------------------------------------------------|
+| id | Zeichenfolge | Katalog-ID. |
+| name | Zeichenfolge | Katalogname. |
+| Beschreibung | Zeichenfolge | Katalogbeschreibung. Nur von `categories` zurückgegeben. |
+
+#### EmpfehlungRoleInfo und EmpfehlungProduktInfo
+
+Beide verwenden dieses Schema in `categories` Antworten.
+
+| **Feld** | **Typ** | **Beschreibung** |
+|----|----|----|
+| id | Zeichenfolge | ID vorangestellt. Wird nur zurückgegeben, wenn Sie nach ID filtern. |
+| name | Zeichenfolge | Rolle oder Produktname. |
+| Niveaus | Zeichenfolgen-Array | Für die Kategorie kontoweite, unterschiedliche Ebenen. Kann leer sein. |
+
+### Fehler
+
+Die API verwendet nicht für jeden Fehler ein Fehlerformat. Einige Fehler geben ein JSON-Fehlerobjekt zurück, andere ein leeres Antwortobjekt und wieder andere eine reine HTTP 401-Antwort, deren Text vom Server abhängt.
+
+#### Fehlerobjekt
+
+| **Feld** | **Typ** | **Beschreibung** |
+|----|----|----|
+| Status | Zeichenfolge | Statusname, zum Beispiel BAD_REQUEST oder UNAUTHORIZED. Der eigentliche Status ist der HTTP-Statuscode. |
+| Kodex | Zeichenfolge | Optionaler Fehlercode. |
+| title | Zeichenfolge | Zusammenfassung. |
+| Einzelheit | Zeichenfolge | Optionale Details. |
+| Quelle | Einspruch | Optional. {&quot;info&quot;:&quot;\&lt;ParameterName\>&quot;}. |
+
+```
+{
+"status": "BAD_REQUEST",
+"code": "SIZE_ERROR",
+"title": "Page size exceeded",
+"detail": "The max supported value for the page size is 1000"
+}
+```
+
+#### Fehler
+
+| **Ursache** | **HTTP-Status** | **Antwort** |
+|----|----|----|
+| Fehlender Körper, fehlerhaftes JSON oder ein Feld des falschen Typs | 400 | Fehlerobjekt, Titel Ungültiger Anforderungstext. |
+| loId fehlt auf /loSummary | 400 | Fehlerobjekt, Titel Fehlender Parameter, source.info auf loId festgelegt. |
+| Größe über 1000 bei /search | 400 | Fehlerobjekt, Code SIZE_ERROR, Titelseitengröße überschritten. |
+| Mehr als 25 Werte in filters.terms.loId | 400 | Fehlerobjekt, Code SIZE_ERROR, Titel Zu viele loIds. |
+| Unbekannter Schlüssel in filters.term, filters.terms oder filters.range | 400 | Fehlerobjekt, Code UNSUPPORTED_FILTER. |
+| Ungültiges Datum oder ungültiger Sitzungsbereich | 400 | Fehlerobjekt. Bei einigen Fehlern wird der Code RANGE_ERROR festgelegt. |
+| Andere ungültige Eingaben, z. B. ein nicht numerischer Abfrageparameter oder eine ungültige Sortierung | 400 | Fehlerobjekt, Titel Generischer Fehler. Überprüfe deine Eingaben. |
+| Nicht leere Abfrage ohne filterLoType auf /searchfilters | 400 | Nur ein Fehler. Der Hauptteil hängt vom Server ab. |
+| Ungültige UID in /search, /categories oder /searchfilters | 401 | Nur ein Fehler. Der Hauptteil hängt vom Server ab. |
+| Ungültige UID für /filterableData | 401 | {} |
+| Ungültige UID in /loSummary | 401 | {&quot;results&quot;:null,&quot;count&quot;:0} |
+| /searchfilters-Anforderung ohne gültigen Typ | 500 | {} |
+| Unerwarteter Fehler bei /categories oder /searchfilters | 500 | {} |
+| Eine Suche, die im Dienst fehlschlägt | Oft 200 | Leerer oder teilweiser Textkörper. |
+
+Ihr Client sollte nicht jede Nicht-2xx-Stelle benötigen, um das Fehlerobjekt abzugleichen. Fehler, die vor dem Erreichen der API durch die Anforderung ausgelöst wurden, z. B. Routingfehler und Fehler beim Aushandeln von Inhalten, können andere Stellen zurückgeben.
+
+### Caching
+
+Antworten von jedem Endpunkt außer `learningObjectIds` können auf dem Server zwischengespeichert werden. Zwischengespeicherte Antworten dauern standardmäßig etwa 15 Minuten. Änderungen, die Sie in Adobe Learning Manager vornehmen, können daher einige Zeit in Anspruch nehmen, bis sie in API-Antworten angezeigt werden.
+
+| **Endpunkt** | **Eine zwischengespeicherte Antwort wird von Anforderungen mit derselben** freigegeben. |
+|-----------------|-----------------------------------------------------------|
+| /search | Konto, Anforderungstext, Seite und Größe. |
+| /filterableData | Konto. |
+| /loSummary | Konto und loId. |
+| /kategorien | UUID und Anforderungstext, **, außer Seite**. |
+| /searchfilters | UUID und Anforderungstext. |
+
+### API-Einschränkungen
+
+| **Element** | **Limit** |
+|----|----|
+| Suchgröße | 1000 |
+| filters.terms.loId-Werte | 25 |
+| Sitzungsbereich | 366 Kalendertage |
+| filterableData-Werte pro Filter | 1000 |
+| learningObjectIds IDs | 10,000 |
+| loSummary-Einträge | 1000 |
+| Kategorieeinträge für eine ID-gefilterte oder ungefilterte Kategorie | 10,000 |
+| Suchfilter Größe Standard | 10, pro Typ |
+
+Kein Endpunkt gibt einen Cursor für den vollständigen Export zurück. Verwenden Sie diese Endpunkte nicht, um alle Ihre Lernobjekte zu exportieren.
+
+### Nutzungsempfehlung
+
+* **Nicht unterstützte Filter.** Verwenden Sie nicht catalogLabelIds und OfOrTerms oder compositeMatch. Sie werden nicht unterstützt.
+* **Bewertungsskala.** Der averageRating-Filter und filterableData verwenden eine Skala von 0 bis 5. Der Wert averageRating in den Suchergebnissen verwendet möglicherweise nicht dieselbe Skala.
+* **Anzahl.** Die Anzahl kann größer sein als die Anzahl der Elemente, die die Antwort zurückgibt. Die API überspringt Elemente, die nicht analysiert werden können.
+* **Leere Ergebnisse.** Ein leeres Ergebnis ist nicht immer der Beweis dafür, dass nichts übereinstimmt. Ein Suchfehler kann ein leeres Ergebnis mit HTTP 200 erzeugen.
+* **Felder, die nicht ausgefüllt sind.** Felder wie bannerImageUrl, catalogLabels sowie die Registrierungs- und Abschlussfristen für Instanzen werden derzeit nicht zurückgegeben. Baue nicht darauf auf.
+* **Umgebungssegment.** env ist Teil des Pfads, ändert aber nicht, welche Daten die API zurückgibt.
+* **Dienst-URL und Domänen.** Verwenden Sie die URL des **Suchdiensts** aus dem Abschnitt **Datenübermittlung**. Nur die Domänen in **Aufgeführte Domänen zulassen** können die Endpunkte von Ihrem Front-End aus aufrufen.
