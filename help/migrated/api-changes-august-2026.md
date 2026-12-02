@@ -5,10 +5,10 @@ title: API-Änderungen in der Version August 2026 von Adobe Learning Manager
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: c061ccbefe8d40154220587796062d335e35de77
+source-git-commit: f00d2be7e631c4c16cde39f504897731a12acd37
 workflow-type: tm+mt
-source-wordcount: '3357'
-ht-degree: 3%
+source-wordcount: '4879'
+ht-degree: 2%
 ---
 
 # API-Änderungen in der Version August 2026 von Adobe Learning Manager
@@ -19,7 +19,7 @@ In dieser Version werden drei neue öffentliche API-Endpunkte mit Administratorb
 
 Diese Endpunkte funktionieren nur mit benutzerdefinierten Benutzergruppen. Systemverwaltete Gruppen wie die Gruppe Alle Benutzer und automatisch generierte Benutzergruppen verfügen über den Schreibschutz: true in der API-Antwort und kann nicht über diese Endpunkte geändert oder gelöscht werden.
 
-Anforderungen für die API-Authentifizierung finden Sie unter [Adobe Learning Manager API-Authentifizierung](https://experienceleague.adobe.com/de/docs/learning-manager/using/integration/developer-manual#authentication-using-oauth-20).
+Anforderungen für die API-Authentifizierung finden Sie unter [Adobe Learning Manager API-Authentifizierung](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual#authentication-using-oauth-20).
 
 ### API-Endpunkte für Benutzergruppen
 
@@ -31,7 +31,7 @@ Für alle drei Endpunkte ist ein Administratorzugriffstoken mit Schreibberechtig
 | PUT | /primeapi/v2/userGroups/{id} | Aktualisieren des Namens oder der Beschreibung einer Gruppe | 200 OK |
 | DELETE | /primeapi/v2/userGroups/{id} | Löschen einer benutzerdefinierten Benutzergruppe | 204 Kein Inhalt |
 
-## **Häufige Anforderungsheader**
+### **Häufige Anforderungsheader**
 
 Für alle drei Endpunkte sind die folgenden Kopfzeilen erforderlich.
 
@@ -75,7 +75,9 @@ Erstellt eine neue benutzerdefinierte Benutzergruppe mit einer anfänglichen Lis
 | data[].type | Ja | Zeichenfolge | Muss &quot;Benutzer&quot; sein. Andere Ressourcentypen werden nicht akzeptiert. |
 | data[].id | Ja | Zeichenfolge | Zeichenfolge für numerische Benutzer-ID. Der Benutzer muss dem Konto angehören und den Status AKTIV aufweisen. |
 
-> **Hinweis:** Das Datenarray wird nur bei der Erstellung verwendet, um die erste Elementliste festzulegen. Um Mitglieder nach der Erstellung hinzuzufügen oder zu entfernen, verwenden Sie die vorhandenen Endpunkte der Benutzergruppenmitgliedschaft.
+>[!NOTE]
+>
+>Das Datenarray wird nur bei der Erstellung verwendet, um die anfängliche Elementliste festzulegen. Um Mitglieder nach der Erstellung hinzuzufügen oder zu entfernen, verwenden Sie die vorhandenen Endpunkte der Benutzergruppenmitgliedschaft.
 
 #### **Antwort 201 erstellt**
 
@@ -186,7 +188,9 @@ X-acap-caller-role: ROLE_ADMIN
 
 Der Antworttext ist leer.
 
-> **Hinweis:** DELETE ist nicht imposant. Wenn Sie eine zweite DELETE-Anforderung an dieselbe Gruppen-ID senden, wird der Fehler 400 mit dem Code DELETED_USERGROUP zurückgegeben, nicht 204. Behandeln Sie eine 400 DELETED_USERGROUP-Antwort als Bestätigung, dass die Gruppe bereits gelöscht wurde. Das Massenlöschen wird nicht unterstützt. jede Gruppe erfordert eine separate DELETE-Anforderung.
+>[!NOTE]
+>
+>DELETE ist nicht immun. Wenn Sie eine zweite DELETE-Anforderung an dieselbe Gruppen-ID senden, wird der Fehler 400 mit dem Code DELETED_USERGROUP zurückgegeben, nicht 204. Behandeln Sie eine 400 DELETED_USERGROUP-Antwort als Bestätigung, dass die Gruppe bereits gelöscht wurde. Das Massenlöschen wird nicht unterstützt. jede Gruppe erfordert eine separate DELETE-Anforderung.
 
 #### **DELETE für Validierungsregeln**
 
@@ -205,7 +209,7 @@ Der externe Lern-Workflow über die API spiegelt den Workflow in der Teilnehmer-
 
 Alle fünf Endpunkte sind teilnehmerspezifisch. Ein Teilnehmer kann nur auf seine eigenen Einreichungen zugreifen - die API gibt einen Fehler zurück, wenn ein Teilnehmer versucht, auf die Daten eines anderen Teilnehmers zuzugreifen.
 
-Anforderungen für die API-Authentifizierung finden Sie unter [Adobe Learning Manager API-Authentifizierung](https://experienceleague.adobe.com/de/docs/learning-manager/using/integration/developer-manual#authentication-using-oauth-20).
+Anforderungen für die API-Authentifizierung finden Sie unter [Adobe Learning Manager API-Authentifizierung](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual#authentication-using-oauth-20).
 
 ### Externe Lern-API-Endpunkte
 
@@ -542,7 +546,9 @@ Löst die Zertifizierungsversion auf, die für den aktuellen Teilnehmer gilt, we
 | **Ratenbeschränkung (erhöhte oder API-Zugangsberechtigungen auf Administratorebene)** | 500 Anfragen pro Stunde |
 | **Antwortformat** | application/vnd.api+json |
 
-**Hinweis**: Diese API gibt Versionsinformationen für jeweils einen einzelnen Teilnehmer zurück. Es wird keine Liste aller Versionen einer Zertifizierung zurückgegeben.
+>[!NOTE]
+>
+>Diese API gibt Versionsinformationen für jeweils einen einzelnen Teilnehmer zurück. Es wird keine Liste aller Versionen einer Zertifizierung zurückgegeben.
 
 **Pfadparameter**
 
@@ -576,7 +582,9 @@ curl -X GET --header 'Accept: application/vnd.api+json' \
 
 Die Antwort verwendet dieselbe Struktur wie eine standardmäßige Lernobjektreaktion und gibt die aufgelöste Zertifizierung zurück.
 
-**Wichtig:** Das ID-Feld in der Antwort ist die ID der **aufgelösten**-Zertifizierung, die spezifische Version, die für diesen Teilnehmer gilt. Sie unterscheidet sich in der Regel von der Stammzertifizierungs-ID, die Sie als loId übergeben haben, da der gesamte Zweck dieser API darin besteht, eine Stammzertifizierung in die richtige aktuelle Version Kamera bewegen.
+>[!IMPORTANT]
+>
+>Das ID-Feld in der Antwort ist die ID der **aufgelösten**-Zertifizierung, die spezifische Version, die für diesen Teilnehmer gilt. Sie unterscheidet sich in der Regel von der Stammzertifizierungs-ID, die Sie als loId übergeben haben, da der gesamte Zweck dieser API darin besteht, eine Stammzertifizierung in die richtige aktuelle Version Kamera bewegen.
 
 ```
 {
@@ -617,31 +625,29 @@ Die Antwort verwendet dieselbe Struktur wie eine standardmäßige Lernobjektreak
 }
 ```
 
-**Hinweis:** Diese API löst die Version für einen Teilnehmer pro Aufruf auf. Es wird keine Liste aller Versionen zurückgegeben, die für eine Stammzertifizierung vorhanden sind.
+>[!NOTE]
+>
+>Diese API löst die Version für einen Teilnehmer pro Aufruf auf. Es wird keine Liste aller Versionen zurückgegeben, die für eine Stammzertifizierung vorhanden sind.
 
 **Wichtige Punkte**
 
-- **Nicht wiederkehrende Zertifizierungen: I** Wenn die von Ihnen übergebene loId eine Zertifizierung ist, die nicht für eine erneute Zertifizierung konfiguriert ist, gibt die API diese Zertifizierung selbst zurück.
+* **Nicht wiederkehrende Zertifizierungen: I** Wenn die von Ihnen übergebene loId eine Zertifizierung ist, die nicht für eine erneute Zertifizierung konfiguriert ist, gibt die API diese Zertifizierung selbst zurück.
+* **Übersprungene Zwischenversionen: I** Wenn die aktive Registrierung eines Teilnehmers direkt von einer früheren Version auf eine spätere verschoben wurde, ohne dass eine aktive Registrierung zwischen den Versionen stattgefunden hat, wird die API weiterhin korrekt in die aktuelle Version des Teilnehmers aufgelöst. Das Vorhandensein von Zwischenversionen, mit denen der Teilnehmer nicht aktiv interagiert hat, hat keine Auswirkungen auf die Auflösung.
+* **Gelöschte und eingestellte Zertifizierungen:** Eine gelöschte Zertifizierungsversion wird vollständig von der Lösung ausgeschlossen. Eine eingestellte Zertifizierung kann je nach Status weiterhin in Betracht gezogen werden. Wenn Sie sich darauf verlassen, dass eine bestimmte Version lösbar bleibt, bestätigen Sie ihren aktuellen Status, anstatt den Eintritt in den Ruhestand allein zu akzeptieren, damit sie nicht mehr berücksichtigt wird.
+* **Die Auflösung ist deterministisch:** Wenn sich die Registrierungsdaten eines Teilnehmers in einem inkonsistenten Zustand befinden (z. B. sind mehrere Registrierungen als aktuell markiert), wird die API in die zuletzt erstellte Version aufgelöst, anstatt ein unvorhersehbares Ergebnis oder einen Fehler zurückzugeben.
 
-- **Übersprungene Zwischenversionen: I** Wenn die aktive Registrierung eines Teilnehmers direkt von einer früheren Version auf eine spätere verschoben wurde, ohne dass eine aktive Registrierung zwischen den Versionen stattgefunden hat, wird die API weiterhin korrekt in die aktuelle Version des Teilnehmers aufgelöst. Das Vorhandensein von Zwischenversionen, mit denen der Teilnehmer nicht aktiv interagiert hat, hat keine Auswirkungen auf die Auflösung.
-
-- **Gelöschte und eingestellte Zertifizierungen:** Eine gelöschte Zertifizierungsversion wird vollständig von der Lösung ausgeschlossen. Eine eingestellte Zertifizierung kann je nach Status weiterhin in Betracht gezogen werden. Wenn Sie sich darauf verlassen, dass eine bestimmte Version lösbar bleibt, bestätigen Sie ihren aktuellen Status, anstatt den Eintritt in den Ruhestand allein zu akzeptieren, damit sie nicht mehr berücksichtigt wird.
-
-- **Die Auflösung ist deterministisch:** Wenn sich die Registrierungsdaten eines Teilnehmers in einem inkonsistenten Zustand befinden (z. B. sind mehrere Registrierungen als aktuell markiert), wird die API in die zuletzt erstellte Version aufgelöst, anstatt ein unvorhersehbares Ergebnis oder einen Fehler zurückzugeben.
-
-**Hinweis**: Ein Äquivalent dieser API, das für Administratoren vorgesehen ist, ist derzeit nicht verfügbar und wird für eine zukünftige Version bewertet.
+>[!NOTE]
+>
+>Ein Äquivalent dieser API, das für Administratoren vorgesehen ist, ist derzeit nicht verfügbar und wird für eine zukünftige Version bewertet.
 
 ### Diese API in Ihrer Integration verwenden
 
 Ein häufiger Anwendungsfall ist eine externe Seite oder ein Portal, auf der bzw. in dem Zertifizierungen aufgeführt sind, auf die ein Teilnehmer zugreifen kann. Anstatt eine direkte Verknüpfung mit einer bestimmten Zertifizierungs-ID herzustellen, die nach einer Wiederholung möglicherweise veraltet ist. Verwenden Sie die Stammzertifizierungs-ID und lösen Sie die richtige Version auf, wenn der Teilnehmer sie auswählt.
 
-&#x200B;1. Speichern oder verweisen Sie Zertifizierungen in Ihrer Integration mit der **Stammzertifizierungs-ID,** der ID der Zertifizierung, wie sie zuerst erstellt wurde, bevor es erneut vorkommt.
-
-&#x200B;2. Wenn ein Teilnehmer eine Zertifizierung auswählt, die er anzeigen oder bearbeiten möchte, rufen Sie GET /primeapi/v2/learningObjects/{loId}/applicableCertification auf, wobei Sie die Stammzertifizierungs-ID als loId übergeben.
-
-&#x200B;3. Verwenden Sie die in der Antwort zurückgegebene Zertifizierungsversion, um den Teilnehmer zum richtigen Ziel zu leiten, unabhängig davon, ob es sich um eine Registrierungsaktion oder eine Ansicht seines aktuellen Fortschritts handelt.
-
-Dadurch wird sichergestellt, dass Teilnehmer immer auf der Version der Zertifizierung landen, die ihrer tatsächlichen Registrierung und ihrem Fortschritt entspricht, auch wenn die Zertifizierung im Laufe der Zeit immer wieder vorkommt und neue Versionen generiert.
+* Speichern oder verweisen Sie Zertifizierungen in Ihrer Integration mit der **Stammzertifizierungs-ID,** der ID der Zertifizierung, wie sie zuerst erstellt wurde, bevor es erneut vorkommt.
+* Wenn ein Teilnehmer eine Zertifizierung auswählt, die er anzeigen oder bearbeiten möchte, rufen Sie GET /primeapi/v2/learningObjects/{loId}/applicableCertification auf, wobei Sie die Stammzertifizierungs-ID als loId übergeben.
+* Verwenden Sie die in der Antwort zurückgegebene Zertifizierungsversion, um den Teilnehmer zum richtigen Ziel zu leiten, unabhängig davon, ob es sich um eine Registrierungsaktion oder eine Ansicht seines aktuellen Fortschritts handelt.
+* Dadurch wird sichergestellt, dass Teilnehmer immer auf der Version der Zertifizierung landen, die ihrer tatsächlichen Registrierung und ihrem Fortschritt entspricht, auch wenn die Zertifizierung im Laufe der Zeit immer wieder vorkommt und neue Versionen generiert.
 
 ## Berichte: Stammtrainings-ID im Teilnehmertranskript
 
@@ -654,9 +660,326 @@ Die Spalte **Stammtrainings-ID** ist standardmäßig im Teilnehmertranskript fü
 | Ein in eine Zertifizierung eingebetteter Kurs | Die Stammzertifizierungs-ID der übergeordneten Zertifizierung, nicht die eigene ID des Kurses |
 | Ein Kurs oder Lernpfad, der bzw. der nicht Teil einer Zertifizierung ist | Der gleiche Wert wie die Schulungs-ID oder die eingebettete Kurs-ID für diese Zeile. |
 
-**Hinweis**: Bei sehr großen Konten mit einem hohen Volumen von Zertifizierungen werden die Stammtrainings-ID-Werte im Teilnehmertranskript stapelweise aufgelöst. Dies ändert die Genauigkeit der Daten nicht, aber die Erstellung sehr großer Transkripte kann länger dauern.
+>[!NOTE]
+>
+>Bei sehr großen Konten mit einem hohen Volumen von Zertifizierungen werden die Stammtrainings-ID-Werte im Teilnehmertranskript stapelweise aufgelöst. Dies ändert die Genauigkeit der Daten nicht, aber die Erstellung sehr großer Transkripte kann länger dauern.
 
 In dieser Spalte können Sie den vollständigen Verlauf eines Teilnehmers in jeder Version einer wiederkehrenden Zertifizierung gruppieren und Bericht erstatten, anstatt jede Wiederholung als unabhängigen, unabhängigen Datensatz zu behandeln. Jede Wiederholung wird weiterhin als eigene Zeile im Teilnehmertranskript angezeigt. Die Spalte &quot;Stammtrainings-ID&quot; gibt einfach an, welche Zeilen zu derselben zugrunde liegenden Zertifizierung gehören.
 
-**Hinweis:** Verwenden Sie die Spalte &quot;Ursprüngliche Schulungs-ID&quot;, wenn Sie den vollständigen Teilnahmeverlauf eines Teilnehmers über eine wiederkehrende Zertifizierung nachverfolgen müssen.
+>[!NOTE]
+>
+>Verwenden Sie die Spalte &quot;Ursprüngliche Schulungs-ID&quot;, wenn Sie den vollständigen Teilnahmeverlauf eines Teilnehmers über eine wiederkehrende Zertifizierung nachverfolgen müssen.
 
+## Inkrementeller Benutzerbericht (Job-API) {#incremental-user-report}
+
+### Übersicht
+
+Der inkrementelle Benutzerbericht von Adobe Learning Manager ist eine neue Job-API-Funktion, mit der Administratoren und Integrationsentwickler nur die Benutzer exportieren können, deren Daten sich in einem bestimmten Datum- und Uhrzeitfenster geändert haben. Anstatt jedes Mal die vollständige Benutzerliste abzurufen, können Sie ein gezieltes Slice anfordern, das nur neue oder geänderte Benutzer abdeckt.
+
+Dieses Dokument behandelt Folgendes:
+
+- Gründe für inkrementelle Berichte und Zeitpunkt ihrer Verwendung
+- Funktionsweise - einschließlich des Änderungsverfolgungsmodells
+- Die neue Job-API für inkrementelle Benutzerberichte (Payload, Parameter, Paginierung)
+- So gehen Sie mit großen Konten um (über 5.000.000 Benutzer)
+- Verfolgte und nicht verfolgte Felder
+- Einschränkungen und Nicht-Ziele
+
+### Gründe für die Verwendung inkrementeller Berichte
+
+Dieser Abschnitt erläutert die Motivation für die Funktion und sollte Ihnen bei der Entscheidung helfen, ob inkrementelle oder vollständige Exporte am besten zu Ihrer Integration passen.
+
+### Das Problem mit den Exporten für Vollbenutzer
+
+Der aktuelle Vollbenutzerexport (generateUsers-Auftragstyp) gibt bei jeder Ausführung jeden Benutzer in einem Konto zurück. Bei Großunternehmen führt dies zu zwei erheblichen Problemen:
+
+| Kunde | Benutzervolume |
+|----------|-------------|
+| Kunde A | 2,1 Millionen Anwender |
+| Kunde B | 7 Millionen Anwender |
+| Kunde C | über 1 Million Benutzer |
+| Kunde D | 7,7 Millionen Benutzer (Migration) |
+
+* Bei diesen Größenordnungen läuft die Export-Pipeline bei einer CPU-Auslastung von ca. 90 %, während Daten abgerufen, verarbeitet und gespeichert werden.
+* Nachgeschaltete Dashboards (PowerBI, Salesforce, benutzerdefinierte Integrationen) führen bei jedem Durchlauf unveränderte Benutzerdatensätze ein, wodurch Bandbreite und Verarbeitungszeit verschwendet werden.
+* Es gibt keine Möglichkeit zu fragen, &quot;welche Benutzer sich seit meinem letzten Export geändert haben?&quot; mit der aktuellen API verwenden.
+
+### Verwendung von inkrementellen Berichten
+
+Verwenden Sie den inkrementellen Export, wenn ein externes System mit den Adobe Learning Manager-Benutzerdaten synchronisiert bleiben muss. Typische Anwendungsfälle:
+
+* Aktualisieren eines Unternehmens-Dashboards (PowerBI, Tableau, SFDC) mit Änderungen an Benutzerprofilen
+* Einspeisung nachgelagerter Identitätsverwaltungssysteme mit Rollen-, Status- oder Metadatenänderungen.
+* Delta-Sync-Pipelines werden nachts oder stündlich ausgeführt, anstatt vollständige Neuladungen vorzunehmen.
+* Reduzierung der Kosten für API-Laden und -Datenübertragung für Konten mit Millionen von Benutzern.
+
+Verwenden Sie den vollständigen Export (generateUsers), wenn Sie eine autoritative Grundlinie benötigen, z. B. bei der ersten Einrichtung oder nach einer langen Lücke zwischen den Synchronisationen.
+
+| Exportmodus | Verwenden, wenn... |
+|-------------|-----------|
+| Vollständiger Export (generateUsers) | Initial-Bootstrap Konten mit weniger als 50.000 Benutzern; Wiederherstellung nach einem versäumten Synchronisationsfenster. |
+| Inkrementeller Export (generateUserIncrementalReport) | Reguläre Delta-Synchronisation; Großkonten; Pipelines, die nur geänderte Datensätze benötigen |
+
+### Aktueller vollständiger Benutzerbericht
+
+(generateUsers) Dieser Abschnitt dokumentiert den vorhandenen Bericht des Job-API-Benutzers als Referenz. Wenn Sie bereits damit vertraut sind, fahren Sie mit dem nächsten Abschnitt fort.
+
+### Funktionsweise
+
+Der aktuelle CSV-Benutzerbericht wird als Auftrag über die Jobs-API gesendet. Eine Snaplogic-Pipeline nimmt den Task auf, führt eine MySQL-Abfrage für die CAPTIVATE-Datenbank aus (user, usergroup, usergroup_user-Tabellen) und generiert eine CSV-Datei.
+
+### Verfügbare Filter
+
+Die Nutzlast unterstützt drei optionale Filter:
+
+* `expandMetadata` - Übergeben Sie true, um Metadaten als separate Spalte zu exportieren.
+* `fetchActiveUsers` - Übergeben Sie true, um nur aktive Benutzer zu exportieren.
+* `peerAccountId` - So generieren Sie den Benutzerbericht für ein Peer-Konto.
+
+### CSV-Spalten
+
+Die exportierte CSV-Datei enthält die folgenden Spalten:
+
+```
+internalUserID, userEmail, customerDefinedUniqueUserId, name, managerEmail,
+
+userType, state, excludedFromGamification, pointsEarned, profile, roles,
+
+dateCreated, lastLoginDate, dateDeleted, uiLocale, contentLocale,
+
+timeZoneCode, userSource, group, AF_location, AF_login, AF_externalaf,
+
+lastSocialActivityDate
+```
+
+### Nutzlast anfordern
+
+Jobtyp: generateUsers an. Nur Administratorrolle.
+
+```
+{
+
+  "data": {
+
+    "type": "job",
+
+    "attributes": {
+
+      "description": "<description of your choice>",
+
+      "jobType": "generateUsers",
+
+      "payload": {
+
+        "expandMetadata": "<true to export metadata as separate column>",
+
+        "fetchActiveUsers": "<true to export ACTIVE users only>",
+
+        "peerAccountId": "<peerAccountId for peer account report>"
+
+      }
+
+    }
+
+  }
+
+}
+```
+
+### Einschränkungen
+
+* Keine datumsbasierten Filterungen - jede Ausführung exportiert alle Anwender.
+* Bei großen Konten nicht möglich - Pipeline-Ressourcenauslastung über ~1 Million Benutzer.
+* Keine inkrementelle oder Delta-Funktion.
+
+### Inkrementeller Benutzerbericht (generateUserIncrementalReport)
+
+Dieser Abschnitt dokumentiert die neu eingeführte Funktion &quot;Inkrementeller Benutzerbericht&quot;.
+
+### Was ist ein inkrementeller Export?
+
+Ein inkrementeller Export gibt nur Benutzer zurück, deren verfolgte Daten sich in einem angegebenen Start- und Enddatum-Zeit-Fenster geändert haben. Das Backend speichert einen Zeitstempel der letzten Änderung für die verfolgten Felder jedes Benutzers. Wenn Sie einen Bericht für ein bestimmtes Fenster anfordern, werden nur Benutzer einbezogen, deren letzte Änderung in dieses Fenster fällt.
+
+### Funktionsweise des Änderungsverfolgungsmodells
+
+Adobe Learning Manager behält einen Zeitstempel der letzten Änderung bei, der aktualisiert wird, wenn sich ein nachverfolgtes Feld für einen Benutzer ändert.
+
+Wenn Sie einen inkrementellen Bericht mit einem start_date_time und end_date_time anfordern, gibt das System Benutzer zurück, deren Zeitstempel der letzten Änderung innerhalb von [start_date_time, end_date_time] liegt. Wenn ein Benutzer sowohl innerhalb als auch nach dem Fenster geändert wurde (d. h. wenn er nach end_date_time erneut geändert wurde), wird dieser Benutzer nicht in den Bericht aufgenommen, da sein Zeitstempel der letzten Änderung jetzt außerhalb des Fensters liegt.
+
+>[!NOTE]
+>
+>Dies bedeutet, dass ein inkrementeller Export Benutzer erfasst, deren letzte Änderung im angegebenen Fenster vorgenommen wurde - nicht alle Benutzer, die während des Fensters berührt wurden.
+
+### Für Änderungen verfolgte Felder
+
+Ein Benutzer wird in einen inkrementellen Bericht aufgenommen, wenn eines der folgenden Felder geändert wurde:
+
+| Feld | Hinweise |
+|---|---|
+| userEmail | E-Mail-Adresse des Benutzers |
+| name | Vorname des Benutzers |
+| managerId | Benutzertabelle speichert managerId. Wenn sich die managerId ändert, wird das Feld als geändert gekennzeichnet. Wenn sich nur die E-Mail-Adresse des Managers ändert (dieselbe managerId), gilt dieses Feld NICHT als geändert. |
+| type | Interne oder externe Benutzerklassifizierung |
+| state | Aktiv oder gelöscht |
+| profile | Benutzerprofilzuweisung |
+| Rollen | Hinzufügen oder Löschen von Rollen |
+| uiLocale | Gebietsschema der Benutzeroberfläche |
+| contentLocale | Inhaltsgebietsschema |
+| timeZoneCode | Benutzerzeitzone |
+| Aktive Felder (AF_*) | Alle konfigurierten aktiven Felder, z. B. AF_location, AF_login |
+| Metadaten | Alle konfigurierten Metadatenfelder |
+
+### Felder, die für Änderungen nicht verfolgt werden
+
+Die folgenden Felder werden in der CSV-Ausgabe angezeigt, lösen aber keine Aufnahme in einen inkrementellen Export aus, wenn sie sich ändern:
+
+* excludedFromGamification
+* pointsEarned
+* lastLoginDate
+* dateDeleted
+* dateCreated
+* userSource
+* lastSocialActivityDate
+
+### Ausgabeformat
+
+Der inkrementelle CSV-Bericht hat dieselben Spalten und dasselbe Format wie der vollständige Benutzer-CSV-Bericht. Alle Spalten werden in derselben Reihenfolge angezeigt, einschließlich aller aktiven Feld- und Metadatenspalten - unabhängig davon, welche Felder für die exportierten Benutzer geändert wurden.
+
+>[!NOTE]
+>
+>Wenn ein neues aktives Feld hinzugefügt oder ein vorhandenes Feld entfernt wird, werden alle von dieser Änderung betroffenen Benutzer beim nächsten inkrementellen Export angezeigt. Neue Spalten aus neuen aktiven Feldern werden am Ende des Berichts angehängt, sodass vorhandene Integrationen, die auf die Spaltenposition geklickt werden, nicht beschädigt werden.
+
+### Neue Job-API für inkrementellen Benutzerbericht
+
+Der inkrementelle Benutzerbericht verwendet die Job-API zum Generieren einer CSV-Datei, die Benutzer enthält, deren verfolgte Daten im angegebenen Datum- und Uhrzeitfenster geändert wurden. Verwenden Sie für große Resultsets dasselbe Paginierungsmodell, das weiter unten in diesem Dokument beschrieben wird: reichen Sie in jeder Anforderung dasselbe Datumsfenster ein und übergeben Sie die letzte in der vorherigen Antwort erhaltene Benutzer-ID als fromUserId, um den nächsten Textbaustein abzurufen.
+
+### Arbeitstyp
+
+Jobtyp: generateUserIncrementalReport
+
+### Nutzlast anfordern
+
+```
+{
+
+    "data": {
+
+        "type": "job",
+
+        "attributes": {
+
+            "description": "description of your choice",
+
+            "jobType": "generateUserIncrementalReport",
+
+            "payload":{
+
+                 "fullExport": <Pass true to export all users. If fullExport is true, fromDate and toDate are ignored>,
+
+                 "expandMetadata": <Pass true to export metadata as separate columns>,
+
+                 "fromDate": <Start of the change window in ISO format, for example 2020-01-01T18:30:00.000Z>,
+
+                 "toDate": <End of the change window in ISO format, for example 2020-01-31T18:30:00.000Z>,
+
+                 "fromUserId": <For paginated requests, pass the last userId received in the previous response>
+
+            }
+
+        }
+
+   }
+
+}
+```
+
+### Nutzlastparameter
+
+| Parameter | Typ | Beschreibung |
+|---|---|---|
+| fromDate | Zeichenfolge (ISO 8601) | Erforderlich für den inkrementellen Export. Beginn des Änderungsfensters. ISO 8601-Format verwenden. |
+| bisDatum | Zeichenfolge (ISO 8601) | Erforderlich für den inkrementellen Export. Ende des Änderungsfensters. ISO 8601-Format verwenden. |
+| fromUserId | Zeichenfolge | Optional. Übergeben Sie bei paginierten Anforderungen die letzte in der vorherigen Antwort erhaltene Benutzer-ID als fromUserId. Lassen Sie diesen Parameter für die erste Anforderung aus. |
+| expandMetadata | Boolesche Wert | Optional. Wenn dieser Wert auf &quot;true&quot; gesetzt ist, werden Metadaten als separate Spalten exportiert. |
+
+Übergeben Sie für den inkrementellen Export `fromDate` und `toDate`, um das Änderungsfenster zu definieren. Wenn die Ergebnismenge größer als ein Textbaustein ist, setzen Sie den Paginierungsvorgang fort, indem Sie dieselben `fromDate` und `toDate` senden und die letzten `userId` aus der vorherigen Antwort als `fromUserId` übergeben. Wenn fullExport auf &quot;true&quot; gesetzt ist, wird das Datumsfenster ignoriert und die API generiert einen Export für den gesamten Benutzer.
+
+### Verarbeitung großer Konten (500.000 Benutzer und mehr)
+
+Benutzerberichte werden mithilfe einer Datenplattform-Pipeline generiert und die Ausgabe wird in Blöcken zurückgegeben, um große Konten zu unterstützen. Wenn ein inkrementeller Export mehr als 500.000 Benutzer umfasst, wird der Bericht umbrochen.
+
+### Paginierungsmodell
+
+Um alle Seiten für einen großen inkrementellen Export abzurufen, übergeben Sie in jeder Anforderung die gleiche startDateTime und endDateTime und übergeben Sie außerdem die Benutzer-ID des letzten im vorherigen Textbaustein empfangenen Benutzers als fromUserId. Die API gibt die nächste Gruppe von bis zu 500.000 Benutzern zurück, deren Benutzer-ID größer ist als die übergebene fromUserId.
+
+### Paginierungsarbeitsablauf
+
+Schritt 1: Senden Sie die erste Anforderung ohne fromUserId.
+
+```
+// First request – no fromUserId
+
+{
+
+  "payload": {
+
+    "startDateTime": "2026-05-01T00:00:00Z",
+
+    "endDateTime": "2026-05-31T23:59:59Z"
+
+  }
+
+}
+```
+
+Schritt 2: Erhalten Sie den ersten Block (bis zu 500.000 Benutzer). Notieren Sie sich die letzte Benutzer-ID in der Antwort.
+
+Schritt 3: Senden Sie die nächste Anforderung, wobei Sie dasselbe Datumsfenster und die letzte Benutzer-ID aus der vorherigen Antwort als fromUserId übergeben.
+
+```
+// Subsequent request – pass last userId from previous response as fromUserId
+
+{
+
+  "payload": {
+
+    "startDateTime": "2026-05-01T00:00:00Z",
+
+    "endDateTime": "2026-05-31T23:59:59Z",
+
+    "fromUserId": "<last userId from previous response>"
+
+  }
+
+}
+```
+
+Schritt 4: Wiederholen Sie diesen Vorgang so lange, bis eine Antwort weniger als 500.000 Datensätze zurückgibt. Dies weist darauf hin, dass Sie die letzte Seite erreicht haben.
+
+| Anforderung | fromUserId-Parameter |
+|---|---|
+| Erste Seite | VonUserId auslassen |
+| Zweite Seite | Übergeben Sie die letzte Benutzer-ID von der ersten Seite als fromUserId. |
+| Dritte Seite | Übergeben Sie die letzte Benutzer-ID von der zweiten Seite als fromUserId. |
+| ... (Fortsetzung) | ... |
+| Letzte Seite | Die Antwort enthält weniger als 500.000 Datensätze |
+
+>[!NOTE]
+>
+>Stellen Sie sicher, dass `startDateTime` und `endDateTime` in allen paginierten Anforderungen für einen einzelnen Exportlauf identisch bleiben. Eine Änderung des Seitenumbruchs im Datumsfenster führt zu inkonsistenten Ergebnissen.
+
+### Einschränkungen
+
+Der inkrementelle Benutzerbericht ist absichtlich bereichsspezifisch. Die folgenden Funktionen befinden sich außerhalb des Anwendungsbereichs:
+
+* Kein Benutzerprüfungsbericht: Es wird nicht aufgeführt, welche spezifischen Felder geändert wurden.
+* Kein Vergleich alter/neuer Werte - der Bericht zeigt nur die aktuellen Feldwerte an.
+* Keine Zeitstempel pro Änderung - der Zeitpunkt einzelner Feldänderungen wird nicht angezeigt.
+* Keine Angabe der Anzahl der Änderungen - ein Benutzer, der einmal und ein Benutzer, der zehnmal geändert wurde, werden beim Export identisch angezeigt.
+* Das vorhandene Berichtsformat bleibt unverändert - die CSV-Spaltenstruktur ist mit dem vollständigen Benutzerbericht identisch.
+
+### Integration mit Verbindungen
+
+Der inkrementelle Benutzerbericht wurde für die Verwendung in Adobe Learning Manager-Verbindungen (PowerBI, Salesforce und anderen) als Dropdown-Ersatz für den vollständigen Benutzerbericht in regulären Synchronisierungs-Pipelines entwickelt. Dadurch können Verbindungen, die heute generateUsers verwenden, zum inkrementellen Modell migrieren, ohne Änderungen am Downstream-Datenschema vorzunehmen.
+
+Verbindungen können den inkrementellen Bericht für Delta-Sync verwenden und für Bootstrap oder Recovery auf den vollständigen Bericht zurückgreifen.
