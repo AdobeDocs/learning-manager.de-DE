@@ -15,7 +15,7 @@ ht-degree: 1%
 
 Verwenden Sie diese Eingabeaufforderungen in Claude oder ChatGPT Enterprise, um Kurse zu suchen, Anmeldungen zu überprüfen und Lernpfade zu erstellen.
 
-Verbinde zuerst deinen AI-Client. [ anzeigen: Verbinden Sie Ihren AI-Client mit Adobe Learning Manager](/help/migrated/learners/feature-summary/connect-ai-client-to-alm-learner.md). Jede Eingabeaufforderung ist einem Tool in der [Referenz für Teilnehmerwerkzeuge](/help/migrated/learners/feature-summary/learner-tools-reference.md) zugeordnet.
+Verbinde zuerst deinen AI-Client. [&#x200B; anzeigen: Verbinden Sie Ihren AI-Client mit Adobe Learning Manager](/help/migrated/learners/feature-summary/connect-ai-client-to-alm-learner.md). Jede Eingabeaufforderung ist einem Tool in der [Referenz für Teilnehmerwerkzeuge](/help/migrated/learners/feature-summary/learner-tools-reference.md) zugeordnet.
 
 >[!TIP]
 >

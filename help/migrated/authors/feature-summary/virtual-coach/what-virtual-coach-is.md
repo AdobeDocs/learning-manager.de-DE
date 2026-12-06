@@ -98,7 +98,7 @@ Jeder Autor baut jedes Rollenspiel aus Materialien auf, die er bereitstellt - Re
 
 Bei jedem Rollenspiel wird eine Gesamtpunktzahl erstellt, die aus **Wissenswert** (ob der Teilnehmer die erforderlichen Themen abgedeckt und genaue Informationen bereitgestellt hat) und einer **Punktzahl im Stil** (wie der Teilnehmer kommuniziert hat - Tempo, Klarheit, Füllwörter, Satzlänge und Energie) besteht. Autoren legen die Gewichtung jeder Komponente fest, wenn sie das Szenario konfigurieren. Lernen Sie die vollständige Aufschlüsselung kennen, wie diese Punktzahlen berechnet werden und wie Sie einen Bericht interpretieren. Erfahren Sie mehr darüber, wie [Sie Ihren Virtual Coach-Leistungsbericht verstehen](/help/migrated/learners/feature-summary/virtual-coach/understand-virtual-coach-performance-report.md).
 
-Bestehende Punktzahl, Themengewichte und das Wissen/Stil-Verhältnis werden gesperrt, sobald die Rollenspiele veröffentlicht werden. Weitere Informationen finden Sie unter [Einstellungen gesperrt nach der Veröffentlichung von ](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing).
+Bestehende Punktzahl, Themengewichte und das Wissen/Stil-Verhältnis werden gesperrt, sobald die Rollenspiele veröffentlicht werden. Weitere Informationen finden Sie unter [Einstellungen gesperrt nach der Veröffentlichung von &#x200B;](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing).
 
 ## Wichtigste Funktionen
 
