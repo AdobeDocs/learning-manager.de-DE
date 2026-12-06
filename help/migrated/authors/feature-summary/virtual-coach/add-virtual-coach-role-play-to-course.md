@@ -6,13 +6,15 @@ exl-id: c33ec5e4-0e96-4452-ada7-d48f9c71a123
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: c061ccbefe8d40154220587796062d335e35de77
+source-git-commit: 374e4c4191fad77cf58e9261bc15b050cd5c074b
 workflow-type: tm+mt
-source-wordcount: '926'
+source-wordcount: '969'
 ht-degree: 0%
 ---
 
 # Hinzufügen eines virtuellen Coach-Rollenspiels zu einem Kurs
+
+## Übersicht
 
 Publish bietet einen virtuellen Coach als Rollenspiel als Arbeitshilfe und fügt diesen dann einem Kurs hinzu, damit die Teilnehmer im Rahmen einer strukturierten Lernreise darauf zugreifen können.
 
@@ -65,6 +67,8 @@ Sobald die Arbeitshilfe veröffentlicht wurde, fügen Sie sie einem beliebigen K
 >[!NOTE]
 >
 >Alle Aktualisierungen, die Sie an der Arbeitshilfe vornehmen, einschließlich Änderungen am Rollenspielinhalt, werden automatisch in allen Kursen widergespiegelt, denen sie hinzugefügt wurde. Wenn das Rollenspiel Teil einer formalen Bewertung ist, veröffentlichen Sie die Arbeitshilfe erneut, nachdem Sie Änderungen vorgenommen haben, damit die Teilnehmer die neueste Version sehen.
+>
+>Dies gilt nicht für die Mindestpunktzahl für das Bestehen, die Themengewichte, das Wissen/Stil-Verhältnis oder die Option zum Hochladen der Teilnehmerpräsentation. Sie sind gesperrt, sobald das Rollenspiel veröffentlicht wurde, sodass sie durch Aktualisieren der Arbeitshilfe nicht geändert werden können. Weitere Informationen finden Sie unter [Einstellungen gesperrt nach der Veröffentlichung von ](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing).
 
 ## Virtuellen Coach im Rahmen einer Lernreise verpacken
 

@@ -6,7 +6,7 @@ exl-id: b5cbe224-e3ee-4ac2-8d9b-95249044dfa6
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: be7170bc8e384e0084eaa62b6f31ac0332bac6b5
+source-git-commit: f087a34e49c4bb160e5a92797415abc637ff5934
 workflow-type: tm+mt
 source-wordcount: '7194'
 ht-degree: 4%
@@ -404,27 +404,26 @@ Wenn Kurse kostenpflichtig sind, können Autoren den Kurs, den Lernpfad oder den
 
 ### Automatische Team-Bildung für Team-basierte Einreichungen {#enable-auto-team-formation}
 
-Aktivieren Sie die automatische Teambildung in den Administratoreinstellungen, damit Adobe Learning Manager die eingeschriebenen Teilnehmer vor jeder Kursinstanz in Teams gruppiert.
+Aktivieren Sie die automatische Teambildung in den Administratoreinstellungen, damit Adobe Learning Manager-Gruppen die Teilnehmer vor jeder Kursinstanz für Teams registrieren.
 
 Diese Einstellung ist optional. Teameinreichungen funktionieren ohne sie, und Kursleiter können Teams manuell erstellen.
 
-Wenn Sie diese Kontoeinstellung aktivieren, gruppiert Adobe Learning Manager registrierte Teilnehmer automatisch eine bestimmte Anzahl von Tagen vor Beginn jeder Kursinstanz in Teams. Die Einstellung ist standardmäßig deaktiviert. Autoren können den Zeitplan für ihre Kurse anpassen, und Kursleiter können weiterhin Teams manuell erstellen.
+Wenn Sie diese Kontoeinstellung aktivieren, gruppiert Adobe Learning Manager die registrierten Teilnehmer automatisch eine festgelegte Anzahl von Tagen vor Beginn jeder Kursinstanz in Teams. Die Einstellung ist standardmäßig deaktiviert. Autoren können den Zeitplan für ihre Kurse anpassen, und Kursleiter können weiterhin Teams manuell erstellen.
 
 1. Wählen Sie in der Administrator-App **Einstellungen** > **Allgemein**.
-
-1. Wählen Sie im Abschnitt **Automatische Teambildung für teambasierte Einreichungen** die Option **Bearbeiten**. Die Option bleibt standardmäßig deaktiviert.
+2. Wählen Sie im Abschnitt **Automatische Teambildung für teambasierte Einreichungen** die Option **Bearbeiten**. Die Option bleibt standardmäßig deaktiviert.
 
    ![Abschnitt zur automatischen Teambildung in den allgemeinen Einstellungen](assets/Group-Team-submission-and-rubric-based-assessments-image1.png "Abschnitt zur automatischen Teambildung")
 
-1. Aktivieren Sie das Kontrollkästchen **Aktivieren**.
+3. Aktivieren Sie das Kontrollkästchen **Aktivieren**.
 
    ![Kontrollkästchen für automatische Teambildung aktivieren](assets/Group-Team-submission-and-rubric-based-assessments-image2.png "Kontrollkästchen aktivieren")
 
-1. Geben Sie unter **Zeitplan für Teambildung** die Anzahl der Tage in das Feld **Teams erstellen** ein. Der Wert muss 0 oder höher sein. Dieses Feld ist erforderlich.
+4. Geben Sie unter **Zeitplan für Teambildung** die Anzahl der Tage in das Feld **Teams erstellen** ein. Der Wert muss 0 oder höher sein. Dieses Feld ist erforderlich.
 
    ![Teamfeld im Teambildungszeitplan erstellen](assets/Group-Team-submission-and-rubric-based-assessments-image3.png "Teambildungszeitplan")
 
-1. Wählen Sie **Speichern**.
+5. Wählen Sie **Speichern**.
 
 Die Einstellung funktioniert nur für Kurse, die über ein teambasiertes Dateiübermittlungsmodul und ein Startdatum der Instanz verfügen.
 
@@ -437,7 +436,7 @@ Adobe Learning Manager wendet die Änderung nicht auf bestehende Kurse an, da di
 Sie können die Einstellung jederzeit ändern. Ihre Auswahl gilt für alle danach erstellten Kurse, bis Sie sie erneut ändern. Auf diese Weise können Sie die Richtlinie festlegen, die zu Ihrem Unternehmen passt.
 
 * Wenn Sie die Einstellung deaktivieren, funktionieren Kurse, die bereits die automatische Teambildung verwenden, weiterhin wie konfiguriert.
-* Bereits gebildete Teams bleiben an Ort und Stelle und können von den Kursleitern weiterhin bearbeitet werden.
+* Teams, die bereits gebildet wurden, bleiben an Ort und Stelle und Kursleiter können sie weiterhin bearbeiten.
 * Wenn Autoren einen neuen Kurs erstellen, können sie den Zeitplan für diesen Kurs anpassen. Hier erfahren Sie, wie Autoren Teamregeln festlegen.
 
 Nachdem Sie die Einstellung deaktiviert haben, bleiben bereits gebildete Teams an Ort und Stelle. Kursleiter können sie immer noch bearbeiten.

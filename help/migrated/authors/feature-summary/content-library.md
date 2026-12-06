@@ -6,7 +6,7 @@ exl-id: cc19eca6-6b47-44b2-ad23-2d7ad8975f65
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: c061ccbefe8d40154220587796062d335e35de77
+source-git-commit: 7c599e5211bf787e8cdb0d323fa2626d1938e71c
 workflow-type: tm+mt
 source-wordcount: '6083'
 ht-degree: 33%
@@ -227,7 +227,7 @@ Die Inhaltsbibliothek verwaltet auch die Versionierung Ihrer hochgeladenen Inhal
 
    Die Untertitel werden dann im Fluidic Player angezeigt. Die Beschriftungen entsprechen auch den [WCAG2.0-Standards](https://www.w3.org/TR/WCAG20/).
 
-   Wenn Sie der Bibliothek einen Videoinhalt hinzufügen, können Sie auch die VTT-Datei hinzufügen, bei der **&#x200B;**&#x200B;eine gültige Datei sein muss.
+   Wenn Sie der Bibliothek einen Videoinhalt hinzufügen, können Sie auch die VTT-Datei hinzufügen, bei der **** eine gültige Datei sein muss.
 
    ![](assets/webvtt.png)
 
@@ -803,7 +803,7 @@ Weitere Informationen finden Sie in diesem [Blog](https://elearning.adobe.com/20
 
 Adobe Learning Manager bietet Autoren jetzt klarere Optionen zur Verwaltung von Inhaltsaktualisierungen. Autoren können den Inhalt aktualisieren, der bereits in einem Kurs verfügbar ist. Wenn eine neue Version hinzugefügt wird, wird die Versionsnummer neben dem Inhalt angezeigt.
 
-Wenn ein Administrator einen Kurs besucht, der aktualisierte Inhalte enthält, wird ihm die Schaltfläche Aktualisieren neben der neuen Version angezeigt. Administratoren sehen auch klare Aktualisierungsoptionen, um auszuwählen, wie die neue Inhaltsversion auf die Teilnehmer angewendet wird.
+Wenn ein Autor einen Kurs besucht, der aktualisierte Inhalte enthält, wird ihm die Schaltfläche Aktualisieren neben der neuen Version angezeigt. Autoren sehen auch klare Aktualisierungsoptionen, um auszuwählen, wie die neue Inhaltsversion auf die Teilnehmer angewendet wird.
 
 | Teilnehmerstatus | Jetzt aktualisieren | Eventuell aktualisieren | Update nicht gestartet |
 |---|---|---|---|
@@ -813,6 +813,8 @@ Wenn ein Administrator einen Kurs besucht, der aktualisierte Inhalte enthält, w
 | Abgeschlossen | V2 * | V2 * | V1 (beibehalten) |
 
 (*) Gibt an, dass das Modul zurückgesetzt wird, wenn die Version aktualisiert wird.
+
+![](assets/content-expiration-date.png)
 
 Mit &quot;Update nicht gestartet&quot; sehen Teilnehmer, die den Kurs bereits abgeschlossen haben, weiterhin die ursprüngliche Inhaltsversion (V1). Dies verhindert unerwartete Wiedergabeprobleme und stellt eine konsistente Erfahrung für Teilnehmer sicher, die abgeschlossene Kurse erneut aufrufen.
 

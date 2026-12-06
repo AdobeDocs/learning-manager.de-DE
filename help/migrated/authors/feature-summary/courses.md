@@ -7,9 +7,9 @@ exl-id: c5257796-0afa-4021-bd17-d3f1e9a86948
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: f752ede2a7b2980bad014fcbcaa2d7028d695321
+source-git-commit: f087a34e49c4bb160e5a92797415abc637ff5934
 workflow-type: tm+mt
-source-wordcount: '12311'
+source-wordcount: '12319'
 ht-degree: 47%
 ---
 # Erstellen, Ändern und Veröffentlichen von Kursen
@@ -151,7 +151,7 @@ Nachdem Sie &quot;Gradebook&quot; aktiviert haben, fügen Sie Ihre Inhaltsmodule
 >
 >Die Bewertungsskala muss nicht zwischen den Bereitstellungstypen übereinstimmen. Eine von 100 bewertete Klassenzimmersitzung und ein von 10 bewertetes SCORM-Modul können im selben Schulungsbuch nebeneinander existieren. Die Formel normalisiert jeden Beitrag automatisch.
 
-### Hinzufügen eines teambasierten Einreichungsmoduls in Adobe Learning Manager
+### Hinzufügen eines teambasierten Einreichungsmoduls in Adobe Learning Manager {#add-team-based-submission-module}
 
 Fügen Sie ein Team-basiertes Modul für die Dateiübermittlung hinzu, damit ein Team-Mitglied eine Datei für das gesamte Team hochladen und festlegen kann, wie sie geprüft und bewertet wird.
 
@@ -160,33 +160,27 @@ Mit einem Team-basierten Modul zum Einreichen von Dateien kann ein Teilnehmer ei
 ### Modul zu einem Kurs hinzufügen
 
 1. Melden Sie sich bei Adobe Learning Manager als Autor an.
-
-1. Erstellen Sie in der Autoren-App einen Kurs oder öffnen Sie einen nicht veröffentlichten Kurs.
-
-1. Ein neues Aktivitätsmodul hinzufügen.
-
-1. Wählen Sie den Aktivitätstyp für die Dateiübermittlung aus.
-
-1. Wählen Sie die teambasierte Option aus. Die Option &quot;Einzel&quot; ist das frühere Modul zum Einreichen von Dateien für einzelne Teilnehmer.
+2. Erstellen Sie in der Autoren-App einen Kurs oder öffnen Sie einen nicht veröffentlichten Kurs.
+3. Ein neues Aktivitätsmodul hinzufügen.
+4. Wählen Sie den Aktivitätstyp für die Dateiübermittlung aus.
+5. Wählen Sie die teambasierte Option aus. Die Option &quot;Einzel&quot; ist das frühere Modul zum Einreichen von Dateien für einzelne Teilnehmer.
 
    ![](assets/Group-Team-submission-and-rubric-based-assessments-image4.png)
 
-1. Wählen Sie den oder die Kursleiter aus.
-
-1. Legen Sie die Moduldauer fest.
+6. Wählen Sie den oder die Kursleiter aus.
+7. Legen Sie die Moduldauer fest.
 
 Ein Kurs kann teambasierte und individuelle Einreichungsmodule umfassen. Alle Team-basierten Module in einer Kursinstanz verwenden dieselben Teams.
 
 ### Wählen Sie die Überprüfungs- und Bewertungsoptionen
 
 1. Öffnen Sie das Team-basierte Modul zum Einreichen von Dateien.
-
-1. Wählen Sie aus, ob **die Genehmigung des Reviewers erforderlich ist**.
+2. Wählen Sie aus, ob **die Genehmigung des Reviewers erforderlich ist**.
 
    * Wenn Sie sie aktivieren, muss ein Kursleiter jede Einreichung genehmigen oder ablehnen, bevor das Modul abgeschlossen wird.
    * Wenn Sie die Option deaktivieren, wird das Modul für alle Team-Mitglieder abgeschlossen, sobald das Team es übermittelt.
 
-1. Bewertungsmethode auswählen:
+3. Bewertungsmethode auswählen:
 
    * Wählen Sie eine manuelle Bewertung aus, damit der Kursleiter eine Gesamtpunktzahl eingeben kann.
    * Wählen Sie eine auf Kriterien basierende Bewertung aus, um die Punktzahl aus den Punkten jeder Evaluierungsplanoption zu berechnen. Diese Methode erfordert einen Evaluierungsplan.
@@ -206,10 +200,8 @@ Ein Evaluierungsplan umfasst Fragen, die von den Kursleitern zur Bewertung einer
 #### Aktivieren des Evaluierungsplans
 
 1. Aktivieren Sie den Evaluierungsplan.
-
-1. Geben Sie eine Beschreibung der Bewertung ein.
-
-1. Legen Sie fest, ob Teilnehmer den Evaluierungsplan anzeigen können, bevor sie ihn einreichen. Diese Option ist standardmäßig deaktiviert. Die Teilnehmer sehen die Bewertungsbeschreibung und die Beschreibung jedes Kriteriums. Sie sehen die Antwortoptionen, Punkte oder die Gewichtung nicht.
+2. Geben Sie eine Beschreibung der Bewertung ein.
+3. Legen Sie fest, ob Teilnehmer den Evaluierungsplan anzeigen können, bevor sie ihn einreichen. Diese Option ist standardmäßig deaktiviert. Die Teilnehmer sehen die Bewertungsbeschreibung und die Beschreibung jedes Kriteriums. Sie sehen die Antwortoptionen, Punkte oder die Gewichtung nicht.
 
    ![Einstellungen für den Evaluierungsplan für ein Dateiübermittlungsmodul](assets/Group-Team-submission-and-rubric-based-assessments-image6.png "Einstellungen für den Evaluierungsplan")
 
@@ -221,7 +213,7 @@ Sie können bis zu 100 Evaluierungsparameter hinzufügen. Jeder Parameter ist en
 
    ![Parameteroption mit dem Feld &quot;Parameter/Frage&quot; definieren](assets/Group-Team-submission-and-rubric-based-assessments-image7.png "Parameter definieren")
 
-1. Wählen Sie den Parametertyp:
+2. Wählen Sie den Parametertyp:
 
    * **Ziel:** Der Kursleiter wählt aus den Antwortoptionen aus. Fügen Sie die Optionen hinzu.
 
@@ -231,18 +223,15 @@ Sie können bis zu 100 Evaluierungsparameter hinzufügen. Jeder Parameter ist en
 
      ![Subjektiver Parameter mit einer beschreibenden Antwort](assets/Group-Team-submission-and-rubric-based-assessments-image9.png "Subjektiver Parameter")
 
-1. Geben Sie für einen objektiven Parameter mit kriterienbasierter Bewertung für jede Option Ganzzahlpunkte ein. Negative Zahlen sind zulässig. Für jede Option ist ein Punktwert erforderlich.
-
-1. Wählen Sie die Parametereinstellungen aus:
+3. Geben Sie für einen objektiven Parameter mit kriterienbasierter Bewertung für jede Option Ganzzahlpunkte ein. Negative Zahlen sind zulässig. Für jede Option ist ein Punktwert erforderlich.
+4. Wählen Sie die Parametereinstellungen aus:
 
    * **Erforderlich:** Der Kursleiter muss auf den Parameter antworten. Parameter, die nicht erforderlich sind, zeigen dem Kursleiter ein optionales Tag an.
    * **Reviewerbemerkungen zulassen:** Der Kursleiter kann dem Parameter Anmerkungen hinzufügen. Diese Option wird nur für objektive Parameter angezeigt.
 
-1. Damit die Kursleiter einen Kommentar für den gesamten Evaluierungsplan hinzufügen können, aktivieren Sie die allgemeinen Anmerkungen.
-
-1. Wiederholen Sie diesen Vorgang für jede Frage.
-
-1. Wählen Sie **Speichern**.
+5. Damit die Kursleiter einen Kommentar für den gesamten Evaluierungsplan hinzufügen können, aktivieren Sie die allgemeinen Anmerkungen.
+6. Wiederholen Sie diesen Vorgang für jede Frage.
+7. Wählen Sie **Speichern**.
 
 >[!NOTE]
 >
@@ -320,29 +309,25 @@ Die automatische Teamerstellung dient als Ausweichlösung, wenn Kursleiter Teams
 
 Der Kurs muss ein Team-basiertes Einreichungsmodul enthalten. Jede Instanz benötigt ein Startdatum.
 
-## Teamregeln für einen Kurs festlegen
+### Teamregeln für einen Kurs festlegen
 
 1. Öffnen Sie in der Autoren-App einen Kurs, der über ein teambasiertes Einreichungsmodul verfügt.
-
-1. Öffnen Sie die Kurseinstellungen und suchen Sie dann die Einstellung **Automatische Teambildung für Teamübermittlungen**. Es wird nur angezeigt, wenn der Kurs über mindestens ein teambasiertes Dateiübermittlungsmodul verfügt.
-
-1. Wählen Sie **Aktivieren**.
+2. Öffnen Sie die Kurseinstellungen und suchen Sie dann die Einstellung **Automatische Teambildung für Teamübermittlungen**. Es wird nur angezeigt, wenn der Kurs über mindestens ein teambasiertes Dateiübermittlungsmodul verfügt.
+3. Wählen Sie **Aktivieren**.
 
    ![Option für automatische Teambildung in den Kurseinstellungen aktivieren](assets/Group-Team-submission-and-rubric-based-assessments-image10.png "Automatische Teambildung aktivieren")
 
-1. Überprüfen Sie den **Zeitplan für die Teambildung**. Wenn Ihr Administrator die Kontoeinstellung aktiviert hat, wird die von ihm festgelegte Anzahl an Tagen angezeigt. Teams werden viele Tage vor dem Startdatum der Instanz erstellt.
-
-1. Optional: Um die Anzahl der Tage für diesen Kurs zu ändern, wählen Sie **Bearbeiten**, wählen Sie in der Warnung **Ja** aus und geben Sie dann eine neue Zahl ein.
+4. Überprüfen Sie den **Zeitplan für die Teambildung**. Wenn Ihr Administrator die Kontoeinstellung aktiviert hat, wird die von ihm festgelegte Anzahl an Tagen angezeigt. Teams werden viele Tage vor dem Startdatum der Instanz erstellt.
+5. Optional: Um die Anzahl der Tage für diesen Kurs zu ändern, wählen Sie **Bearbeiten**, wählen Sie in der Warnung **Ja** aus und geben Sie dann eine neue Zahl ein.
 
    ![Warnung beim Bearbeiten des Teambildungszeitplans angezeigt](assets/Group-Team-submission-and-rubric-based-assessments-image11.png "Warnung bearbeiten")
 
-1. Ändern Sie den Wert in einen anderen.
+6. Ändern Sie den Wert in einen anderen.
 
    ![Feld für den Teambildungszeitplan](assets/Group-Team-submission-and-rubric-based-assessments-image12.png "Wert für den Teambildungszeitplan")
 
-1. Überprüfen Sie den **Zeitplan für die Teambildung**. Es beginnt mit dem Kontowert. Um eine andere Vorlaufzeit zu verwenden, geben Sie eine neue Anzahl von Tagen ein.
-
-1. Legen Sie fest, wie Teams gebildet werden. Geben Sie 1 oder höher ein. Ein Team kann bis zu 100 Mitglieder haben.
+7. Überprüfen Sie den **Zeitplan für die Teambildung**. Es beginnt mit dem Kontowert. Um eine andere Vorlaufzeit zu verwenden, geben Sie eine neue Anzahl von Tagen ein.
+8. Legen Sie fest, wie Teams gebildet werden. Geben Sie 1 oder höher ein. Ein Team kann bis zu 100 Mitglieder haben.
 
    * Wählen Sie **Mitglieder pro Team** und geben Sie die Anzahl der Teilnehmer für jedes Team ein.
 
@@ -352,7 +337,7 @@ Der Kurs muss ein Team-basiertes Einreichungsmodul enthalten. Jede Instanz benö
 
      ![Option &quot;Anzahl Teams&quot;](assets/Group-Team-submission-and-rubric-based-assessments-image14.png "Anzahl Teams")
 
-1. Speichern Sie Ihre Änderungen und veröffentlichen Sie dann den Kurs.
+9. Speichern Sie Ihre Änderungen und veröffentlichen Sie dann den Kurs.
 
 >[!WARNING]
 >
@@ -360,29 +345,30 @@ Der Kurs muss ein Team-basiertes Einreichungsmodul enthalten. Jede Instanz benö
 
 ![Kurs mit automatischen Teambildungseinstellungen veröffentlicht](assets/Group-Team-submission-and-rubric-based-assessments-image15.png "Kurseinstellungen veröffentlicht")
 
-## Festlegen des Startdatums für die Instanz
+### Festlegen des Startdatums für die Instanz
 
 1. Öffnen Sie die Kursinstanz.
-
-1. Geben Sie ein Startdatum ein und wählen Sie **Speichern**.
+2. Geben Sie ein Startdatum ein und wählen Sie **Speichern**.
 
    ![Feld für das Startdatum der Instanz](assets/Group-Team-submission-and-rubric-based-assessments-image16.png "Startdatum der Instanz")
 
 Teams werden am Tag der Vorlaufzeit um 12:00 Uhr in der Zeitzone der Instanz erstellt. Beispielsweise werden Teams mit einer Vorlaufzeit von 3 Tagen drei Tage vor dem Startdatum um 12:00 Uhr erstellt. Das Startdatum legt nur diesen Zeitpunkt fest. Die Registrierung wird nicht blockiert.
 
-## Ändern der Teamregeln nach der Veröffentlichung
+### Ändern der Teamregeln nach der Veröffentlichung
 
 Sie können die Regel **Mitglieder pro Team** oder **Anzahl der Teams** jederzeit ändern. Die Änderung gilt für alle Instanzen, wird jedoch nur wirksam, wenn noch keine Teams erstellt wurden. Bereits vorhandene Teams werden nie neu gruppiert.
 
-## Teambasierte Kurse in Lernpfaden verwenden
+### Teambasierte Kurse in Lernpfaden verwenden
 
 Teams gehören zur Kursinstanz. Wenn Sie einem Lernpfad einen teambasierten Kurs hinzufügen, legen Sie die Vorlaufzeit und das Startdatum für die Kursinstanz fest, nicht für den Lernpfad. Informationen zur Aufteilung der Teilnehmer finden Sie unter Teameinstellungen und -beschränkungen.
 
-## Fehlerbehebung
+### Fehlerbehebung
 
-**Für eine Instanz wurden keine Teams erstellt.** Überprüfen Sie, ob die Instanz über ein Startdatum verfügt. Die automatische Erstellung wird nicht ohne ausgeführt. Überprüfen Sie auch, ob die automatische Teambildung für den Kurs aktiviert ist. Für eine Instanz, die in Kürze beginnt, wurden keine Teams erstellt.
+**Für eine Instanz wurden keine Teams erstellt.**
+Überprüfen Sie, ob die Instanz über ein Startdatum verfügt. Die automatische Erstellung wird nicht ohne ausgeführt. Überprüfen Sie auch, ob die automatische Teambildung für den Kurs aktiviert ist. Für eine Instanz, die in Kürze beginnt, wurden keine Teams erstellt.
 
-**Sie können die Einstellung auf Kursebene nicht finden.** Die Einstellung wird nur angezeigt, wenn der Kurs über mindestens ein Team-basiertes Modul verfügt. Fügen Sie vor der Veröffentlichung eine hinzu.
+**Sie können die Einstellung auf Kursebene nicht finden.**
+Die Einstellung wird nur angezeigt, wenn der Kurs über mindestens ein Team-basiertes Modul verfügt. Fügen Sie vor der Veröffentlichung eine hinzu.
 
 **Sie haben die Regeln geändert, die Teams jedoch nicht.** Die Regeln gelten nur, wenn für die Instanz keine Teams erstellt wurden. Um vorhandene Teams zu ändern, bitten Sie den Kursleiter, sie zu bearbeiten.
 
@@ -838,7 +824,7 @@ Führen Sie die folgenden Schritte aus, um ein Inhaltsmodul hinzuzufügen:
 
    *VC-Modul hinzufügen*
 
-   Wenn Sie einen Kurs mithilfe des Konfigurationsdialogfelds &quot;Virtuelles Klassenzimmer&quot; erstellen, stellen Sie das **Konferenzsystem** auf die von Ihnen erstellte Teams-Verbindung ein. Wählen Sie aus, ob Sie einen Meetingorganisator für die Veranstaltung wünschen.
+   Wenn Sie einen Kurs mithilfe des Konfigurationsdialogfelds &amp;quot;Virtuelles Klassenzimmer&amp;quot; erstellen, stellen Sie das **Konferenzsystem** auf die von Ihnen erstellte Teams-Verbindung ein. Wählen Sie aus, ob Sie einen Meetingorganisator für die Veranstaltung wünschen.
 
    Wenn Sie **Ja** für einen Meetingveranstalter auswählen, müssen Sie den Namen des Veranstalters eingeben. Geben Sie den Namen ein und wählen Sie den Organisator aus.
 
@@ -1497,7 +1483,7 @@ Sie können in Learning Manager mit den Menüoptionen „Veröffentlichen“ Kur
 1. Melden Sie sich mit Adobe-Anmeldeinformationen an. Wenn Sie noch keine Adobe ID haben, klicken Sie auf **[!UICONTROL Konto erstellen]**. Nach der Autorisierung werden Sie zur Seite für die Veröffentlichung von Modulen weitergeleitet.
 1. Geben Sie alle Basisinformationen über das Modul ein und klicken Sie auf „Veröffentlichen“.
 
-Sie sehen das veröffentlichte Modul auf der Modulseite von Learning Manager. Weitere Informationen finden Sie unter [Projekt in Adobe Learning Manager veröffentlichen](https://helpx.adobe.com/de/captivate/classic/publish-project-to-captivate-prime.html).
+Sie sehen das veröffentlichte Modul auf der Modulseite von Learning Manager. Weitere Informationen finden Sie unter [Projekt in Adobe Learning Manager veröffentlichen](https://helpx.adobe.com/captivate/classic/publish-project-to-captivate-prime.html).
 
 ## Kurseffektivität {#courseeffectiveness}
 

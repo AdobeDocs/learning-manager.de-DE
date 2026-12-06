@@ -6,9 +6,9 @@ exl-id: f37e93ef-6d76-4b7c-b4c3-f3f8c57b143c
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: c061ccbefe8d40154220587796062d335e35de77
+source-git-commit: 374e4c4191fad77cf58e9261bc15b050cd5c074b
 workflow-type: tm+mt
-source-wordcount: '365'
+source-wordcount: '406'
 ht-degree: 0%
 ---
 
@@ -23,7 +23,9 @@ Vorlagen sind nach Domäne, Simulationstyp und Sprache organisiert. Verwenden Si
 >[!TIP]
 >
 >Wenn Sie eine Vorlage auswählen, werden Sie nicht an die Standardkonfiguration gebunden. Alle Felder, einschließlich des persönlichen Hintergrunds, der Themen, der Bewertungsgewichte und des Öffnens der Unterhaltung, können bearbeitet werden, nachdem Sie die Vorlage ausgewählt haben. Vorlagen sollten als Ausgangspunkt und nicht als fertiges Design dienen. Ausführliche Erläuterungen zu den einzelnen konfigurierbaren Feldern finden Sie unter [Erstellen und Veröffentlichen eines virtuellen Coach-Rollenspiels](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md).
-
+>
+>
+>Beachten Sie vor der Veröffentlichung, dass die Mindestpunktzahl für das Bestehen, die Themengewichte, das Wissen/Stil-Verhältnis und die Option zum Hochladen der Teilnehmerpräsentation nur bearbeitet werden können, bis das Rollenspiel veröffentlicht wird. Danach sind sie gesperrt. Weitere Informationen finden Sie unter [Einstellungen gesperrt nach der Veröffentlichung von ](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing).
 
 1. Melden Sie sich bei Adobe Learning Manager als Autor an.
 2. Wählen Sie im linken Navigationsbereich **Virtueller Coach** aus.
