@@ -6,9 +6,9 @@ exl-id: 7047c89f-5f1c-4e0a-a908-20ef0eb9667d
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: c061ccbefe8d40154220587796062d335e35de77
+source-git-commit: d0e6ca1bc7e74c18b555ee253caae2ee4b7c8943
 workflow-type: tm+mt
-source-wordcount: '2307'
+source-wordcount: '2430'
 ht-degree: 1%
 ---
 # Erweiterte Einstellungen in Adobe Learning Manager
@@ -322,6 +322,23 @@ Weitere Informationen finden Sie unter [Feiertage verwalten](../../../getting-st
 Erstellen und verwalten Sie eine Bibliothek mit physischen oder virtuellen Schulungsräumen. Diese Standorte können von Autoren und Administratoren verwendet werden, um ILT-Veranstaltungen (Instructor-Led Training = Schulungen mit Kursleiter) einzurichten. Die Funktion stellt sicher, dass die Details zum Schulungsraum, wie z. B. Sitzbeschränkungen und Standortinformationen, vorkonfiguriert und leicht zugänglich sind.
 
 Weitere Informationen finden Sie unter [Klassenzimmerspeicherorte in Adobe Learning Manager hinzufügen](/help/migrated/administrators/feature-summary/classroom.md).
+
+## Öffentlicher Katalog
+
+Mit der Einstellung &quot;Öffentlicher Katalog&quot; in Adobe Learning Manager können Administratoren den Besuchern Lerninhalte zugänglich machen, ohne dass sie sich anmelden müssen. Administratoren können steuern, welche Kataloge öffentlich verfügbar sind, konfigurieren, wie Suchbegriffe und KI-Engine öffentliche Lernseiten erkennen, und die Datenbereitstellung für benutzerdefinierte oder Headless-Lernerlebnisse mithilfe von Service-Endpunkten und zulässigen Domänen einrichten.
+
+<!-- Administrators can control which catalogs are publicly available, enable content playback for eligible learning modules, and configure how search engines and AI assistants discover public learning pages.-->
+
+**Hauptpunkte**
+
+- Bestimmte Kataloge auswählen oder alle Kataloge öffentlich zugänglich machen
+- Ermöglichen Sie Besuchern das Durchsuchen von Kursen, Lernpfaden und Zertifizierungen, ohne sich anzumelden.
+  <!-- Enable content playback for supported self-paced learning modules marked for public consumption by authors.-->
+- Konfigurieren Sie die öffentliche Auffindbarkeit und steuern Sie den Zugriff für Such- und AI-Crawler.
+- Konfigurieren Sie Standard- und individuelle Lernobjektmetadaten.
+- Verwalten Sie die Einstellungen zur Datenbereitstellung für benutzerdefinierte oder Headless-Lernerlebnisse.
+
+Weitere Informationen finden Sie unter [Nicht angemeldetes Lernen im Adobe Learning Manager](../non-logged-in-experience.md).
 
 ## Berichte
 

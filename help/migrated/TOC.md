@@ -3,10 +3,10 @@ user-guide-title: Leitfaden für Adobe Learning Manager
 breadcrumb-title: Learning Manager
 user-guide-description: Dokumentation für Adobe Learning Manager
 nudge: true
-source-git-commit: f00d2be7e631c4c16cde39f504897731a12acd37
+source-git-commit: a5927951997c5901a39d8c8c040d9996eca4435f
 workflow-type: tm+mt
-source-wordcount: '1941'
-ht-degree: 32%
+source-wordcount: '1948'
+ht-degree: 31%
 ---
 
 # Benutzerhandbuch für Adobe Learning Manager {#using}
@@ -67,6 +67,7 @@ ht-degree: 32%
     * [Aktive Felder](/help/migrated/administrators/feature-summary/active-fields.md)
   * [Abgesicherten Prüfungsbrowser aktivieren](./administrators/feature-summary/safe-exam-browser.md)
   * [Standorte für Klassenzimmer hinzufügen](administrators/feature-summary/classroom.md)
+  * [Nicht angemeldeter Kurs in Adobe Learning Manager](/help/migrated/administrators/feature-summary/non-logged-in-experience.md)
   * [Erstellen von Kursinstanzen und Lernpfaden](administrators/feature-summary/courses.md)
   * [Einreichungen von Gruppen (Teams) und auf Rubriken basierende Bewertungen](/help/migrated/administrators/feature-summary/team-submissions-and-rubrics.md)
   * [Modulzugriffszeitsteuerung](/help/migrated/administrators/feature-summary/module-access-time-control.md)
@@ -88,7 +89,6 @@ ht-degree: 32%
       * [Übersicht](/help/migrated/administrators/feature-summary/experience-builder/customization-overview.md)
       * [Experience Builder anpassen](/help/migrated/administrators/feature-summary/experience-builder/customization-experience-builder.md)
     * [Richtlinien und Einschränkungen von Experience Builder](/help/migrated/administrators/feature-summary/experience-builder/experience-builder-guidelines.md)
-    * [Nicht angemeldete Benutzererfahrung in Experience Builder](/help/migrated/administrators/feature-summary/experience-builder/non-logged-in-experience.md)
     * [Nicht angemeldete Menü-URL für Selbstregistrierung verwenden](/help/migrated/administrators/feature-summary/experience-builder/non-logged-in-menu-url-self-registration.md)
   * Einstellungen {#settings}
     * [Übersicht](/help/migrated/administrators/feature-summary/settings/settings-overview.md)
@@ -170,7 +170,6 @@ ht-degree: 32%
   * [Kenntnisse Kenntnisdomänen zuordnen](administrators/feature-summary/curation-skills.md)
   * [Native Erweiterbarkeit](administrators/feature-summary/native-extensibility.md)
   * [Mehrfachregistrierung](administrators/feature-summary/multiple-enrollment.md)
-  * [Oberfläche für nicht angemeldete Teilnehmer](administrators/feature-summary/non-logged-in-experience-learners.md)
   * [Lernprogramme](administrators/feature-summary/learning-programs.md)
   * [Produktterminologie](administrators/feature-summary/product-terminology.md)
 * Integrations-Admin {#integration}
@@ -226,6 +225,7 @@ ht-degree: 32%
   * [Anmeldung für Benutzer](authors/feature-summary/user-login.md)
   * [Inhaltsbibliothek](authors/feature-summary/content-library.md)
   * [Kurse erstellen, ändern und veröffentlichen](authors/feature-summary/courses.md)
+  * [Erstellen eines nicht angemeldeten Kurses](./authors/feature-summary/non-logged-in-course.md)
   * [Erstellen Sie einen Kurs mit &quot;Abgesicherter Prüfungsbrowser&quot;](./authors/feature-summary/create-a-course-with-safe-exam-browser.md)
   * [Erstellen eines Lernpfads](/help/migrated/authors/feature-summary/create-learning-path.md)
   * [Kataloge](authors/feature-summary/catalogs.md)
@@ -311,6 +311,7 @@ ht-degree: 32%
   * [Anmelden](learners/feature-summary/user-login.md)
   * [Profileinstellungen](learners/feature-summary/settings.md)
   * [Kataloge](learners/feature-summary/catalogs.md)
+  * [Kurse im öffentlichen Katalog erkunden](../migrated/learners/feature-summary/non-logged-in-course-learners.md)
   * Virtueller Coach {#virtualcoach}
     * [Mit Virtual Coach ein Rollenspiel üben](learners/feature-summary/virtual-coach/practice-role-play-with-virtual-coach.md)
     * [Verstehen Ihres Virtual Coach-Leistungsberichts](learners/feature-summary/virtual-coach/understand-virtual-coach-performance-report.md)

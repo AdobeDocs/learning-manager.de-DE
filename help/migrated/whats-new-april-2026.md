@@ -6,7 +6,7 @@ exl-id: da46f186-3ff3-422a-af49-31c7405fd584
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: c061ccbefe8d40154220587796062d335e35de77
+source-git-commit: 20a0924f2fb9abe907806aae75fc4da118c33c84
 workflow-type: tm+mt
 source-wordcount: '1802'
 ht-degree: 0%
@@ -99,7 +99,7 @@ Die Funktion umfasst einen Drag-and-Drop-Editor, dynamische Felder, mehrsprachig
 
 Das nicht angemeldete Erlebnis in Experience Builder ermöglicht es Unternehmen, ihre Lerninhalte und Portalseiten für alle Besucher anzuzeigen, einschließlich derjenigen, die sich nicht angemeldet haben. Diese Funktion soll potenzielle Teilnehmer anziehen, informieren und ansprechen, indem sie eine reibungslose und markenkonforme Vorschau Ihrer Schulungsangebote bietet, bevor sie sich anmelden oder registrieren müssen.
 
-[Nicht angemeldetes Erlebnis in Experience Builder anzeigen](/help/migrated/administrators/feature-summary/experience-builder/non-logged-in-experience.md)
+[Nicht angemeldetes Erlebnis in Experience Builder anzeigen](./administrators/feature-summary/non-logged-in-experience.md)
 
 ## Erweiterte Suchverbesserungen
 

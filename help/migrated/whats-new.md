@@ -6,17 +6,11 @@ exl-id: da46f186-3ff3-422a-af49-31c7405fd584
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: ef9a0b2025b894d8bf1211ab868d6a8e21426570
+source-git-commit: ae406a00ff3ec19086b6d293c7bea86087ead918
 workflow-type: tm+mt
-source-wordcount: '4825'
+source-wordcount: '4718'
 ht-degree: 2%
 ---
-
->[!IMPORTANT]
->
->**Haftungsausschluss**
->
->Beta-Funktionen können Mängel enthalten und werden &quot;wie besehen&quot; ohne jegliche Gewährleistung bereitgestellt. Adobe hat das alleinige Ermessen, ob Betafunktionen allgemein verfügbar gemacht werden sollen. Adobe ist nicht verpflichtet, die Beta-Funktionen zu verwalten, zu korrigieren, zu aktualisieren, zu ändern, zu ändern oder auf andere Weise (über Adobe Support Services oder auf andere Weise) zu unterstützen. Sollte eine Beta-Funktion allgemein verfügbar werden, kann sie zusätzlichen Nutzungsbedingungen einschließlich ggf. anfallender Gebühren unterliegen. Beta-Funktionen können sich ohne vorherige Ankündigung ändern, einschließlich der Kündigung. Kunden wird empfohlen, mit Vorsicht vorzugehen und sich in keiner Weise auf die ununterbrochene oder fehlerfreie Funktion oder Leistung der Betafunktionen zu verlassen. Dementsprechend erfolgt jede Nutzung der Beta-Funktionen auf eigenes Risiko des Kunden. Die Produktfunktionen und die zugehörige Dokumentation können sich mit der Weiterentwicklung der Funktion ändern. Diese Dokumentation spiegelt die aktuelle Beta-Erfahrung wider und sollte nicht als endgültige oder vollständige Produktdokumentation betrachtet werden.
 
 # Neue Funktionen in der Adobe Learning Manager-Version Dezember 2026
 
@@ -293,42 +287,27 @@ Wenn Autoren einen Kurs oder Lernpfad hinzufügen, werden in einem Fenster vorha
 
 ## Verbesserungen, die nicht angemeldet sind
 
-Learning Manager ermöglicht jetzt einen kontrollierten Zugriff auf Lerninhalte, ohne dass sich Benutzer anmelden müssen. Administratoren können angeben, welche Kataloge öffentlich sind, während Autoren bestimmen können, welche Kurse und Module ohne Konto verfügbar sind. Öffentliche Inhalte werden als durchsuchbare, KI-lesbare Seiten veröffentlicht, sodass die Akademie über Suchmaschinen-Engine und KI-Assistenten wie Claude und ChatGPT auffindbar ist. Die anonyme Nutzung wird pro Besucher verfolgt und getrennt von der angemeldeten Nutzung gemeldet.
-
-### Inhaltsnutzung ohne Anmeldung
-
-Besucher Ihrer öffentlichen Akademie können jetzt ausgewählte Inhalte direkt von der Kursübersichtsseite aus abspielen, ohne dass ein Konto, eine E-Mail oder ein Formular erforderlich sind.
-
-* **Nicht angemeldeten Zugriff aktivieren oder deaktivieren:** Administratoren können die nicht angemeldete Inhaltsnutzung für das gesamte Konto aktivieren oder deaktivieren.
-* **Stellen Sie Kurse oder Module ohne Anmeldung zur Verfügung:** Autoren können einen ganzen Kurs ohne Anmeldung zur Verfügung stellen oder nur bestimmte Module öffnen, z. B. ein kostenloses Einführungsmodul, bevor Sie erweiterte Inhalte durchsuchen.
-* **Einstellungen aus Kursen erben:** Lernpfade und Zertifizierungen folgen den Einstellungen der darin enthaltenen Kurse, ohne dass eine zusätzliche Einrichtung erforderlich ist.
-* **Inhalt anzeigen, ohne sich anzumelden:** Nicht authentifizierte Teilnehmer können verfügbare, nicht angemeldete Inhalte anzeigen, ohne sich bei ihrem Konto anzumelden.
-* **Nur Inhalte zum Selbststudium:** Lizenzinhalte von Drittanbietern und erworbene Kataloginhalte können ohne Anmeldung nicht verfügbar gemacht werden.
-* **Berichte über anonymen Verbrauch:** Es kann ein Bericht über monatlichen nicht angemeldeten Verbrauch erstellt werden.
-* **Aktivieren Sie nicht angemeldete Lerninhalte plattformübergreifend:** Die Nutzung nicht angemeldeter Inhalte wird auf nativen Adobe Learning Manager im Web und auf Mobilgeräten, auf Headless-Bereitstellungen und auf Adobe Experience Manager Sites-Widget-basierten Akademien unterstützt.
+Adobe Learning Manager ermöglicht jetzt einen kontrollierten Zugriff auf Lerninhalte, ohne dass sich Benutzer anmelden müssen. Administratoren können angeben, welche Kataloge öffentlich sind. Schulungsübersichten im öffentlichen Katalog werden als durchsuchbare, KI-lesbare Seiten veröffentlicht, sodass die Akademie über Suchmaschinen-Engine und KI-Assistenten wie Claude und ChatGPT auffindbar ist.
 
 ### Öffentliche Kataloge auswählen
 
-Administratoren können jetzt die spezifischen Kataloge auswählen, die in der öffentlichen Akademie angezeigt werden. Nur diese Kataloge können von anonymen Besuchern durchsucht und von Suchmaschinen-Engine und KI-Assistenten indiziert werden. Testkurse oder interne Inhalte bleiben also privat.
- 
+Administratoren können jetzt bestimmte Kataloge auswählen, die in der öffentlichen Akademie angezeigt werden. Nur diese Kataloge können von anonymen Besuchern durchsucht und von Suchmaschinen-Engine und KI-Assistenten indiziert werden. Testkurse oder interne Inhalte bleiben also privat.
 
-### In Suchmaschinen-Engine und KI-Assistenten finden (Beta)
+### In Such-Enginen und KI-Assistenten entdecken
 
 Adobe Learning Manager kann jetzt Ihre öffentliche Akademie über Suchmaschinen-Engine wie Google und KI-Assistenten wie ChatGPT, Claude und Gemini auffindbar machen. Ihre Kurse können dann in Suchergebnissen und AI-generierten Antworten angezeigt werden, die Ihrer Akademie zugeordnet sind.
 
-* Mithilfe von Steuerelementen auf Kontoebene können Administratoren entscheiden, ob Crawler auf die öffentliche Akademie zugreifen können und ob ihre Inhalte indiziert werden können.
+* Mithilfe von Steuerelementen auf Kontoebene können Administratoren entscheiden, ob Crawler auf die öffentliche Akademie zugreifen können und ob der Seiteninhalt indiziert werden kann.
 * Jede Akademie erhält eine eigene Sitemap und robots.txt, die automatisch aus den Katalogen generiert werden, die Sie veröffentlicht haben.
 * Für Crawler sind Seiten vorab gerendert, sodass KI-Assistenten, die kein JavaScript ausführen, diese weiterhin lesen können.
-* Crawler sehen nur, worauf ein Besucher zugreifen kann. Geschützte Inhalte werden nie gelegt.
-* Meta-Titel, Beschreibung und strukturierte Daten: Adobe Learning Manager generiert sie basierend auf den Lernmetadaten automatisch für jeden Kurs, jeden Lernpfad und jede Zertifizierung.
+* Crawler sehen immer nur, worauf ein Besucher zugreifen kann.
+* Meta-Titel, Beschreibung und strukturierte Daten: Adobe Learning Manager kann sie basierend auf Lern-Metadaten automatisch für jeden Kurs, jeden Lernpfad und jede Zertifizierung generieren.
 
 >[!NOTE]
 >
 >Die KI- und Sucherkennung auf nativem Adobe Learning Manager erfordert eine benutzerdefinierte Domäne. Headless-Bereitstellungen müssen Teile des Setups in ihrer eigenen Umgebung implementieren.
 
->[!NOTE]
->
->Die Dokumentation für diese Funktion wird in Kürze verfügbar sein.
+[Weitere Informationen](/help/migrated/administrators/feature-summary/non-logged-in-experience.md).
 
 ## Kurs einstellen, ohne einen Lernpfad unzugänglich zu machen
 
@@ -349,6 +328,31 @@ Wenn Benutzer **Registrieren** auf einer Seite auswählen, die über diese URL e
 Der Report Builder enthält jetzt den Datasetnamen in den Standardspaltenüberschriften der heruntergeladenen Berichte. Der Name aus dem Lernobjektdataset wird daher als **Lernobjekt - Name** anstelle von **Name** angezeigt. Bei aggregierten Spalten enthält die Überschrift auch die Funktion, z. B. &quot;**Anzahl der Lernobjekte - ID**&quot;. Wenn Sie einen benutzerdefinierten Namen in das Feld **Alias** einer Spalte eingeben, wird dieser Alias als Überschrift verwendet und bleibt unverändert.
 
 Nach dem Upgrade werden in vorhandenen Berichten ohne benutzerdefinierte Aliase die aktualisierten Überschriften angezeigt, während Berichtsdaten, Filter und Zeitpläne davon nicht betroffen sind. Wenn Ihre Skripte, Kalkulationstabellen, Business Intelligence-Dashboards oder Integrationen Spalten nach Überschrift referenzieren, aktualisieren Sie sie auf die neuen Namen oder legen Sie einen benutzerdefinierten Alias fest, um eine bestimmte Überschrift beizubehalten.
+
+## Adobe Learning Manager Content Composer (Beta)
+
+Autoren können jetzt Webinhalte und PDF direkt in ihre Kurse einbetten. Dieses Beta-Update verbessert auch KI-unterstütztes Authoring, Kursnavigation und das Quizerlebnis auf Mobilgeräten.
+
+### Webinhalte und PDF einbetten
+
+Verwenden Sie den Block [Webobjekt](./authors/feature-summary/content-composer/add-content-component.md#add-a-web-object), um eine Webseite per URL hinzuzufügen, Einbettungscode einzufügen oder eine PDF mit bis zu 100 MB hochzuladen. Autoren können eine Vorschau einer PDF anzeigen, während sie hochgeladen wird. Der Block behält die hochgeladene PDF bei, wenn die Autoren zu einem anderen Quelltyp wechseln.
+
+### Verbesserungen beim Authoring
+
+- Kurskonturen schlagen vor, Themen zusammenzuführen, die über eingeschränktes Quell-Material verfügen. Content Composer prüft auch KI-generierte Inhalte, bevor er sie einem Kurs hinzufügt.
+- Mit den Voreinstellungen im Kontomenü können Autoren das Design und die Sprache der Anwendung ändern. &quot;Zuletzt verwendet&quot; zeigt jetzt nur Projekte an, deren Eigentümer der Autor ist.
+- Der Browser warnt Autoren, bevor sie die Seite neu laden oder schließen, während Content Composer Inhalte generiert, auf eine Eingabeaufforderung reagiert oder eine Datei hochlädt.
+
+### Teilnehmernavigation und Tests
+
+- Teilnehmer können das Inhaltsverzeichnis in Kursen, die in Adobe Learning Manager veröffentlicht oder als SCORM-Pakete exportiert wurden, ausblenden. Auf Mobilgeräten wird das Inhaltsverzeichnis über den Kursinhalten geöffnet.
+- Bearbeitungen der Quizoption durch den AI-Assistenten werden jetzt im Editor angezeigt. Nach der Einreichung werden die richtigen Antworten hervorgehoben, und die Quizergebnisse passen auf kleinere Bildschirme.
+
+### Frühere Beta-Verbesserungen für Veröffentlichung und Video
+
+Ein früheres Beta-Update verbesserte die Zuverlässigkeit beim Herunterladen großer SCORM-Pakete oder bei der Veröffentlichung großer Kurse in Adobe Learning Manager. Hochgeladene Videos können jetzt abgespielt und gesucht werden, bevor die vollständige Datei geladen wird, und Autoren können eine Vorschau eines Videos anzeigen, sobald sie es für den Upload auswählen.
+
+[Weitere Informationen](./authors/feature-summary/content-composer/content-composer-help.md)
 
 ## Live-Hub
 

@@ -6,9 +6,9 @@ exl-id: f37e93ef-6d76-4b7c-b4c3-f3f8c57b143c
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: c061ccbefe8d40154220587796062d335e35de77
+source-git-commit: 374e4c4191fad77cf58e9261bc15b050cd5c074b
 workflow-type: tm+mt
-source-wordcount: '4850'
+source-wordcount: '5730'
 ht-degree: 0%
 ---
 
@@ -147,6 +147,8 @@ Nachdem Sie die relevanten Informationen eingegeben haben, wählen Sie **Speiche
 >[!NOTE]
 >
 >Änderungen an den persönlichen Einstellungen werden sofort für alle unveröffentlichten Rollenspiele wirksam. Wenn Sie ein Rollenspiel bearbeiten, das bereits veröffentlicht ist und Teilnehmern zugewiesen wurde, veröffentlichen Sie es erneut, um die aktualisierte Person auf zukünftige Sitzungen anzuwenden.
+>
+>Dies gilt nur für persönliche Einstellungen. Die Option zum Bestehen der Mindestpunktzahl, die Themengewichte, das Wissen/Stil-Verhältnis und das Hochladen der Teilnehmerpräsentation sind gesperrt, sobald die Rollenspiele veröffentlicht wurden, sodass Bearbeitung und erneute Veröffentlichung diese nicht ändern können. Weitere Informationen finden Sie unter [Einstellungen gesperrt nach der Veröffentlichung von &#x200B;](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing).
 
 ## Konfigurieren einer Präsentation für Ihre Simulation
 
@@ -166,6 +168,8 @@ Sobald Sie eine Präsentation hochladen, wird die Option **Teilnehmern das Hochl
 Wählen Sie **Teilnehmern das Hochladen einer eigenen Präsentation erlauben**, wenn jeder Teilnehmer mit einer eigenen Version einer Präsentation anstatt mit einer freigegebenen üben soll. Dies ist nützlich, wenn die Teilnehmer anhand einer von ihnen persönlich vorbereiteten Präsentation bewertet werden, z. B. bei einem Geschäftsbericht oder einem individuellen Verkaufsgespräch. Dieser Umschalter ist standardmäßig deaktiviert. Wenn diese Option aktiviert ist, wird den Teilnehmern zu Beginn ihrer Sitzung eine Upload-Aufforderung angezeigt.
 
 >[!NOTE]
+>
+>Die Option zum Hochladen der Teilnehmerpräsentation ist nach der Veröffentlichung gesperrt. Der Schalter &quot;Teilnehmern das Hochladen ihrer eigenen Präsentation erlauben&quot; kann nicht mehr geändert werden, nachdem das Rollenspiel veröffentlicht wurde. Die Präsentationseinstellungen bleiben bei der Veröffentlichung gesperrt, um ein konsistentes Lernerlebnis und einheitliche Bewertungskriterien zu gewährleisten. Wenn Sie diesen Schalter anschließend ändern, werden zwei verschiedene Erlebnisse erstellt: Einige Teilnehmer hätten nur die Standardpräsentation verwendet, während andere ihre eigenen hochladen konnten. Die Teilnehmer würden tatsächlich verschiedene Versionen derselben Bewertung abschließen, sodass ihre Leistung nicht fair verglichen werden konnte. Es kann sich auch darauf auswirken, wie konsistent die KI-Person Feedback gibt, da ihre Antworten möglicherweise auf den erwarteten Präsentationsinhalt kalibriert werden. Sie müssen eine Standardpräsentation hochladen, bevor Sie diese Option aktivieren können, damit jedem Teilnehmer mindestens eine Präsentation zur Verfügung steht, auch wenn er keine eigene Präsentation hochladen kann. Weitere Informationen finden Sie unter [Einstellungen gesperrt nach der Veröffentlichung von &#x200B;](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing).
 >
 >Stellen Sie sicher, dass alle von Ihnen hochgeladenen Präsentationen zugänglich sind. Verwende einen ausreichenden Farbkontrast, füge Alternativtext zu Bildern hinzu, und vermeide Inhalte, die ausschließlich auf Farbe basieren, um eine bestimmte Bedeutung zu vermitteln.
 
@@ -277,6 +281,10 @@ Jede Zeile in der Thementabelle stellt einen erforderlichen Unterhaltungsbereich
 | Hilfreicher Link | Eine optionale URL, die auf der Analyseseite des Teilnehmers neben den Bewertungskriterien angezeigt wird |
 | Erstellen oder Unterbrechen | Wenn diese Option aktiviert ist und der Teilnehmer dieses Thema überhaupt nicht anspricht, beträgt die Endpunktzahl der Simulation 0, unabhängig von der Leistung in anderen Themen. |
 
+>[!NOTE]
+>
+>Die Themengewichte werden nach der Veröffentlichung gesperrt. Der jedem Bewertungsthema zugewiesene Prozentsatz (z. B. Einwandsbehandlung = 25 % und Produktwissen = 30 %) muss 100 % betragen. Die Themengewichte bestimmen direkt, wie die Punktzahlen berechnet werden. Wenn Sie sie nach der Veröffentlichung ändern, werden frühere Teilnehmer nach anderen Kriterien bewertet als die späteren Teilnehmer. Historische Leistungsdaten wären nicht mehr vergleichbar, und abgeschlossene Bewertungen könnten für ungültig erklärt werden. Weitere Informationen finden Sie unter [Einstellungen gesperrt nach der Veröffentlichung von &#x200B;](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing).
+
 ![](/help/migrated/authors/feature-summary/assets/virtual_coach6.png)
 *Jede Themenzeile definiert, was ausgewertet werden soll, wie viel sie wert ist und ob sie übergeben werden muss.*
 
@@ -286,7 +294,7 @@ Jede Zeile in der Thementabelle stellt einen erforderlichen Unterhaltungsbereich
 2. Wählen Sie **Thema hinzufügen**. Eine neue Zeile wird mit leeren Feldern angezeigt.
 3. Geben Sie den Themennamen in das Feld **Thema** ein. Verwenden Sie eine kurze, beschreibende Beschriftung, die den Unterhaltungsbereich widerspiegelt, z. B. `Opening and Rapport`, `Handling Objections` oder `Agreeing Next Steps`.
 4. Geben Sie die Bewertungsrichtlinien im Feld **Bewertungsrichtlinien** ein. Schreiben Sie diese als Abschlussanweisung, die mit &quot;Um dieses Thema erfolgreich abzudecken, muss der Teilnehmer ...&quot; beginnt.
-5. Geben Sie einen Prozentwert in das Feld **Gewicht** ein. Verteilen Sie die Gewichtungen auf alle Themen, sodass die Summe 100 % beträgt.
+5. Geben Sie einen Prozentwert in das Feld **Gewicht** ein. Verteilen Sie die Gewichtungen auf alle Themen, sodass die Summe 100 % beträgt. Die Gewichtung wird gesperrt, sobald das Rollenspiel veröffentlicht wird.
 6. Wählen Sie optional **Klicken Sie, um Video hinzuzufügen**, um ein Beispielvideo anzuhängen, oder **Klicken Sie, um URL hinzuzufügen**, um einen hilfreichen Link anzuhängen, z. B. einen Knowledge Base-Artikel oder einen One Pager für ein Produkt.
 7. Aktivieren Sie optional **Make oder Break** für nicht verhandelbare Themen.
 8. Wiederholen Sie den Vorgang für jedes Thema, das Sie einschließen möchten, und wählen Sie dann **Fertig**.
@@ -348,6 +356,10 @@ Wenn Sie ein Best-Practice-Video aufnehmen, beschreiben Sie alle Aktionen in Aud
 >
 >Bei formellen Bewertungen ist ein Mindestwert zum Bestehen der Prüfung 75 bis 80 typisch. Bei Rollenspielen im Übungsmodus, bei denen das Ziel nicht die Zertifizierung, sondern die Entwicklung von Fertigkeiten ist, sollten Sie einen niedrigeren Schwellenwert berücksichtigen oder **Übungsmodus** aktivieren.
 
+>[!NOTE]
+>
+>**Die übergehende Bewertung ist nach der Veröffentlichung gesperrt**. Dies ist die Mindestpunktzahl (z. B. 70 %, 80 % oder 90 %), die ein Teilnehmer erzielen muss, um die Rollenspiele abzuschließen. Sobald die Teilnehmer das Rollenspiel abgeschlossen haben, würde die Änderung des Mindestwerts für das Bestehen die Abschlussdaten und die Berichterstellung inkonsistent machen: Teilnehmer, die mit 70 % bestanden haben, würden einem anderen Standard als die Teilnehmer gehalten, die mit 80 % bewertet wurden, sodass Leistungsvergleiche und die Nachverfolgung der Compliance nicht mehr zuverlässig wären. Weitere Informationen finden Sie unter [Einstellungen gesperrt nach der Veröffentlichung von &#x200B;](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing).
+
 **AI-Bewertungsgewichte** legen fest, wie viel die Wissenskomponente (ob der Teilnehmer erforderliche Themen abgedeckt und genaue Informationen angegeben hat) und die Stilkomponente (Tempo, Klarheit, Füllwörter, Satzlänge, Energie) jeweils zur Gesamtpunktzahl beitragen. Verschieben Sie den Regler, um die Balance anzupassen. Die beiden Werte ergeben immer einen Gesamtwert von 100 %, und der Standardwert ist Wissen 70 % / Stil 30 %. Hinweise dazu, wie Teilnehmer diese Punktzahlen interpretieren, finden Sie unter [Verstehen des Leistungsberichts Ihres virtuellen Coaches](/help/migrated/learners/feature-summary/virtual-coach/understand-virtual-coach-performance-report.md).
 
 | Szenariotyp | Empfohlene Kennzahl | Ursache |
@@ -356,6 +368,10 @@ Wenn Sie ein Best-Practice-Video aufnehmen, beschreiben Sie alle Aktionen in Aud
 | Verkaufsförderung | 60 % Wissen / 40 % Stil | Die Bereitstellung ist genauso wichtig wie die Kommunikation mit Kunden. |
 | Führungskräfteentwicklung | 70 % Wissen / 30 % Stil | Ausgewogen - Inhalt und Stil sind bei Gesprächen mit Kunden entscheidend |
 | Kommunikationscoaching | 40 % Wissen / 60 % Stil | Stil ist das wichtigste Lernziel |
+
+>[!NOTE]
+>
+>Das Verhältnis zwischen Wissen und Stil wird nach der Veröffentlichung gesperrt. Dies ist die Gesamtunterteilung zwischen wissensbasierter Punktzahl (was der Teilnehmer sagt) und stilbasierter Punktzahl (wie er es sagt), die in der Regel als Prozentwerte wie 70 % Wissen / 30 % Stil festgelegt wird. Wie bei den Gewichten von Themen bestimmt auch dieses Verhältnis grundlegend, wie die KI die Leistung bewertet. Eine Änderung würde verschiedene Teilnehmer anhand verschiedener Standards messen, was eine vergleichende Analyse und die Verfolgung des Lernfortschritts der Teilnehmer untergräbt. Weitere Informationen finden Sie unter [Einstellungen gesperrt nach der Veröffentlichung von &#x200B;](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing).
 
 Mit **Übungsmodus für Teilnehmer aktivieren** können Teilnehmer während der Simulation Hinweise anfordern, um ihnen zu helfen, auf Kurs zu bleiben - nützlich für das Lernen in der Frühphase. Wenn diese Option aktiviert ist, können Sie **Max. Hinweise pro Sitzung** (Standard 5, einstellbar von 1-10) und die Dauer der Hinweissichtbarkeit (Standard 30 Sekunden) festlegen.
 
@@ -390,7 +406,45 @@ Mit **Bildschirmfreigabe aktivieren** können Teilnehmer ihren Bildschirm währe
 
 **KI-Untertitel aktivieren** zeigt auf dem Bildschirm den Text der KI-Person in Echtzeit an. Aktivieren Sie diese Option für Teilnehmer mit Hörproblemen oder für das Üben in einer Zweitsprache, für laute Umgebungen oder für Szenarien, in denen das Lesen der genauen Wörter der Person wichtig ist, um nuancierte Einwände zu verstehen.
 
-## Publish - das Virtual Coach-Rollenspiel
+## Einstellungen nach der Veröffentlichung gesperrt {#settings-locked-after-publishing}
+
+Sobald ein Rollenspiel veröffentlicht wurde, sind die vier folgenden Einstellungen gesperrt. Wenn Sie sie sperren, werden Punktzahl, Abschlussdaten und Berichte konsistent gehalten, sodass jeder Teilnehmer an demselben Standard gemessen wird.
+
+### Mindestpunktzahl zum Bestehen
+
+**Was es ist:** Die Mindestpunktzahl (z. B. 70 %, 80 % oder 90 %), die ein Teilnehmer erreichen muss, um die Rollenspiele abzuschließen.
+
+**Warum gesperrt ist:** Wenn die Teilnehmer mit dem Abschließen der Rollenspiele beginnen, werden Abschlussdaten und Berichte durch das Ändern der Mindestpunktzahl für das Bestehen inkonsistent. Teilnehmer, die 70 % bestanden haben, werden einem anderen Standard als die Teilnehmer gehalten, die mit 80 % bewertet wurden, sodass Leistungsvergleiche und die Nachverfolgung der Compliance nicht mehr zuverlässig sind.
+
+### Themengewichte
+
+**&#x200B;**&#x200B;Was es ist:**&#x200B;** Der Prozentsatz, der jedem Bewertungsthema zugewiesen ist (z. B. Einwandsbehandlung = 25 % und Produktwissen = 30 %). Alle Themengewichte müssen 100 % betragen.
+
+**Warum gesperrt:** Die Themengewichte bestimmen direkt, wie die Punktzahlen berechnet werden. Wenn Sie sie nach der Veröffentlichung ändern, werden frühere Teilnehmer nach anderen Kriterien bewertet als die späteren Teilnehmer. Historische Leistungsdaten wären nicht mehr vergleichbar, und abgeschlossene Bewertungen könnten für ungültig erklärt werden.
+
+### Wissen/Stil-Verhältnis
+
+**Was es ist:** Die Gesamtaufteilung zwischen wissensbasierter Bewertung (was der Teilnehmer sagt) und stilbasierter Bewertung (wie er es sagt), die in der Regel als Prozentwerte festgelegt wird, z. B. 70 % Wissen/30 % Stil.
+
+**Warum sie gesperrt ist:** Wie bei den Themengewichten bestimmt auch dieses Verhältnis grundlegend, wie die KI die Leistung auswertet. Eine Änderung würde verschiedene Teilnehmer anhand verschiedener Standards messen, was eine vergleichende Analyse und die Verfolgung des Lernfortschritts der Teilnehmer untergräbt.
+
+### Teilnehmern das Hochladen einer eigenen Präsentation ermöglichen
+
+**Was es ist:** Ein Schalter in den Präsentationseinstellungen eines Rollenspiels, mit dem Teilnehmer ihre eigene Präsentation hochladen können, anstatt die von Ihnen angegebene zu verwenden.
+
+**Gründe für das Sperren:** Die Präsentationseinstellungen werden beim Veröffentlichen gesperrt, um die Konsistenz der Lernerfahrung und der Bewertungskriterien zu gewährleisten. Wenn Sie diesen Schalter anschließend ändern, werden zwei verschiedene Erlebnisse erstellt: Einige Teilnehmer hätten nur die Standardpräsentation verwendet, während andere ihre eigenen hochladen konnten. Die Teilnehmer würden tatsächlich verschiedene Versionen derselben Bewertung abschließen, sodass ihre Leistung nicht fair verglichen werden konnte. Es kann sich auch darauf auswirken, wie konsistent die KI-Person Feedback gibt, da ihre Antworten möglicherweise auf den erwarteten Präsentationsinhalt kalibriert werden.
+
+>[!NOTE]
+>
+>Sie müssen eine Standardpräsentation hochladen, bevor Sie diesen Schalter aktivieren können. Auf diese Weise hat jeder Teilnehmer mindestens eine Präsentation zur Verfügung, auch wenn er keine eigene hochlädt.
+>
+>Bevor Sie Publish auswählen, überprüfen Sie die Mindestpunktzahl für das Bestehen, die Themengewichte, das Wissen-/Stilverhältnis und die Upload-Einstellung für die Teilnehmerpräsentation. Diese vier Einstellungen können nach Veröffentlichung des Rollenspiels nicht mehr geändert werden. Weitere Informationen finden Sie unter [Einstellungen gesperrt nach der Veröffentlichung von &#x200B;](#settings-locked-after-publishing).
+
+### Publish - das Virtual Coach-Rollenspiel
+
+>[!NOTE]
+>
+>Bevor Sie **Publish** auswählen, überprüfen Sie die Mindestpunktzahl für das Bestehen, die Themengewichte, das Wissen-/Stilverhältnis und die Upload-Einstellung für die Teilnehmerpräsentation. Diese vier Einstellungen können nach Veröffentlichung des Rollenspiels nicht mehr geändert werden. Weitere Informationen finden Sie unter [Einstellungen gesperrt nach der Veröffentlichung von &#x200B;](#settings-locked-after-publishing).
 
 Wählen Sie nach dem Konfigurieren aller Abschnitte **Publish** aus.
 

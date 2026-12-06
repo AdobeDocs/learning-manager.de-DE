@@ -3,23 +3,24 @@ description: Erweitern Sie Adobe Learning Manager in Claude, ChatGPT Enterprise 
 jcr-language: en_us
 title: Adobe Learning Manager Model Context Protocol-Server
 exl-id: 8d0a25a6-1301-4f68-8db7-e3b1d3ff6537
-source-git-commit: 89aa1b5ab02eed8a61507ab162fcbbd384e6c5fc
+source-git-commit: 7e1fc94ef04248d9fe863ceedd7c9b2b4d9e5e97
 workflow-type: tm+mt
-source-wordcount: '765'
+source-wordcount: '792'
 ht-degree: 0%
 ---
 
 # Adobe Learning Manager Model Context Protocol-Server
 
+## Übersicht
+
 Das Model Context Protocol (MCP) ist ein offener Standard, mit dem ein AI-Client externe Tools erkennen und aufrufen kann. Der Adobe Learning Manager MCP-Server legt die Adobe Learning Manager-Teilnehmer-Tools für jeden MCP-kompatiblen Client, z. B. einen benutzerdefinierten Enterprise-Agenten, Claude oder ChatGPT Enterprise. Teilnehmer erreichen ihre Schulung und ihren Fortschritt über den Client, den sie bereits verwenden, während die Lerninhalte und -datensätze in Adobe Learning Manager verbleiben.
 
 ## Funktionsweise
 
-Ein Teilnehmer sendet eine Anfrage in natürlicher Sprache an einen AI-Client. Der Client wählt das relevanteste Teilnehmer-Tool aus und ruft den MCP-Server mit dem OAuth-Zugriffstoken des Teilnehmers auf. Adobe Learning Manager führt das Tool als dieser Teilnehmer aus und gibt das Ergebnis zurück. Der Client erstellt die endgültige Antwort.
-
-Jeder Anruf trägt die Identität des Teilnehmers. Ein Teilnehmer kann daher nur die Inhalte und Datensätze abrufen, auf die er bereits zugreifen darf.
-
-Der AI-Client ruft den MCP-Server auf, der jede Anforderung an das entsprechende Teilnehmer-Tool weiterleitet.
+* Ein Teilnehmer sendet eine Anfrage in natürlicher Sprache an einen AI-Client. Der Client wählt das relevanteste Teilnehmer-Tool aus und ruft den MCP-Server mit dem OAuth-Zugriffstoken des Teilnehmers auf. Adobe Learning Manager führt das Tool als dieser Teilnehmer aus und gibt das Ergebnis zurück. Der Client erstellt die endgültige Antwort.
+* Jeder Anruf trägt die Identität des Teilnehmers. Ein Teilnehmer kann daher nur die Inhalte und Datensätze abrufen, auf die er bereits zugreifen darf.
+* Der AI-Client ruft den MCP-Server auf, der jede Anforderung an das entsprechende Teilnehmer-Tool weiterleitet.
+* Bei Fragen zu Lerninhalten können das Modell und die Anweisungen des Kunden den Wortlaut, die Formatierung und die Detailstufe der angezeigten Antwort im Vergleich zum Adobe Learning Manager-Lernassistenten ändern.
 
 ## Teilnehmerfunktionen
 
@@ -30,7 +31,7 @@ Teilnehmer arbeiten in der natürlichen Sprache im AI-Client, den sie bereits ve
 * Erhalten Sie Antworten auf Lerninhalte.
 * Generieren Sie anhand Ihrer Ziele einen personalisierten Lernpfad und speichern Sie ihn.
 
-Die vollständige Liste finden Sie in der **Referenz zu den Teilnehmertools**.
+Die vollständige Liste finden Sie in [Referenz zu Teilnehmertools](/help/migrated/learners/feature-summary/learner-tools-reference.md).
 
 ## Kunden- und Partnerschulung
 
@@ -51,7 +52,7 @@ Mit diesem Ansatz können Organisationen:
 
 ## Mitarbeiterschulung
 
-Mitarbeiter, die bereits einen AI-Client verwenden, wie Claude, können ihre Lerninformationen dort abrufen. Beispielsweise kann ein Mitarbeiter zugewiesenes Lernen überprüfen, Anmeldungen überprüfen, Kurse zu einem Thema suchen oder nach einem Lernpfad fragen, ohne zu Adobe Learning Manager zu wechseln. Für Beispielanforderungen erfahren Sie mehr über [Beispielaufforderungen für Teilnehmer](/help/migrated/learners/feature-summary/sample-prompts-for-learners.md).
+Mitarbeiter, die bereits einen AI-Client verwenden, wie Claude, können ihre Lerninformationen dort abrufen. Beispielsweise kann ein Mitarbeiter zugewiesenes Lernen überprüfen, Anmeldungen überprüfen, Kurse zu einem Thema suchen oder nach einem Lernpfad fragen, ohne zu Adobe Learning Manager zu wechseln. Beispielanforderungen finden Sie unter [Beispielanforderungen für Teilnehmer](/help/migrated/learners/feature-summary/sample-prompts-for-learners.md).
 
 Mit diesem Ansatz können Mitarbeiter:
 
@@ -73,7 +74,7 @@ Kunden- und Partnerschulungen sowie Mitarbeiterschulungen verwenden dieselben Te
 
 Das Setup ist auf drei Rollen aufgeteilt.
 
-* **Administrator:** Erstellt eine MCP-Clientanwendung in Adobe Learning Manager und verwaltet sie. Weitere Informationen über [Konfigurieren eines MCP-Servers](/help/migrated/administrators/feature-summary/configure-mcp-admin.md).
+* **Administrator:** Erstellt eine MCP-Clientanwendung in Adobe Learning Manager und verwaltet sie. Siehe [MCP-Server konfigurieren](/help/migrated/administrators/feature-summary/configure-mcp-admin.md).
 * **AI-Client-Administrator:** Fügt den Server dem Unternehmens-AI-Client der Organisation hinzu, z. B. Claude oder ChatGPT Enterprise.
 * **Teilnehmer:** Wählt **Connect** im AI-Client aus, authentifiziert die Verbindung und stellt die Adobe Learning Manager-Kontodetails bereit.
 

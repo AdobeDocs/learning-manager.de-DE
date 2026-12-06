@@ -5,9 +5,9 @@ jcr-language: en-us
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: c061ccbefe8d40154220587796062d335e35de77
+source-git-commit: 578cc81fe946d8c363bee0887abd66254e330c70
 workflow-type: tm+mt
-source-wordcount: '177'
+source-wordcount: '166'
 ht-degree: 2%
 ---
 
@@ -35,7 +35,6 @@ Im Rahmen der FedRAMP-Sicherheits- und Compliance-Anforderungen werden die folge
 | [Gamification-Audit-Bericht](/help/migrated/administrators/feature-summary/reports.md#gamification-audit-trail-report) | Nicht unterstützt |
 | [GSD-Bericht](/help/migrated/administrators/feature-summary/group-success-dashboard.md) | Nicht unterstützt |
 | [L1-Bericht](/help/migrated/administrators/feature-summary/l1-feedback-form.md) | Nicht unterstützt |
-| [Nicht angemeldetes Erlebnis in Experience Builder](/help/migrated/administrators/feature-summary/experience-builder/non-logged-in-experience.md) | Nicht unterstützt |
-| [Nicht angemeldete Teilnehmer](/help/migrated/administrators/feature-summary/non-logged-in-experience-learners.md) | Nicht unterstützt |
+| [Nicht angemeldetes Erlebnis](./administrators/feature-summary/non-logged-in-experience.md) | Nicht unterstützt |
 
 

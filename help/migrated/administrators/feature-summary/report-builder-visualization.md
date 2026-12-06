@@ -1,9 +1,9 @@
 ---
 title: Visualisierungen im Report Builder
 description: Erstellt mithilfe gespeicherter Berichte in Adobe Learning Manager Report Builder Diagramme und Dashboards, um Gruppen zu vergleichen, Trends zu ermitteln und Ergebnisse zu teilen.
-source-git-commit: 27a1b9f6669097ce85d1c4994537fb8cdf571abe
+source-git-commit: acea248d4250f987f6e8d69cdea9865b7dc33b9f
 workflow-type: tm+mt
-source-wordcount: '3975'
+source-wordcount: '4187'
 ht-degree: 0%
 ---
 
@@ -57,6 +57,37 @@ Wählen Sie den Diagrammtyp anhand der Frage aus, die Sie beantworten möchten.
 
 Erstellen Sie ein Diagramm aus einem gespeicherten Bericht, um die Daten zu Registrierung, Abschluss oder Zeitaufwand auf einen Blick zu sehen. Sie konfigurieren das Diagramm einmal und es wird bei jedem Öffnen aus Ihren Berichtsdaten erstellt.
 
+## Diagrammladezeit und -leistung {#chart-load-time}
+
+### So funktioniert Visualisierung {#how-visualization-works}
+
+Ein Report Builder wird auf einem Diagrammbericht erstellt, und ein Dashboard kann Diagramme aus mehreren Berichten zusammenführen. Ein Bericht muss erfolgreich geladen werden, bevor sein Diagramm gezeichnet werden kann. Die Ladezeit des Diagramms hängt daher von den Daten des Berichts ab und nicht nur vom Diagramm.
+
+### Was beeinflusst die Ladezeit von Diagrammen? {#load-time-factors}
+
+Die folgenden Faktoren bestimmen zusammen, wie lange das Laden eines Diagramms dauert:
+
+* **Filter angewendet.** Die größten Auswirkungen haben Filter, die die verarbeiteten Daten reduzieren.
+* **Datenmenge im Bericht.** Beispiel: die Anzahl der Registrierungen, Benutzer, Benutzergruppen oder Abschlüsse.
+* **Datensätze und Spalten.** Die Anzahl der Datensätze und spezifischen Spalten, die im Bericht kombiniert werden.
+* **Diagrammkomplexität.** Die Anzahl der Dimensionen und Kennzahlen, die Anzahl der Differenzen, Durchschnittswerte und Pivot-Diagramme.
+
+### Wo Diagramme zuverlässig geladen werden {#charts-expected-to-work}
+
+* Diagramme, die auf vorhandenen Vorlagen basieren oder auf Vorlagen basieren, die mit logisch verknüpften Feldern aus Datensätzen erweitert wurden, die bereits in der Vorlage enthalten sind.
+* Berichte, bei denen Filter, wie z. B. ein Datumsbereich, die verarbeiteten Daten ausreichend reduzieren.
+
+### Wo Diagramme nicht geladen werden dürfen {#charts-may-not-work}
+
+* Diagramme können ein Timeout aufweisen oder nicht geladen werden, wenn der Bericht eine sehr große Datenmenge verarbeitet. Dies gilt höchstwahrscheinlich für Vorlagen, die sich Managerhierarchien, Benutzergruppen und Registrierungen anschließen.
+* Eine Diagrammanforderung, die länger als das Zeitlimit ausgeführt wird, wird angehalten, und das Diagramm zeigt eine Fehlermeldung an.
+
+### Verbessern der Diagrammladezeit {#improve-load-time}
+
+* Schränken Sie den Datumsbereich ein, z. B. das Registrierungsdatum, sodass der Bericht weniger Daten abdeckt.
+* Fügen Sie Filter wie Benutzergruppe, Kurs, Lernobjekt oder Manager hinzu, um die Lautstärke zu verringern.
+* Weniger Komplexität. Verwendet weniger Abmessungen pro Diagramm und vermeidet das Kombinieren von Datensätzen, die ihr nicht benötigt.
+
 ### Bevor Sie ein Diagramm erstellen {#before-you-create-chart}
 
 Bestätigen Sie Folgendes:
@@ -64,7 +95,7 @@ Bestätigen Sie Folgendes:
 * **Bericht speichern.** Die Option zum Hinzufügen eines Report Builders wird auf der Diagrammseite angezeigt, nachdem Sie den Bericht gespeichert haben.
 * **Verwenden Sie Ihren eigenen Bericht.** Duplizieren Sie einen freigegebenen Bericht, um eine eigene Kopie zu erstellen, und verwenden Sie ihn dann zum Erstellen von Diagrammen.
 * **Überprüfen Sie die Größe.** Ein Bericht mit mehr als 10 Millionen Zeilen kann nicht gezeichnet werden. Ein zusammenfassender Bericht mit mehr als 10.000 Datenpunkten ist nicht gezeichnet. Siehe Diagramm- und Dashboard-Einschränkungen.
-* **Optimieren Sie die Daten für die Visualisierung.** Wenden Sie geeignete Filter auf Bericht- oder Diagrammebene an, um die aufgezeichneten Daten zu begrenzen. Die zum Laden eines Diagramms erforderliche Zeit hängt von Faktoren wie dem Volumen der Berichtsdaten, dem ausgewählten Datumsbereich und der Kombination der im Bericht verwendeten Datensätze und Tabellen ab. Berichte, die große Datenmengen oder komplexe Dataset-Kombinationen verarbeiten, können länger geladen werden oder überlastet sein. Schränken Sie in diesem Fall die Filter oder den Datumsbereich ein und versuchen Sie es erneut.
+* **Optimieren Sie die Daten für die Visualisierung.** Wenden Sie Filter auf Berichts- oder Diagrammebene an, um die aufgezeichneten Daten einzuschränken. Siehe [Ladezeit und Leistung des Diagramms](#chart-load-time).
 * **Kenne deine Spalten.** Die X-Achse (Dimension) und die Y-Achse (Maß) des Diagramms stammen aus den Berichtsspalten. Um den Bericht selbst zusammenzufassen, verwenden Sie **Gruppe nach** und aggregieren Sie. Weitere Informationen finden Sie unter Anwenden von Gruppen nach und Aggregationen.
 
 ### Diagramm konfigurieren {#configure-chart}

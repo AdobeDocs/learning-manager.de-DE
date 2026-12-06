@@ -1,13 +1,15 @@
 ---
 title: Aufgabe als Team in Adobe Learning Manager einreichen
 description: Zeigen Sie Ihr Team an, bearbeiten Sie die Aufgabe gemeinsam, laden Sie eine Datei für das gesamte Team hoch und überprüfen Sie das Testergebnis Ihres Teams.
-source-git-commit: 1d31211ef9f7ae0b7fd07985e2ae6bd1ec29deb1
+source-git-commit: f087a34e49c4bb160e5a92797415abc637ff5934
 workflow-type: tm+mt
-source-wordcount: '597'
+source-wordcount: '604'
 ht-degree: 0%
 ---
 
 # Aufgabe als Team in Adobe Learning Manager einreichen
+
+## Übersicht
 
 Zeigen Sie Ihr Team an, bearbeiten Sie die Aufgabe gemeinsam, laden Sie eine Datei für das gesamte Team hoch und überprüfen Sie das Testergebnis Ihres Teams.
 
@@ -23,25 +25,23 @@ In einem Team-basierten Modul zur Dateiübermittlung kann jedes Team-Mitglied di
 
    ![Teamaktivität in der Kursübersicht markiert](assets/Group-Team-submission-and-rubric-based-assessments-image31.png "Teamaktivität in der Kursübersicht")
 
-1. Wählen Sie **Teammitglieder anzeigen** aus, um eine Liste anderer Teilnehmer anzuzeigen, die sich im selben Team wie Sie befinden.
+2. Wählen Sie **Teammitglieder anzeigen** aus, um eine Liste anderer Teilnehmer anzuzeigen, die sich im selben Team wie Sie befinden.
 
    ![Liste der Teammitglieder](assets/Group-Team-submission-and-rubric-based-assessments-image32.png "Teammitglieder")
 
-1. Wenn Sie sich noch nicht in einem Team befinden, werden Sie in einer Meldung darüber informiert, dass die Aktivität beginnt, nachdem Sie einem Team zugewiesen wurden. Wenden Sie sich an Ihren Kursleiter oder Administrator.
-
-1. Wenn der Autor es zulässt, sehen Sie sich an, worauf Sie bewertet werden. Sie können die Auswertungsplanbeschreibung und die Beschreibung der einzelnen Auswertungsparameter lesen. Sie können die Antwortoptionen, Punkte oder die Gewichtung nicht anzeigen.
+3. Wenn Sie sich noch nicht in einem Team befinden, werden Sie in einer Meldung darüber informiert, dass die Aktivität beginnt, nachdem Sie einem Team zugewiesen wurden. Wenden Sie sich an Ihren Kursleiter oder Administrator.
+4. Wenn der Autor es zulässt, sehen Sie sich an, worauf Sie bewertet werden. Sie können die Auswertungsplanbeschreibung und die Beschreibung der einzelnen Auswertungsparameter lesen. Sie können die Antwortoptionen, Punkte oder die Gewichtung nicht anzeigen.
 
 Sie erhalten eine Benachrichtigung und eine E-Mail, wenn Sie einem Team hinzugefügt oder aus einem Team entfernt werden oder wenn ein Team-Mitglied hinzugefügt oder entfernt wird.
 
 ## Teamdatei senden
 
 1. Öffnen Sie auf der Seite &quot;Kursübersicht&quot; die teambasierte Aktivität.
-
-1. Stimmen Sie der Datei, die eingereicht werden soll, mit Ihrem Team zu. Wählen Sie **Hochladen**.
+2. Stimmen Sie der Datei, die eingereicht werden soll, mit Ihrem Team zu. Wählen Sie **Hochladen**.
 
    ![Upload-Option für die teambasierte Aktivität](assets/Group-Team-submission-and-rubric-based-assessments-image33.png "Upload-Option")
 
-1. Lade die Datei hoch. Der Status ändert sich in **Auswertung ausstehend**. Sie können jedoch Ihre Einreichung überprüfen und eine andere Datei einreichen.
+3. Lade die Datei hoch. Der Status ändert sich in **Auswertung ausstehend**. Sie können jedoch Ihre Einreichung überprüfen und eine andere Datei einreichen.
 
    ![Status &quot;Bewertung ausstehend&quot; nach dem Upload](assets/Group-Team-submission-and-rubric-based-assessments-image34.png "Status &quot;Bewertung ausstehend&quot;")
 
@@ -56,14 +56,10 @@ Um die Datei zu ersetzen, bevor sie genehmigt wurde, wählen Sie **Ansicht**/**�
 ## Ergebnis anzeigen
 
 1. Öffnen Sie die teambasierte Aktivität, nachdem sie von Ihrem Kursleiter ausgewertet wurde. Alle Team-Mitglieder erhalten eine Benachrichtigung.
-
-1. Status anzeigen (z. B. genehmigt oder abgelehnt)
-
-1. Lesen Sie die Kommentare des Kursleiters, wenn der Kursleiter sie angezeigt hat.
-
-1. Wenn die Aktivität über einen Evaluierungsplan verfügt, können Sie den Namen des Reviewers, die ausgewählte Option für jeden Evaluierungsparameter, die schriftlichen Antworten sowie Anmerkungen anzeigen. Punkte für einzelne Optionen werden nicht angezeigt.
-
-1. Wenn die Punktzahl aktiviert ist, sehen Sie sich die Gesamtpunktzahl Ihres Teams an.
+2. Status anzeigen (z. B. genehmigt oder abgelehnt)
+3. Lesen Sie die Kommentare des Kursleiters, wenn der Kursleiter sie angezeigt hat.
+4. Wenn die Aktivität über einen Evaluierungsplan verfügt, können Sie den Namen des Reviewers, die ausgewählte Option für jeden Evaluierungsparameter, die schriftlichen Antworten sowie Anmerkungen anzeigen. Punkte für einzelne Optionen werden nicht angezeigt.
+5. Wenn die Punktzahl aktiviert ist, sehen Sie sich die Gesamtpunktzahl Ihres Teams an.
 
 Wenn für die Aktivität keine Genehmigung erforderlich ist, wird sie mit dem Ergebnis ausgewertet.
 
@@ -73,8 +69,11 @@ Wenn die Einreichung Ihres Teams abgelehnt wurde, lesen Sie die Kommentare und l
 
 ## Fehlerbehebung
 
-**In der Aktivität wird angegeben, dass Sie einem Team zugewiesen werden müssen.** Du bist noch nicht in einem Team. Wenden Sie sich an Ihren Kursleiter.
+**In der Aktivität steht, dass Sie einem Team zugewiesen sein müssen.**
+Du bist noch nicht in einem Team. Wenden Sie sich an Ihren Kursleiter.
 
-**Sie können nicht zu einer anderen Instanz wechseln.** Nach dem Senden Ihres Teams können Sie die Instanzen nicht mehr wechseln. Der Wechsel ist nur zulässig, wenn Ihr Team entsperrt ist.
+**Sie können nicht zu einer anderen Instanz wechseln.**
+Nach dem Senden Ihres Teams können Sie die Instanzen nicht mehr wechseln. Der Wechsel ist nur zulässig, wenn Ihr Team entsperrt ist.
 
-**Die Übermittlung ist verschwunden, und der Status lautet &quot;Ausstehende Übermittlung&quot;.** Ihr Kursleiter hat die Einreichung aufgehoben und Sie haben eine Benachrichtigung und eine E-Mail erhalten. Laden Sie die Datei erneut hoch. Frühere Eingaben oder Kommentare werden nicht angezeigt.
+**Die Übermittlung ist verschwunden und der Status lautet &quot;Ausstehende Übermittlung&quot;.**
+Ihr Kursleiter hat die Einreichung aufgehoben und Sie haben eine Benachrichtigung und eine E-Mail erhalten. Laden Sie die Datei erneut hoch. Frühere Eingaben oder Kommentare werden nicht angezeigt.

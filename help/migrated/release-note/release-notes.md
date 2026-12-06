@@ -7,9 +7,9 @@ exl-id: ae9251b6-5326-42c2-881e-2ab3393d9e17
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: ef9a0b2025b894d8bf1211ab868d6a8e21426570
+source-git-commit: 20a0924f2fb9abe907806aae75fc4da118c33c84
 workflow-type: tm+mt
-source-wordcount: '40424'
+source-wordcount: '40487'
 ht-degree: 55%
 ---
 # Versionshinweise zu Adobe Learning Manager
@@ -77,15 +77,15 @@ Der Live Hub unterstützt jetzt Sessions mit bis zu 5.000 Teilnehmern, mehrsprac
 
 [Weitere Informationen](/help/migrated/administrators/feature-summary/safe-exam-browser.md)
 
-**Verbesserungen, die nicht angemeldet sind:** Learning Manager ermöglicht jetzt den kontrollierten Zugriff auf Lerninhalte, ohne dass sich Benutzer anmelden müssen.
+**Verbesserungen der nicht angemeldeten Benutzeroberfläche:** Adobe Learning Manager führt Public Catalog ein, eine zentrale Konfigurationsseite, mit der Administratoren den öffentlichen Zugriff auf Lerninhalte verwalten und steuern können, wie Lernangebote von nicht angemeldeten Besuchern, Such-Engine und KI-Assistenten erkannt werden.
 
-* **Inhaltsnutzung ohne Anmeldung:** Administratoren aktivieren oder deaktivieren den nicht angemeldeten Zugriff für das Konto. Autoren stellen einen ganzen Kurs oder bestimmte Module ohne Anmeldung zur Verfügung. Lernpfade und Zertifizierungen folgen den Einstellungen der darin enthaltenen Kurse. Es werden nur Inhalte zum Selbststudium unterstützt.
-* **Öffentliche Kataloge:** Administratoren wählen aus, welche Kataloge in der öffentlichen Akademie angezeigt werden.
-* **Erkennung durch Suchakademien und KI-Engine (Beta):** Öffentliche Akademien können von Suchakademien und KI-Enginen entdeckt werden. Jede Akademie erhält ihre eigene Siteübersicht und &quot;robots.txt&quot;. Learning Manager generiert automatisch Meta-Titel, Meta-Beschreibungen und strukturierte Daten. Diese Funktion erfordert eine benutzerdefinierte Domäne in der nativen Adobe Learning Manager.
+Die Verbindung für den Zugriff auf Schulungsdaten (TDA), die früher für Integrationsadministratoren verfügbar war, wurde verworfen und ihre Funktionalität ist jetzt in den Einstellungen für den öffentlichen Katalog verfügbar.  Administratoren können in den Einstellungen für den öffentlichen Katalog zugelassenen Domänen und Datenabrufe sowie Endpunkte von Suchdiensten über die Datenbereitstellung verwalten.
 
->[!NOTE]
->
->Die Dokumentation für diese Funktion wird in Kürze verfügbar sein.
+**Funktionsweise öffentlicher Kataloge**
+
+* Administratoren können den öffentlichen Katalog in den erweiterten Einstellungen aktivieren, die Kataloge auswählen, die in der öffentlichen Akademie angezeigt werden sollen, und steuern, wie Such-Engine und KI-Assistenten öffentliche Lernseiten erkennen. Adobe Learning Manager unterstützt außerdem die Auffindbarkeit durch automatisch generierte Sitemaps, robots.txt-Dateien und strukturierte Daten. Weitere Informationen finden Sie unter [Nicht angemeldetes Erlebnis](../administrators/feature-summary/non-logged-in-experience.md).
+* Autoren können Lerninhalte erstellen und verwalten, die über öffentliche Kataloge zur Verfügung gestellt werden können. Weitere Informationen finden Sie unter [Erstellen eines nicht angemeldeten Kurses](/help/migrated/authors/feature-summary/non-logged-in-course.md).
+* Teilnehmer können öffentlich verfügbare Lerninhalte ohne Anmeldung erkunden und über Suchmaschinen-Engine und KI-Assistenten relevante Lernmöglichkeiten erkunden. Weitere Informationen finden Sie unter [Kurse durchsuchen, ohne sich anzumelden](../learners/feature-summary/non-logged-in-course-learners.md).
 
 **Virtueller Coach:** Virtueller Coach ist eine KI-gestützte Rollenspiel- und Coaching-Lösung, die es Teilnehmern ermöglicht, realistische Unterhaltungen am Arbeitsplatz zu üben. Es unterstützt neun Sprachen und kann als eigenständige Arbeitshilfe verwendet oder in einen Kurs eingebettet werden.
 

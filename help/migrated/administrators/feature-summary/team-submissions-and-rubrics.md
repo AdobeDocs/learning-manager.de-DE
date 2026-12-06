@@ -3,15 +3,17 @@ description: Erfahren Sie, wie Teameinreichungen und aufgabenbasierte Evaluierun
 jcr-language: en_us
 title: Einreichungen und Rubriken für Teams in Adobe Learning Manager
 exl-id: fa22d160-770e-4a39-aa66-0f0c58eb1980
-source-git-commit: 4bd1adb286e70ba4b11f32b0f5a17c2f82485e56
+source-git-commit: f087a34e49c4bb160e5a92797415abc637ff5934
 workflow-type: tm+mt
-source-wordcount: '1759'
+source-wordcount: '1760'
 ht-degree: 0%
 ---
 
 # Teameinreichungen und -bewertung in Adobe Learning Manager
 
-Viele Ausbildungsprogramme hängen von zwei Dingen ab: Teilnehmer, die an echter Arbeit zusammenarbeiten, und Lehrkräfte, die diese Arbeit konsistent bewerten. Ein Onboarding-Programm für den Vertrieb könnte beispielsweise Neueinsteiger auffordern, einen Kunden in kleinen Teams zu analysieren. Eine Gruppe von Trainern überprüft dann jede Bewerbung nach den gleichen Standards. Teameinreichungen und rubrikbasierte Evaluierung in Adobe Learning Manager-Supportprogrammen wie diesem.
+## Übersicht
+
+Viele Ausbildungsprogramme hängen von zwei Dingen ab: Teilnehmer, die an echter Arbeit zusammenarbeiten, und Kursleiter, die diese Arbeit konsistent bewerten. Ein Onboarding-Programm für den Vertrieb könnte beispielsweise Neueinsteiger auffordern, einen Kunden in kleinen Teams zu analysieren. Eine Gruppe von Trainern überprüft dann jede Bewerbung nach den gleichen Standards. Teameinreichungen und rubrikbasierte Evaluierung in Adobe Learning Manager-Supportprogrammen wie diesem.
 
 Teamübermittlungen ermöglichen es Teilnehmern in einer Kursinstanz, zusammenzuarbeiten und eine einzelne Datei für das Team zu senden. Ein Mitglied lädt die Datei hoch, der Kursleiter bewertet sie einmal, und die Punktzahl und das Feedback gehen an jedes Teammitglied. Mithilfe der Rubric-basierten Bewertung kann ein Kursleiter eine Einreichung anhand von Kriterien bewerten, die der Autor definiert. Jeder Teilnehmer wird also anhand der gleichen Standards gemessen. Sie können jede Funktion einzeln oder zusammen verwenden. Ein Abschnitt funktioniert sowohl für Einzel- als auch für Teameinreichungen.
 
@@ -24,7 +26,7 @@ Teamübermittlungen ermöglichen es Teilnehmern in einer Kursinstanz, zusammenzu
 Diese Funktionen eignen sich für kohortenbasierte Programme wie Mitarbeiter-Onboarding, Partneraktivierung und Kundenschulung. Typische Szenarien sind:
 
 * **Gemeinsame Zuweisungen.** Eine Kohorte von 25 Neueinstellungen ist in fünf Teams mit jeweils fünf Neueinstellungen unterteilt. Jedes Team analysiert ein Kundenunternehmen und seine Branche, und ein Mitglied übermittelt die Analyse des Teams. Die Einreichung ist für alle fünf Mitglieder abgeschlossen, und der Kursleiter bewertet sie einmal.
-* **Konsistente Evaluierung über mehrere Coaches hinweg.** Eine Organisation möchte, dass jeder Coach die gleichen Standards anwendet. Der Autor erstellt eine Rubrik mit Kriterien wie Kürze, Personalisierung und Fragentyp, die jeweils auf vier Ebenen bewertet werden. Die Gesamtpunktzahl wird aus den Bewertungen berechnet, sodass die Ergebnisse nicht davon abhängen, wer sie bewertet.
+* **Konsistente Evaluierung über mehrere Coaches hinweg.** Eine Organisation möchte, dass jeder Coach die gleichen Standards anwendet. Der Autor erstellt eine Rubrik mit Kriterien wie Kürze, Personalisierung und Fragentyp, die jeweils auf einer vierstufigen Skala bewertet werden. Die Gesamtpunktzahl wird aus den Bewertungen berechnet, sodass die Ergebnisse nicht davon abhängen, wer sie bewertet.
 * **Detailliertes, verwertbares Feedback.** Die Teilnehmer sehen ihr Ergebnis für jedes Kriterium, ihre Gesamtpunktzahl, das schriftliche Feedback des Kursleiters und den Namen des Überprüfers. Sie können dieses Feedback bei ihrer nächsten Aktivität anwenden.
 * **Arbeitslast der gemeinsamen Überprüfung.** Eine Kohorte kann mehrere Trainer haben. Jeder Kursleiter, der der Kursinstanz zugewiesen ist, kann seine Einreichungen auswerten, sodass die Trainer die Arbeit aufteilen und schnell abschließen können.
 * **Fehler werden korrigiert.** Ein Kursleiter bewertet den falschen Teilnehmer, z. B. weil zwei Teilnehmer ähnliche Namen haben. Der Kursleiter storniert die Einreichung und bewertet den richtigen Teilnehmer. Dies funktioniert, während der Kurs für den Teilnehmer noch nicht abgeschlossen ist.
@@ -39,7 +41,7 @@ Kursleiter teilen dann die Teilnehmer in jeder Kursinstanz in Teams auf. Teams k
 
 Jedes Teammitglied kann die Datei für das Team hochladen, und der Kursleiter wertet sie als eine Einreichung aus. Das Ergebnis gilt für jedes Mitglied des Teams.
 
-## Funktionsweise der abteilungsbasierten Bewertung
+## Funktionsweise eines Evaluierungsplans
 
 Eine Rubrik wird als Evaluierungsplan im Dateiübermittlungsmodul bezeichnet. Jedes Modul hat höchstens ein Abo und Sie können ein Abo nicht in einem anderen Modul wiederverwenden. Der Autor beschreibt die Bewertung und fügt Kriterien hinzu. Kursleiter beantworten jeden Bewertungsparameter, wenn sie eine Einreichung bewerten.
 
@@ -71,23 +73,23 @@ Optional kann Adobe Learning Manager Teams automatisch erstellen, bevor eine Ins
 
 ## Funktionsweise der automatischen Teambildung
 
-Kursleiter können Teams manuell erstellen. Wenn Sie möchten, dass Adobe Learning Manager Teams für Sie erstellt, kann ein Administrator die automatische Teambildung für das Konto aktivieren, und die Autoren können dann die Regeln für jeden Kurs festlegen. Adobe Learning Manager erstellt dann Teams für jede Instanz, bevor sie gestartet wird. Die Funktion hat keine Wirkung, es sei denn, der Kurs verfügt über ein teambasiertes Modul zum Einreichen von Dateien und die Instanz hat ein Startdatum.
+Kursleiter können Teams manuell erstellen. Wenn Sie möchten, dass Adobe Learning Manager Teams für Sie erstellt, kann ein Administrator die automatische Teambildung für das Konto aktivieren. Dann legen die Autoren die Regeln für jeden Kurs fest. Adobe Learning Manager erstellt dann Teams für jede Instanz, bevor sie gestartet wird. Die Funktion hat keine Wirkung, es sei denn, der Kurs verfügt über ein teambasiertes Modul zum Einreichen von Dateien und die Instanz hat ein Startdatum.
 
-**Wann werden Teams erstellt**
+**Wann werden Teams erstellt?**
 
 * Teams werden einmal für jede Instanz erstellt, am Tag der Vorlaufzeit um 12:00 Uhr in der Zeitzone der Instanz. Mit einer Vorlaufzeit von 3 Tagen werden Teams drei Tage vor dem Startdatum um 12:00 Uhr erstellt.
 * Die Erstellung erfolgt vor jeder Einreichung, nicht zum Zeitpunkt der Einreichung.
 * Es wird kein Erstellungsauftrag ausgeführt, wenn die Instanz kein Startdatum hat oder wenn das Startdatum näher an der Vorlaufzeit liegt. Die Kursleiter erstellen die Teams dann manuell.
 * Wenn das Startdatum später verschoben wird, wird der Auftrag erneut geplant.
 
-**Welche Teilnehmer sind enthalten**
+**Welche Teilnehmer sind enthalten?**
 
 * Nur Teilnehmer, die registriert sind und noch nicht in einem Team sind, wenn der Auftrag ausgeführt wird.
 * Teilnehmer, die sich später registrieren, bleiben nicht zugewiesen, bis ein Kursleiter sie hinzufügt.
 
 **Zuweisung von Teilnehmern**
 
-* Der Autor wählt eine Regel für den Kurs: **Mitglieder pro Team** oder **Anzahl der Teams**. Der Wert muss 1 oder höher sein.
+* Der Autor wählt eine Regel für den Kurs aus: **Mitglieder pro Team** oder **Anzahl der Teams**. Der Wert muss 1 oder höher sein.
 * Ein Team kann bis zu 100 Mitglieder haben.
 * **Mitglieder pro Team:** Sie legen die Größe jedes Teams fest. Adobe Learning Manager stellt so viele Teams dieser Größe wie möglich zusammen. Alle Teilnehmer, die nicht ein ganzes Team besetzen, bleiben übrig.
 
@@ -96,7 +98,7 @@ Kursleiter können Teams manuell erstellen. Wenn Sie möchten, dass Adobe Learni
   * Wenn nicht genügend Teilnehmer vorhanden sind, um auch nur ein komplettes Team zu bilden, bilden alle ein Team.
   * Wenn einige Teams bereits vorhanden sind und weniger Mitglieder haben als von Ihnen festgelegt, werden sie von Adobe Learning Manager zuerst gefüllt.
 
-  Bei einer Teamgröße von 5 können ein oder zwei übrig gebliebene Teilnehmer vorhandenen Teams beitreten. Drei oder vier übrig gebliebene Teilnehmer bilden ein neues Team.
+  Bei einer Teamgröße von fünf Personen treten ein oder zwei übrig gebliebene Teilnehmer vorhandenen Teams bei. Drei oder vier übrig gebliebene Teilnehmer bilden ein neues Team.
 
   | Teilnehmer | Ergebnis mit einer Teamgröße von 5 | Ursache |
   |---|---|---|
@@ -118,7 +120,7 @@ Kursleiter können Teams manuell erstellen. Wenn Sie möchten, dass Adobe Learni
 * Es verschiebt oder entfernt nie einen Teilnehmer, der bereits in einem Team ist.
 * Gesperrte Teams werden dadurch nicht geändert.
 * Wenn jeder bereits im Team ist, passiert nichts.
-* Teams, die manuell von Kursleitern erstellt wurden, werden nicht neu gruppiert.
+* Teams, die von Kursleitern manuell erstellt wurden, werden nicht neu gruppiert.
 
 **Nach der Bildung von Teams**
 
@@ -128,12 +130,12 @@ Kursleiter können Teams manuell erstellen. Wenn Sie möchten, dass Adobe Learni
 
 ## Auswirkungen der Genehmigung und Bewertung auf den Abschluss
 
-Der Autor steuert, was nach dem Senden eines Teams geschieht.
+Der Autor steuert, was nach dem Senden eines Teams passiert.
 
 * **Genehmigung des Reviewers erforderlich:** Der Kursleiter muss die Übermittlung genehmigen oder ablehnen. Das Modul wird erst nach der Genehmigung abgeschlossen.
 * **Die Genehmigung des Reviewers ist nicht erforderlich:** Das Modul wird für jedes Teammitglied abgeschlossen, sobald das Team es übermittelt.
 
-Für die Bewertung wählt der Autor die manuelle oder die kriterienbasierte Bewertung. Mit der manuellen Punktzahl gibt der Kursleiter eine Gesamtpunktzahl ein. Bei der kriterienbasierten Bewertung berechnet das System die Punktzahl aus den Punkten der ausgewählten Optionen.
+Für die Bewertung wählt der Autor die manuelle Bewertung oder die kriterienbasierte Bewertung. Mit der manuellen Punktzahl gibt der Kursleiter eine Gesamtpunktzahl ein. Bei der kriterienbasierten Bewertung berechnet das System die Punktzahl aus den Punkten der ausgewählten Optionen.
 
 ## Was passiert, wenn ein Kursleiter die Übermittlung rückgängig macht?
 
@@ -142,9 +144,6 @@ Wenn die Übermittlung aufgehoben wird, kann ein Kursleiter eine Einreichung zur
 Das Aufheben der Einreichung umfasst Folgendes:
 
 1. **Der Kursleiter hebt die Einreichung auf** und gibt Anmerkungen ein. Das Modul kehrt zum Status &quot;Ausstehende Einreichung&quot; zurück und das Team entsperrt sich. Team-Mitglieder erhalten eine Benachrichtigung und eine E-Mail. Frühere Eingaben oder Kommentare werden nicht angezeigt.
-
-1. **Der Kursleiter bearbeitet das Team bei Bedarf.** Beispielsweise entfernt der Kursleiter ein Mitglied, das gegangen ist.
-
-1. **Ein Teammitglied lädt eine neue Datei hoch.** Es wird nichts automatisch erneut gesendet. Die neue Datei ersetzt die vorherige.
-
-1. **Ein Kursleiter wertet die neue Einreichung aus.** Die neue Testversion ersetzt die frühere und Adobe Learning Manager behält die frühere Testversion nicht bei.
+2. **Der Kursleiter bearbeitet das Team bei Bedarf.** Beispielsweise entfernt der Kursleiter ein Mitglied, das gegangen ist.
+3. **Ein Teammitglied lädt eine neue Datei hoch.** Es wird nichts automatisch erneut gesendet. Die neue Datei ersetzt die vorherige.
+4. **Ein Kursleiter wertet die neue Einreichung aus.** Die neue Testversion ersetzt die frühere und Adobe Learning Manager behält die frühere Testversion nicht bei.

@@ -6,9 +6,9 @@ exl-id: b8955b04-4655-413a-b570-a05b1f76285c
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: c061ccbefe8d40154220587796062d335e35de77
+source-git-commit: 374e4c4191fad77cf58e9261bc15b050cd5c074b
 workflow-type: tm+mt
-source-wordcount: '1904'
+source-wordcount: '1960'
 ht-degree: 0%
 ---
 
@@ -29,9 +29,10 @@ Dies hängt vom ausgewählten Personentyp ab. **Systempersonas** unterstützen e
 
 4. **Wie schreibe ich eine gute Eingabeaufforderung für den KI-Co-create-Assistenten?**
 Geben Sie eine kurze Beschreibung ein, in der das Szenario beschrieben wird, z. B. `Handling price objections in enterprise sales` oder `Pitching our new product to a buying committee`. Der KI-Assistent stellt dann Anschlussfragen, um Sie beim Aufbau der Themen &quot;Übersicht&quot;, &quot;KI-Persona&quot; und &quot;Evaluierung&quot; zu unterstützen. Gebt so viel Kontext wie möglich über die Situation, die Rolle und Sorgen der Person und wie ihr den Erfolg messen möchtet vor - mehr Details in eurer ursprünglichen Beschreibung bedeutet weniger Hin und Her im Chat. Eine Vorlage mit umfassenderen Eingabeaufforderungen finden Sie unter [Materials für ein Virtual Coach-Rollenspiel sammeln](/help/migrated/authors/feature-summary/virtual-coach/gather-materials-for-virtual-coach-role-play.md).
-
 5. **Kann ich ein Rollenspiel nach der Veröffentlichung bearbeiten?**
 Ja. Änderungen an persönlichen Einstellungen, Themen und anderen Konfigurationen werden sofort für alle unveröffentlichten Rollenspiele wirksam. Wenn ein Rollenspiel bereits veröffentlicht und den Teilnehmern zugewiesen wurde, veröffentlichen Sie es erneut, nachdem Sie Änderungen vorgenommen haben, damit die Teilnehmer die neueste Version sehen.
+
+   **Ausnahme:** Vier Einstellungen sind nach der Veröffentlichung gesperrt und können nicht bearbeitet werden: die Mindestpunktzahl für das Bestehen, die Themengewichte, das Verhältnis zwischen Wissen und Stil und die Umschalttaste &quot;Teilnehmern das Hochladen einer eigenen Präsentation ermöglichen&quot;. Wenn Sie sie sperren, bleiben Punktzahl, Abschlussdaten und Berichte konsistent, sodass jeder Teilnehmer anhand desselben Standards gemessen wird. Weitere Informationen finden Sie unter [Einstellungen gesperrt nach der Veröffentlichung von &#x200B;](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing).
 
 Allgemeine Fragen zu Produkten, Lizenzen und Administratoren finden Sie in den [Häufig gestellte Fragen zu Adobe Learning Manager Virtual Coach](/help/migrated/authors/feature-summary/virtual-coach/virtual-coach-faq.md).
 
