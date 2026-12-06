@@ -164,7 +164,7 @@ Kopieren Sie keine Browser-Cookies, Browser-Sitzungsinformationen oder andere vo
 
 ### Abrufen eines Teilnehmerzugriffstokens {#obtain-token}
 
-Der A2A-Endpunkt verwendet den standardmäßigen Adobe Learning Manager OAuth 2.0-Autorisierungscodefluss. Alle OAuth-URLs verwenden dieselbe `<your-alm-domain>` wie die Agentenkarte. Ausführliche Informationen finden Sie im [Entwicklerhandbuch](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual).
+Der A2A-Endpunkt verwendet den standardmäßigen Adobe Learning Manager OAuth 2.0-Autorisierungscodefluss. Alle OAuth-URLs verwenden dieselbe `<your-alm-domain>` wie die Agentenkarte. Ausführliche Informationen finden Sie im [Entwicklerhandbuch](https://experienceleague.adobe.com/de/docs/learning-manager/using/integration/developer-manual).
 
 1. **Registrieren einer Anwendung.** Ein Integrations-Admin erstellt eine Anwendung in Adobe Learning Manager (*Integrations-Admin →-Anwendungen → Register*) mit Ihrer Umleitungs-URL und den Bereichen `learner:read` und `learner:write`. `learner:write` ist für Aktionen erforderlich, die die Daten des Teilnehmers ändern, z. B. für das Speichern eines personalisierten Lernpfads. Notieren Sie die `client_id` und `client_secret`.
 2. **Teilnehmer senden, um sich anzumelden.**
