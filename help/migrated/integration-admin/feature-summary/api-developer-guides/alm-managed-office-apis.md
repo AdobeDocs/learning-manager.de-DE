@@ -104,7 +104,7 @@ Ein Teilnehmer-Token kann diese Pfade nicht verwenden, indem es die eigene ID de
 | Administrator und Eigentümer der Integration | Legen Sie fest, welche Benutzeroberfläche, welcher CSV-Import oder welche Verbindung über Speicherwerte und Benutzerdaten verfügt. | Ein späterer Import kann sich auf die Daten auswirken, die die Anwendung liest. Änderungen mit diesem Eigentümer koordinieren. |
 | Autor | Keine Konfigurations- oder Berechtigungsüberschreibungen für verwaltete Office | Inhalts-Authoring-Berechtigungen autorisieren diese Vorgänge nicht. |
 
-Die dokumentierten Schritte zur Benutzeroberfläche finden Sie unter [Aktive Felder](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/user-management/active-fields) und [Benutzer in Adobe Learning Manager hinzufügen](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/user-management/add-users-user-groups).
+Die dokumentierten Schritte zur Benutzeroberfläche finden Sie unter [Aktive Felder](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/user-management/active-fields) und [Benutzer in Adobe Learning Manager hinzufügen](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/user-management/add-users-user-groups).
 
 ### Planen des Speicherfelds vor der Aktivierung der Verwaltung
 
@@ -1247,13 +1247,13 @@ Handle-Konfiguration 204, Zuweisung 201 und Entfernung 204, mit leeren Körpern.
 
 ## Weitere Informationsquellen
 
-- [Adobe Learning Manager Developer Manual](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual)
+- [Adobe Learning Manager Developer Manual](https://experienceleague.adobe.com/de/docs/learning-manager/using/integration/developer-manual)
 - [Verwaltete Office-APIs in der US-Referenz](https://learningmanager.adobe.com/docs/primeapi/v2/#!/managed_office)
 - [US Swagger API-Referenz](https://learningmanager.adobe.com/docs/primeapi/v2/)
 - [EU Swagger API-Referenz](https://learningmanagereu.adobe.com/docs/primeapi/v2/)
 - [API-Referenz APAC Swagger](https://learningmanagerapac.adobe.com/docs/primeapi/v2/)
 - [API-Referenz für France Swagger](https://learningmanagerfr.adobe.com/docs/primeapi/v2/)
-- [Aktive Felder konfigurieren](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/user-management/active-fields)
-- [Benutzer hinzufügen und Benutzerrollen verwalten](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/user-management/add-users-user-groups)
+- [Aktive Felder konfigurieren](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/user-management/active-fields)
+- [Benutzer hinzufügen und Benutzerrollen verwalten](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/user-management/add-users-user-groups)
 
 Verwenden Sie die API-Referenz für Ihre Kontoregion, testen Sie Änderungen mit genehmigten Testdaten und bestätigen Sie die resultierenden Büros und Rollen, bevor Sie den Workflow auf Produktionsbenutzer anwenden.

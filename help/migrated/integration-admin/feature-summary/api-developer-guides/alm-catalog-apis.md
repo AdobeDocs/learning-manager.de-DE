@@ -1699,11 +1699,11 @@ Anzahl Sie lesen Ermittlungs-/Abfragedaten. Verwenden Sie die entsprechende Admi
 
 Erweitern Sie Ihre Integration mit diesen Adobe Learning Manager-Ressourcen weiter:
 
-- [Entwicklerhandbuch: Authentifizierung, API-Modelle, Parameter und Beispiele](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual).
+- [Entwicklerhandbuch: Authentifizierung, API-Modelle, Parameter und Beispiele](https://experienceleague.adobe.com/de/docs/learning-manager/using/integration/developer-manual).
 - [Swagger-API-Referenz nach Region](#test-in-the-swagger-api-reference). Wählen Sie die Rolle aus, die Ihrer Anwendung entspricht.
-- [Benutzer hinzufügen und verwalten](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/user-management/add-users-user-groups).
-- [Kataloge einrichten und freigeben](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/catalogs).
-- [Kurse erstellen und Instanzen konfigurieren](https://experienceleague.adobe.com/en/docs/learning-manager/using/authors/courses).
-- [Gamification einrichten](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/gamification).
+- [Benutzer hinzufügen und verwalten](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/user-management/add-users-user-groups).
+- [Kataloge einrichten und freigeben](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/catalogs).
+- [Kurse erstellen und Instanzen konfigurieren](https://experienceleague.adobe.com/de/docs/learning-manager/using/authors/courses).
+- [Gamification einrichten](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/gamification).
 
 Wenden Sie sich für einen dauerhaften Fehler an den Adobe Learning Manager-Support mit dem Endpunkt, den betroffenen Konto-/Datensatz-IDs, dem Antwortstatus und den geschwärzten Fehlerdetails. Fügen Sie niemals Zugriffstoken oder Clientgeheimnisse hinzu.

@@ -165,7 +165,7 @@ Verwenden Sie für einen einfachen Test mit zugeordneten Modulen die Nutzlast [A
 
 Die optionalen `result.response`, beschreibenden Metadaten und benutzerdefinierten Erweiterungen bleiben in abgerufenen Anweisungen nützlich, auch wenn sie nicht als dedizierte Transkriptspalten gerendert werden. Versprechen Sie nicht, dass jeder benutzerdefinierte Schlüssel zu einer separaten ALM-Benutzeroberfläche oder Berichtsspalte wird.
 
-Weitere Informationen zum Arbeitsablauf für die Produkteinrichtung und den Bericht finden Sie unter [xAPI in Learning Manager](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/xapi).
+Weitere Informationen zum Arbeitsablauf für die Produkteinrichtung und den Bericht finden Sie unter [xAPI in Learning Manager](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/xapi).
 
 ## Authentifizierung, Regionen und Anforderungsheader
 
@@ -2579,9 +2579,9 @@ Anzahl Wird stateId ausgelassen oder geleert, wird das Löschen der Auflistung f
 
 ## Weitere Informationsquellen
 
-- [ALM xAPI-Setup und Berichte](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/xapi).
+- [ALM xAPI-Setup und Berichte](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/xapi).
 - [Status- und Aktivitätsprofilkonzepte](https://xapi.com/blog/deep-dive-state-activity/), mit ALM-spezifischen Status-UUID-/Aktualisierungsregeln, die in diesem Leitfaden erläutert werden.
-- [ALM-Entwicklerhandbuch](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual) für die Anwendungsregistrierung und die separate v2-API-Familie.
+- [ALM-Entwicklerhandbuch](https://experienceleague.adobe.com/de/docs/learning-manager/using/integration/developer-manual) für die Anwendungsregistrierung und die separate v2-API-Familie.
 - [xAPI.com](https://xapi.com/) und [Übersicht über Entwickler](https://xapi.com/developer-overview/).
 - [Anweisungen 101](https://xapi.com/statements-101/).
 - [Aktivitätsdefinitionen](https://xapi.com/deep-dive-activity/).

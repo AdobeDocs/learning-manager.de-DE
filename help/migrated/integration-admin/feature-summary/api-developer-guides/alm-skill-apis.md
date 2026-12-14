@@ -1411,11 +1411,11 @@ Die API meldet fehlende Datensätze als HTTP 400 mit `code` `OBJECT_DOESNT_EXIST
 
 Erweitern Sie Ihre Integration mit diesen Adobe Learning Manager-Ressourcen weiter:
 
-- [Entwicklerhandbuch: Authentifizierung, API-Modelle, Parameter und Beispiele](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual).
+- [Entwicklerhandbuch: Authentifizierung, API-Modelle, Parameter und Beispiele](https://experienceleague.adobe.com/de/docs/learning-manager/using/integration/developer-manual).
 - [Swagger-API-Referenz nach Region](#test-in-the-swagger-api-reference). Wählen Sie die Rolle aus, die Ihrer Anwendung entspricht.
-- [Kenntnisse und Stufen erstellen und ändern](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/skills-levels).
-- [Kenntnisse und Stufen für Teilnehmer](https://experienceleague.adobe.com/en/docs/learning-manager/using/learner/skills-levels).
-- [Kenntnisse aus externen Quellen importieren](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/import-skills-external-sources).
-- [Kenntnisse können nach Abschluss eines Kurses nicht erreicht werden](https://experienceleague.adobe.com/en/docs/learning-manager/using/knowledge-base/skill-not-achieved).
+- [Kenntnisse und Stufen erstellen und ändern](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/skills-levels).
+- [Kenntnisse und Stufen für Teilnehmer](https://experienceleague.adobe.com/de/docs/learning-manager/using/learner/skills-levels).
+- [Kenntnisse aus externen Quellen importieren](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/import-skills-external-sources).
+- [Kenntnisse können nach Abschluss eines Kurses nicht erreicht werden](https://experienceleague.adobe.com/de/docs/learning-manager/using/knowledge-base/skill-not-achieved).
 
 Bei einem dauerhaften Fehler wenden Sie sich an den Adobe Learning Manager-Support mit dem Endpunkt, den betroffenen Konto- und Datensatz-IDs, dem Antwortstatus und den geschwärzten Fehlerdetails. Fügen Sie niemals Zugriffstoken oder Clientgeheimnisse hinzu.

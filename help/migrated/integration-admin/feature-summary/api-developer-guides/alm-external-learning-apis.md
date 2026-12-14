@@ -1433,7 +1433,7 @@ Anzahl Inspect den eigentlichen Titel, die Code-/Fehler-ID und source.info. Eini
 ## &#x200B;17. Weitere Informationsquellen
 
 - [Wählen Sie den API-Verweis für die USA, die EU oder den APAC-Swagger aus](#test-in-the-swagger-api-reference).
-- [Adobe Learning Manager-Entwicklerhandbuch](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual).
-- [Adobe Learning Manager-Benutzerhandbuch](https://experienceleague.adobe.com/en/docs/learning-manager/using/user-guide).
+- [Adobe Learning Manager-Entwicklerhandbuch](https://experienceleague.adobe.com/de/docs/learning-manager/using/integration/developer-manual).
+- [Adobe Learning Manager-Benutzerhandbuch](https://experienceleague.adobe.com/de/docs/learning-manager/using/user-guide).
 
 Verwenden Sie die regionale Referenz für den zugewiesenen Host des Kontos. Wählen Sie Rolle ändert die API-Ansicht, nicht Anwendungsberechtigungen. Entfernen Sie Token und persönliche Daten aus gemeinsam genutzten Anforderungs-URL-, Curl- und Antwortbeispielen.

@@ -124,7 +124,7 @@ Der **Administrator** besitzt eine Kanalkonfiguration.
 
 1. Wählen Sie in der Administratoroberfläche **Kanaleinstellungen** und aktivieren Sie die Kanalfunktion.
 2. Wählen Sie auf der Registerkarte **Kanäle** die Option **Kanal hinzufügen** aus. Geben Sie den Kanalnamen und die Beschreibung ein, wählen Sie **Webseite** oder **Seite** für Zusammenfluss aus und geben Sie die Quell-URL ein.
-3. Für Confluence Cloud-Inhalte schließen Sie die Einrichtung der Quellauthentifizierung ab, die in [Kanäle erstellen](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/create-channels) beschrieben ist. Vermeiden Sie Details zur Quellauthentifizierung in API-Beispielen und freigegebenen Protokollen.
+3. Für Confluence Cloud-Inhalte schließen Sie die Einrichtung der Quellauthentifizierung ab, die in [Kanäle erstellen](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/create-channels) beschrieben ist. Vermeiden Sie Details zur Quellauthentifizierung in API-Beispielen und freigegebenen Protokollen.
 4. Legen Sie **Für Teilnehmer sichtbar** für den beabsichtigten Kanal fest. **Automatisch synchronisieren** separat konfigurieren; Teilnehmersichtbarkeit und automatische Synchronisierung sind unterschiedliche Einstellungen.
 5. Verwenden Sie **Jetzt testen**, um zu bestätigen, dass die konfigurierte Quelle Videos liefert, und erstellen oder speichern Sie dann den Kanal.
 6. Konfigurieren Sie ggf. die Kanaldesignfarbe, die Durchforstungsfrequenz und die Durchforstungseinstellungen unter **Erweiterte Tiefen anzeigen**. Die Benutzeroberfläche unterstützt eine maximale Crawl-Tiefe von 2; Dies ist eine Einstellung für die Quellcrawling-Funktion, keine API-Include-Tiefe.
@@ -1659,9 +1659,9 @@ Diese Antworten liefern keinen summaryLabel-Wert. Erstellen Sie die Anzeige anha
 
 ## Weitere Informationsquellen
 
-- [Adobe Learning Manager Developer Manual](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual)
-- [Kanäle als Administrator erstellen](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/create-channels)
-- [Kanäle als Teilnehmer entdecken und mit ihnen interagieren](https://experienceleague.adobe.com/en/docs/learning-manager/using/learner/discover-and-engage-with-channels)
+- [Adobe Learning Manager Developer Manual](https://experienceleague.adobe.com/de/docs/learning-manager/using/integration/developer-manual)
+- [Kanäle als Administrator erstellen](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/create-channels)
+- [Kanäle als Teilnehmer entdecken und mit ihnen interagieren](https://experienceleague.adobe.com/de/docs/learning-manager/using/learner/discover-and-engage-with-channels)
 - [US Swagger API-Referenz](https://learningmanager.adobe.com/docs/primeapi/v2/)
 - [EU Swagger API-Referenz](https://learningmanagereu.adobe.com/docs/primeapi/v2/)
 - [API-Referenz APAC Swagger](https://learningmanagerapac.adobe.com/docs/primeapi/v2/)

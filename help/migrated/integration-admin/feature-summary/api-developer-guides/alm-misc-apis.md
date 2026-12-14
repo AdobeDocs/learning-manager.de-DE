@@ -1453,5 +1453,5 @@ Die API-Referenz beschreibt die Entscheidungsregel nicht. Bestätigen Sie die Re
 - Swagger API-Referenz, EU: [learningmanagereu.adobe.com](https://learningmanagereu.adobe.com/docs/primeapi/v2/)
 - Swagger-API-Referenz, APAC: [learningmanagerapac.adobe.com](https://learningmanagerapac.adobe.com/docs/primeapi/v2/)
 - Swagger API-Referenz, Frankreich: [LearningManagerFr.adobe.com](https://learningmanagerfr.adobe.com/docs/primeapi/v2/)
-- [Entwicklerhandbuch für Learning Manager](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual)
+- [Entwicklerhandbuch für Learning Manager](https://experienceleague.adobe.com/de/docs/learning-manager/using/integration/developer-manual)
 - Verwandte Handbücher: ALM-Abzeichen-APIs - Entwicklerhandbuch, ALM-Katalog-APIs - Entwicklerhandbuch und ALM-Benutzer-APIs - Entwicklerhandbuch.

@@ -1404,9 +1404,9 @@ Anzahl Eine numerische Profil-ID ohne entsprechende Mitgliedschaft kann eine lee
 
 ## Weitere Informationsquellen
 
-- [Adobe Learning Manager Developer Manual](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual)
-- [Benutzer hinzufügen und verwalten, einschließlich externer Registrierungsprofile](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/user-management/add-users-user-groups)
-- [Beheben von Konflikten bei der Registrierung für externe Benutzer](https://experienceleague.adobe.com/en/docs/learning-manager/using/knowledge-base/register-issue-external-user)
+- [Adobe Learning Manager Developer Manual](https://experienceleague.adobe.com/de/docs/learning-manager/using/integration/developer-manual)
+- [Benutzer hinzufügen und verwalten, einschließlich externer Registrierungsprofile](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/user-management/add-users-user-groups)
+- [Beheben von Konflikten bei der Registrierung für externe Benutzer](https://experienceleague.adobe.com/de/docs/learning-manager/using/knowledge-base/register-issue-external-user)
 - [Wählen Sie Ihre regionale Swagger-API-Referenz aus und testen Sie einen Vorgang.](#test-in-the-swagger-api-reference)
 
 Verwenden Sie die Einstellungen für externe Benutzer des Administrators für Profil- und Mitgliedschaftsaufgaben und die Anwendungseinstellungen des Integrationsadministrators für OAuth-Finanzhilfen und -Token. Verwenden Sie die separate Benutzer-API-Referenz für zusätzliche Benutzerverwaltungsvorgänge. gehen nicht davon aus, dass diese Profilendpunkte ihre Parameter oder Berechtigungen erben.

@@ -4719,17 +4719,17 @@ Anzahl Sie sind erfunden. Entdecken Sie echte Konto-IDs über die aufgelisteten 
 - [EU Swagger API-Referenz](https://learningmanagereu.adobe.com/docs/primeapi/v2/)
 - [API-Referenz APAC Swagger](https://learningmanagerapac.adobe.com/docs/primeapi/v2/)
 - [API-Referenz für France Swagger](https://learningmanagerfr.adobe.com/docs/primeapi/v2/)
-- [Handbuch für Anwendungsentwickler](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual)
+- [Handbuch für Anwendungsentwickler](https://experienceleague.adobe.com/de/docs/learning-manager/using/integration/developer-manual)
 
 Verwenden Sie den zugewiesenen regionalen Host des Kontos für Autorisierungs- und API-Anfragen. Wählen Sie die erforderliche Rolle in der Referenz aus und überprüfen Sie Vorgang, Modell und zulässige Werte, bevor Sie einen neuen Arbeitsablauf hinzufügen.
 
 ### Produkteinrichtung und Teilnehmererlebnis
 
-- [Kurse erstellen, ändern und veröffentlichen](https://experienceleague.adobe.com/en/docs/learning-manager/using/authors/courses)
-- [Kursinstanzen erstellen, Teilnehmer registrieren und Feedback konfigurieren](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/courses)
-- [Erstellen und Verwalten von Zertifizierungen](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/certifications)
-- [Verwalten von Katalogen und Freigeben](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/catalogs)
-- [Teilnehmerkurse, Wechseln zwischen Instanzen und Bewertungen](https://experienceleague.adobe.com/en/docs/learning-manager/using/learner/courses)
-- [Wiederverwendbare L1-Feedbackformulare konfigurieren](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/l1-feedback-form)
+- [Kurse erstellen, ändern und veröffentlichen](https://experienceleague.adobe.com/de/docs/learning-manager/using/authors/courses)
+- [Kursinstanzen erstellen, Teilnehmer registrieren und Feedback konfigurieren](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/courses)
+- [Erstellen und Verwalten von Zertifizierungen](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/certifications)
+- [Verwalten von Katalogen und Freigeben](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/catalogs)
+- [Teilnehmerkurse, Wechseln zwischen Instanzen und Bewertungen](https://experienceleague.adobe.com/de/docs/learning-manager/using/learner/courses)
+- [Wiederverwendbare L1-Feedbackformulare konfigurieren](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/l1-feedback-form)
 
 Diese Produktseiten beschreiben die Einrichtung der Benutzeroberfläche und die unterstützten Erlebnisse. Methoden, Gewährungen, schreibbare Felder oder Anforderungsparameter werden einem API-Vorgang nicht hinzugefügt. Verwenden Sie die endpunkt- und rollenspezifischen Anfrageregeln dieses Handbuchs, wenn Sie diese Erlebnisse mit Ihrer Anwendung verbinden.

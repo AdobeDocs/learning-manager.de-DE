@@ -6568,7 +6568,7 @@ Der Integrationsadministrator verwaltet die Anwendungserteilung und -autorisieru
 
 ## Weitere Informationsquellen
 
-- [Entwicklerhandbuch](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual)
-- [Einstellungen und Moderation für Soziales Lernen in Admin](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/social-learning-configurations-as-an-admin)
-- [Lernerlebnis mit Social Learning](https://experienceleague.adobe.com/en/docs/learning-manager/using/learner/social-learning-web-user)
+- [Entwicklerhandbuch](https://experienceleague.adobe.com/de/docs/learning-manager/using/integration/developer-manual)
+- [Einstellungen und Moderation für Soziales Lernen in Admin](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/social-learning-configurations-as-an-admin)
+- [Lernerlebnis mit Social Learning](https://experienceleague.adobe.com/de/docs/learning-manager/using/learner/social-learning-web-user)
 - [API-Referenz für die Kontoregion auswählen](#api-reference)

@@ -127,7 +127,7 @@ Jeder Vorgang veröffentlicht eine unterstützte Rate von **15 Anforderungen pro
 
 ### Konfigurieren des Empfehlungserlebnisses
 
-Folgen Sie [Recommendations in Adobe Learning Manager](https://experienceleague.adobe.com/en/docs/learning-manager/using/introduction/recommendations-adobe-learning-manager) für den Workflow zur Kontoeinrichtung.
+Folgen Sie [Recommendations in Adobe Learning Manager](https://experienceleague.adobe.com/de/docs/learning-manager/using/introduction/recommendations-adobe-learning-manager) für den Workflow zur Kontoeinrichtung.
 
 1. **Administrator:** Öffnen Sie Recommendations in der Admin-App. Verwenden Sie gegebenenfalls den Arbeitsablauf &quot;Upgrade&quot; und &quot;Fortfahren&quot; und konfigurieren Sie dann die Produkt-, Rollen- und Ebenenkriterien, die für das Konto erforderlich sind.
 2. **Administrator:** Fügen Sie die gewünschten Kriterienwerte hinzu und überprüfen Sie deren aktiven Status. Das dokumentierte Produkt-Setup beginnt mit mindestens zwei Produkten. Dies unterscheidet sich von der Anforderung an die POST von Teilnehmern für mindestens eine Auswahl pro aktivierte Familie. Sie folgen dem Arbeitsablauf für die Einrichtung von Rollenkriterien für die Rollenwerte des Kontos.
@@ -2012,9 +2012,9 @@ Verarbeiten Sie den erfolgreichen Status, der für den Vorgang in diesem Handbuc
 
 | Ressource | Inhalt |
 | --- | --- |
-| [Adobe Learning Manager-Entwicklerhandbuch](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual) | Anwendungsregistrierung, OAuth-Berechtigungen, API-Konventionen und allgemeine Entwickler-Workflows |
-| [Recommendations in Adobe Learning Manager](https://experienceleague.adobe.com/en/docs/learning-manager/using/introduction/recommendations-adobe-learning-manager) | Einrichtung des Administrators, Datenvorbereitung, &quot;Go Live&quot;, Autorenzuordnungen und Workflows mit Teilnehmerempfehlungen |
-| [Überblick über AI-basierte Empfehlungen](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/ai-based-recommendations) | Hintergrundinformationen zur Erfahrung mit AI-Empfehlungen; Verwenden Sie die entsprechende Kontokonfiguration für die kriterienbasierten Workflows in diesem Handbuch. |
+| [Adobe Learning Manager-Entwicklerhandbuch](https://experienceleague.adobe.com/de/docs/learning-manager/using/integration/developer-manual) | Anwendungsregistrierung, OAuth-Berechtigungen, API-Konventionen und allgemeine Entwickler-Workflows |
+| [Recommendations in Adobe Learning Manager](https://experienceleague.adobe.com/de/docs/learning-manager/using/introduction/recommendations-adobe-learning-manager) | Einrichtung des Administrators, Datenvorbereitung, &quot;Go Live&quot;, Autorenzuordnungen und Workflows mit Teilnehmerempfehlungen |
+| [Überblick über AI-basierte Empfehlungen](https://experienceleague.adobe.com/de/docs/learning-manager/using/admin/ai-based-recommendations) | Hintergrundinformationen zur Erfahrung mit AI-Empfehlungen; Verwenden Sie die entsprechende Kontokonfiguration für die kriterienbasierten Workflows in diesem Handbuch. |
 | [US Swagger API-Referenz](https://learningmanager.adobe.com/docs/primeapi/v2/) | Wählen Sie Teilnehmer für diese acht Vorgänge aus. den Host in den USA nur für ein Konto verwenden, das dieser Region zugewiesen ist |
 | [API-Verweis für EU-Swagger](https://learningmanagereu.adobe.com/docs/primeapi/v2/) | Regionale Rollenauswahl und Endpunktreferenz für ein EU-Konto |
 | [API-Verweis für APAC-Swagger](https://learningmanagerapac.adobe.com/docs/primeapi/v2/) | Regionale Rollenauswahl und Endpunktreferenz für ein APAC-Konto |
