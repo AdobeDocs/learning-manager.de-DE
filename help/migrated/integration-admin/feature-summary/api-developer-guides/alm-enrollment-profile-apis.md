@@ -786,7 +786,7 @@ Die Manager-Verknüpfung in diesem Beispiel setzt voraus, dass der entsprechende
 }
 ```
 
-Lesen Sie jeden `data[].id` als ALM-Benutzer-ID. `relationships.manager.data` ist nur eine Verknüpfung, nicht der vollständige Datensatz des Managers. Verwenden Sie zum Abrufen zugehöriger Informationen eine autorisierte Benutzer-API-Suche, wie im Abschnitt [Zugehörige Ressourcen und Exemplarische Vorgehensweise: ](#related-resources-and-include-walkthrough) gezeigt. Durch das Hinzufügen von `include=manager` zu diesem Endpunkt des Profilmitglieds wird dieser Endpunkt nicht erweitert.
+Lesen Sie jeden `data[].id` als ALM-Benutzer-ID. `relationships.manager.data` ist nur eine Verknüpfung, nicht der vollständige Datensatz des Managers. Verwenden Sie zum Abrufen zugehöriger Informationen eine autorisierte Benutzer-API-Suche, wie im Abschnitt [Zugehörige Ressourcen und Exemplarische Vorgehensweise: &#x200B;](#related-resources-and-include-walkthrough) gezeigt. Durch das Hinzufügen von `include=manager` zu diesem Endpunkt des Profilmitglieds wird dieser Endpunkt nicht erweitert.
 
 ### Seitenumbruch, Fehler und Einschränkungen
 

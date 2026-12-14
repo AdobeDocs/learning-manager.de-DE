@@ -1041,7 +1041,7 @@ Für eine einzelne aktivierte Familie ohne Ebenen lassen Sie das Ebenen-Element 
 | 400 | Ungültige ausgewählte IDs | [Ungültige ausgewählte Produkt- oder Rollen-ID](#invalid-selected-product-or-role-ids) |
 | 400 | Mehrere oder ungültige Pegelwerte | [Mehrere Ebenen](#multiple-levels-for-one-choice) und [ungültiger Ebenenwert](#invalid-level-value) |
 | 400 | Widersprüchliche Einträge für eine ID | [Konflikte bei doppelten Auswahlmöglichkeiten](#conflicting-duplicate-choices) |
-| 400 | Ungültiger Body Wrapper, Typen oder JSON. | [Fehlendes Datenobjekt ](#missing-data-object), [Attributtyp ](#incorrect-attribute-type) und [JSON-Text](#invalid-json-body) |
+| 400 | Ungültiger Body Wrapper, Typen oder JSON. | [Fehlendes Datenobjekt &#x200B;](#missing-data-object), [Attributtyp &#x200B;](#incorrect-attribute-type) und [JSON-Text](#invalid-json-body) |
 
 Informationen zu Inhaltstyp- und Ressourcentypfehlern finden Sie unter [Nicht unterstützte Medientypen](#unsupported-media-types) und [Nicht erkannter Präferenzressourcentyp](#unrecognized-preference-resource-type).
 
@@ -1353,7 +1353,7 @@ In dieser Achtvorgangsfamilie gibt es keine Operation zur GET der Ignorierungsli
 | HTTP-Ergebnis | Bedingung | Fehlerbehebung |
 | --- | --- | --- |
 | 401 | Falsche Anmeldeinformationen oder effektive Rolle | [Anmeldeinformationen und effektive Rolle](#credentials-and-effective-role) |
-| 400 | Fehlerhafte Lernobjekt-ID | [Ungültiges Lernobjekt-ID-Format ](#invalid-learning-object-id-format) |
+| 400 | Fehlerhafte Lernobjekt-ID | [Ungültiges Lernobjekt-ID-Format &#x200B;](#invalid-learning-object-id-format) |
 | 400 | Nicht unterstützter Typ, einschließlich jobAid | [Nicht unterstützter Lernobjekttyp](#unsupported-learning-object-type) |
 | 400 | Die Empfehlungserfahrung ist nicht live | [Empfehlungsfunktion nicht live](#recommendation-feature-not-live) |
 
@@ -1411,7 +1411,7 @@ Es gibt keine zurückgegebene Ignorierlistenressource zum Analysieren. GET /user
 | HTTP-Ergebnis | Bedingung | Fehlerbehebung |
 | --- | --- | --- |
 | 401 | Falsche Anmeldeinformationen oder effektive Rolle | [Anmeldeinformationen und effektive Rolle](#credentials-and-effective-role) |
-| 400 | Fehlerhafte Lernobjekt-ID | [Ungültiges Lernobjekt-ID-Format ](#invalid-learning-object-id-format) |
+| 400 | Fehlerhafte Lernobjekt-ID | [Ungültiges Lernobjekt-ID-Format &#x200B;](#invalid-learning-object-id-format) |
 | 400 | Nicht unterstützter Typ, einschließlich jobAid | [Nicht unterstützter Lernobjekttyp](#unsupported-learning-object-type) |
 | 400 | Die Empfehlungserfahrung ist nicht live | [Empfehlungsfunktion nicht live](#recommendation-feature-not-live) |
 

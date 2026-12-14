@@ -246,7 +246,7 @@ Senden Sie `X-Experience-API-Version` bei jeder geschützten Anforderung. Die An
 | Kontextaktivitäts-IDs und benutzerdefinierte Erweiterungsschlüssel | Ihr Vokabular des genehmigten Aktivitätsanbieters, der vorhandene Kontext in einer abgerufenen Anweisung oder ein Namespace, den Ihre Organisation steuert. | Kein Endpunkt in diesen Sätzen gibt benutzerdefinierte Vokabular-IRIs aus. Ein Erweiterungsschlüssel ist eine IRI, keine ALM-Objekt-ID. |
 | Anhang `fileUrl`, `length`, `sha2` | Ihr genehmigter Beweisspeicher, die genaue Dateibytelänge und der Hash dieser Bytes. | Hier stellt kein Endpunkt gültige Anhangsmetadaten her. Ersetzen Sie alle Werte gleichzeitig, wenn sich die Datei ändert. |
 
-[In der v2 Discovery-exemplarischen Vorgehensweise ](#discover-the-module-iri-through-v2) wird die genaue Navigation `data`, `attributes`, `relationships` und `included` angezeigt. Diejenigen, die Lesevorgänge unterstützen, benötigen einen eigenen v2-Bereich.
+[In der v2 Discovery-exemplarischen Vorgehensweise &#x200B;](#discover-the-module-iri-through-v2) wird die genaue Navigation `data`, `attributes`, `relationships` und `included` angezeigt. Diejenigen, die Lesevorgänge unterstützen, benötigen einen eigenen v2-Bereich.
 
 ### Abfragewerte und Textkörperfamilien
 
@@ -2262,9 +2262,9 @@ Jede der folgenden Bedingungen verweist auf ein bestelltes Verfahren mit dem ver
 | Bedingung | HTTP/Status oder verfügbare Nachricht | Bestellte Prozedur |
 | --- | --- | --- |
 | Fehlende, abgelaufene oder nicht genehmigte Autorisierung | 401; Ein Gewährungsfehler kann &quot;`Approved scopes doesn't have permission to access this resource`&quot; aussagen. | [15.1 Authentifizierung und Berechtigungen](#authentication-and-permissions). |
-| Falsche xAPI-Version oder fehlende obligatorische Kopfzeile | 400, möglicherweise leerer Körper. | [15.2 Anforderungsformat ](#headers-query-values-and-json). |
-| Unbekannter Abfrageschlüssel, v2-Parameter &quot;page/include/sort&quot; oder inkompatible Filter für einzelne IDs | 400, möglicherweise leerer Körper. | [15.2 Anforderungsformat ](#headers-query-values-and-json). |
-| Fehlerhaftes JSON, falscher Werttyp, ungültiger Erweiterungsschlüssel, Sprachtag, Punktzahl oder Dauer | 400, möglicherweise leerer Körper. | [15.2 Anforderungsformat ](#headers-query-values-and-json). |
+| Falsche xAPI-Version oder fehlende obligatorische Kopfzeile | 400, möglicherweise leerer Körper. | [15.2 Anforderungsformat &#x200B;](#headers-query-values-and-json). |
+| Unbekannter Abfrageschlüssel, v2-Parameter &quot;page/include/sort&quot; oder inkompatible Filter für einzelne IDs | 400, möglicherweise leerer Körper. | [15.2 Anforderungsformat &#x200B;](#headers-query-values-and-json). |
+| Fehlerhaftes JSON, falscher Werttyp, ungültiger Erweiterungsschlüssel, Sprachtag, Punktzahl oder Dauer | 400, möglicherweise leerer Körper. | [15.2 Anforderungsformat &#x200B;](#headers-query-values-and-json). |
 | Unbekannter/nicht qualifizierter Agent oder Teilnehmerakteur stimmt nicht überein | 400; GET /Agents können bei einem Fehler `{}` zurückgeben. | [15.3 Identität/Konfiguration](#identity-course-and-activity-checks). |
 | Aktivität für das Konto nicht gespeichert | 404. | [15.3 Identität/Konfiguration](#identity-course-and-activity-checks). |
 | Anweisungs-UUID fehlt, ungültig oder nicht gefunden | Ungültige Eingabe kann 400 zurückgeben; Ein nicht vorhandener normaler Datensatz kann 404 zurückgeben. | [15.4 IDs und Duplikate](#statement-ids-duplicates-and-voiding). |
@@ -2542,7 +2542,7 @@ Nicht nur, weil ein Schlüssel Fortschritt oder Qualifikation heißt. Ihre benut
 Nicht unbedingt. Kopieren Sie den gespeicherten Modul-IRI, vergleichen Sie ihn mit dem richtigen v2-Ressourcenspeicherort und bewahren Sie ihn exakt auf. Eine Start-URL, eine Kurs-ID und eine zusammengesetzte Ressourcen-ID haben unterschiedliche Zwecke.
 
 **Wo erhalte ich die IDs für Agent, Verb, Anweisung, Profil und Registrierung?**
-Verwenden Sie [die Identifizierung ](#where-each-identifier-comes-from). Die Agentenidentität stammt aus dem registrierten Postfach, die Verbidentität aus dem vereinbarten Vokabular, die Aussagen-IDs aus der Erstellung/dem Abruf und die UUIDs für Profile/Registrierung aus dem entsprechenden Anwendungs-/Datensatz-Workflow. Nicht jede Identifizierung hat einen ALM-Ausgabenendpunkt.
+Verwenden Sie [die Identifizierung &#x200B;](#where-each-identifier-comes-from). Die Agentenidentität stammt aus dem registrierten Postfach, die Verbidentität aus dem vereinbarten Vokabular, die Aussagen-IDs aus der Erstellung/dem Abruf und die UUIDs für Profile/Registrierung aus dem entsprechenden Anwendungs-/Datensatz-Workflow. Nicht jede Identifizierung hat einen ALM-Ausgabenendpunkt.
 
 **Kann ich den Administratorzugriff verwenden, um jede Teilnehmerressource zu lesen oder zu ändern?**
 Nehmen Sie das nicht an! Jeder Vorgang hat seine eigene Grenze, und OAuth-Zuwendungen sind von den Kontorollen getrennt. Agentenprofile, Aktivitätsprofile und -anweisungen haben unterschiedliche Identitätsregeln. Verwenden Sie die Tabelle mit den Rollen pro Vorgang und testen Sie den genauen Arbeitsablauf.

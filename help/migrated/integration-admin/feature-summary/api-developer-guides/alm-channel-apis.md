@@ -541,7 +541,7 @@ Kanal-IDs von `data[].id` lesen. Lesen Sie `boardId` aus dem Kanal oder seinen A
 
 Nur `offset` um `meta.limit` vorrücken; Es gibt keinen nächsten Link oder Cursor. Beispiel: Nach Offset 0 mit Limit 20 wird Offset 20 angefordert. `meta.count` beschreibt die ausgewählte Kanal-ID-Seite und `meta.total` die aktive Kanal-ID-Liste.
 
-Es gibt keinen unterstützten Sortier- oder Filterparameter. Verwenden Sie `isSubscribed`, um eine abonnierte Ansicht aus den zurückgegebenen Kanälen zu erstellen. Die angeforderte Erweiterung zum Einschließen wird für Teilnehmer nicht unterstützt; Der Administratorkontext kann den Vorgang nicht aufrufen. Weitere Informationen zum automatischen Abgleich von eingeschlossenen Ressourcen finden Sie in [der exemplarischen Vorgehensweise für saubere Aufrufe ](#read-related-information-without-include).
+Es gibt keinen unterstützten Sortier- oder Filterparameter. Verwenden Sie `isSubscribed`, um eine abonnierte Ansicht aus den zurückgegebenen Kanälen zu erstellen. Die angeforderte Erweiterung zum Einschließen wird für Teilnehmer nicht unterstützt; Der Administratorkontext kann den Vorgang nicht aufrufen. Weitere Informationen zum automatischen Abgleich von eingeschlossenen Ressourcen finden Sie in [der exemplarischen Vorgehensweise für saubere Aufrufe &#x200B;](#read-related-information-without-include).
 
 ### Fehler und Vorbehalte
 

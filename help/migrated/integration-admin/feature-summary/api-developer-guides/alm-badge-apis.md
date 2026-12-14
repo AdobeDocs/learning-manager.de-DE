@@ -114,7 +114,7 @@ Der Lebenszyklusstatus eines Abzeichens ist **Aktiv**, **Eingestellt** oder **Ge
 
 ### Wie Abzeichen vergeben werden
 
-Abzeichen werden automatisch **** vergeben. Wenn ein Teilnehmer die zugrunde liegende Leistung erfüllt (den Kurs, das Programm oder die Zertifizierung abschließt oder die Qualifikationsstufe erreicht), erstellt ALM einen **Benutzer-Badge**-Datensatz für diesen Teilnehmer. Teilnehmerbenachrichtigungen sind von den Benachrichtigungseinstellungen Ihres Kontos abhängig. In diesem Handbuch wird keine API-Aktion zum manuellen Ausgeben eines Abzeichens beschrieben.
+Abzeichen werden automatisch **&#x200B;**&#x200B;vergeben. Wenn ein Teilnehmer die zugrunde liegende Leistung erfüllt (den Kurs, das Programm oder die Zertifizierung abschließt oder die Qualifikationsstufe erreicht), erstellt ALM einen **Benutzer-Badge**-Datensatz für diesen Teilnehmer. Teilnehmerbenachrichtigungen sind von den Benachrichtigungseinstellungen Ihres Kontos abhängig. In diesem Handbuch wird keine API-Aktion zum manuellen Ausgeben eines Abzeichens beschrieben.
 
 ### Externe Kennzeichen
 
@@ -776,7 +776,7 @@ Kurs/Lernprogramm/Zertifizierung, relevant, wenn die `model`-Abzeichen eines Abz
 
 >[!NOTE]
 >
->loType` can be `jobAid` elsewhere in the ALM API, but this guide covers badges earned through `course`, `learningProgram`, or `certification` only. The per-learning-object badge endpoint (Endpoint 5) rejects `jobAid` IDs.
+>loType` can be `jobAid` elsewhere in the ALM API, but this guide covers badges earned through `course`, `learningProgram`, or `certification` only. The per-learning-object badge endpoint (Endpoint 5) rejects `jobAid&grave; IDs.
 
 ## Endpunkt 1: GET/Abzeichen
 
@@ -1107,7 +1107,7 @@ Wenn Abzeichen X eingestellt wird, nachdem ein Teilnehmer es verdient hat, wird 
 4. **Abzeichenstatus und wer sie sieht.**
 Ein Abzeichen ist `Active`, `Retired` oder `Deleted`. Für **Teilnehmer**-Token geben `GET /badges`, der `ids`-Filter und `GET /badges/{id}` alle nur `Active` und `Retired` Abzeichen zurück. Ein `Deleted`-Abzeichen wird in den erfolgreichen Listen-/Batchergebnissen ausgelassen, während die Suche mit einer einzelnen ID HTTP 400 zurückgibt, wenn die angeforderte Definition nicht verfügbar ist. **Admin**-Token werden nicht gefiltert. Behandeln Sie `Deleted` daher in Admin-Integrationen, und behandeln Sie &quot;nicht `Retired`&quot; nicht als &quot;sicher zu behandeln als aktiv&quot;.
 
-5. **`modelType`hat nur zwei Werte: 1 oder 2`learningObject``skillLevel`**
+5. **`modelType`hat nur zwei Werte: 1 oder 2`learningObject`&#x200B;`skillLevel`**
 Nie `course`, `certification` oder `learningProgram` direkt - alle drei werden zu `learningObject` reduziert. Um zu erfahren, welche, `include=model` und lesen Sie die `loType` des aufgelösten Objekts.
 
 6. **Teilnehmertoken sind für ihre eigenen `userId` fest gesperrt.**
