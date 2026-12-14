@@ -3,7 +3,7 @@ description: Erfahren Sie, wie Autoren einen Lernpfad in der Autoren-App erstell
 jcr-language: en_us
 title: LP-Authoring-Benutzeroberfläche
 exl-id: 5b957eb9-c1ed-4d9a-adee-a886f96977dc
-source-git-commit: 50de25139d7095c930f785bcb8fb6ac2c0b68774
+source-git-commit: bd2dd26307914a7e3317c8e8ba859a8a3d40503d
 workflow-type: tm+mt
 source-wordcount: '581'
 ht-degree: 0%
@@ -38,7 +38,7 @@ Ein Autor kann einen Lernpfad erstellen, den Teilnehmer nutzen können. So erste
 
    >[!NOTE]
    >
-   > Sie können jederzeit vor dem Speichern eine neue Sprache hinzufügen, indem Sie die Registerkarte **Neue Sprache hinzufügen**, eine Sprache aus der Liste und anschließend **Speichern** auswählen. Die Standardsprache ist Englisch.
+   >Sie können jederzeit vor dem Speichern eine neue Sprache hinzufügen, indem Sie die Registerkarte **Neue Sprache hinzufügen**, eine Sprache aus der Liste und anschließend **Speichern** auswählen. Die Standardsprache ist Englisch.
 
    ![](assets/lp_auth2.png)
 

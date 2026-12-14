@@ -7,9 +7,9 @@ exl-id: ae9251b6-5326-42c2-881e-2ab3393d9e17
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: 20a0924f2fb9abe907806aae75fc4da118c33c84
+source-git-commit: 3c6d3dec8801036d695bd80f9d862fbc79213b65
 workflow-type: tm+mt
-source-wordcount: '40487'
+source-wordcount: '40498'
 ht-degree: 55%
 ---
 # Versionshinweise zu Adobe Learning Manager
@@ -161,9 +161,9 @@ Die Verbindung für den Zugriff auf Schulungsdaten (TDA), die früher für Integ
 
 **Lokalisierte Live-Hub-Schnittstelle und Aufzeichnungsplayer**: Der Live-Hub zeigt die Benutzeroberfläche jetzt in der für Adobe Learning Manager ausgewählten Sprache an und unterstützt dieselben 18 Sprachen. Der Aufnahme-Player wird basierend auf der Kurssprache lokalisiert.
 
-**Abzeicheninformationen für Kurse und Lernpfade:** Wenn Autoren einen Kurs oder einen Lernpfad hinzufügen, werden im Fenster vorhandene Kurse und Lernpfade mit Abzeicheninformationen, Veröffentlichungsstatus und Kursformat aufgelistet.
+**Kachelinformationen für Kurse und Lernpfade:** Wenn Autoren einen Kurs oder einen Lernpfad hinzufügen, werden im Fenster vorhandene Kurse und Lernpfade mit Kachelinformationen, Veröffentlichungsstatus und Kursformat wie &quot;Selbststudium&quot;, &quot;Virtuell&quot;, &quot;Klassenzimmer&quot; oder &quot;Gemischt&quot; aufgeführt.
 
-[Weitere Informationen](/help/migrated/authors/feature-summary/create-learning-path.md)
+[Weitere Informationen](/help/migrated/authors/feature-summary/create-learning-path.md) Siehe Schritt 24.
 
 **URL für nicht angemeldete Seiten für Selbstregistrierungsprofile:** Jedes Selbstregistrierungsprofil kann über eine eigene freigegebene, nicht angemeldete Menü-URL verfügen, die in Experience Builder integriert ist. Benutzer, die **Registrieren** über diese URL auswählen, werden dem Profil hinzugefügt, zu dem sie gehört.
 
