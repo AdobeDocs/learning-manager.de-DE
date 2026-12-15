@@ -3,9 +3,9 @@ description: Konfigurieren Sie den Model Context Protocol (MCP)-Server einmal f�
 jcr-language: en_us
 title: Konfigurieren des Adobe Learning Manager MCP-Servers
 exl-id: b5d2c08e-a11e-4f55-9ba5-a652a9575678
-source-git-commit: 7e1fc94ef04248d9fe863ceedd7c9b2b4d9e5e97
+source-git-commit: a4a64151456fda9f995ce148b0c9142ea06b6736
 workflow-type: tm+mt
-source-wordcount: '2173'
+source-wordcount: '2193'
 ht-degree: 1%
 ---
 
@@ -62,6 +62,11 @@ Registrieren Sie die Domäne für jeden KI-Assistenten, den Sie verbinden möcht
 Ein MCP-Server kann mehrere AI-Assistenten bereitstellen, wenn Sie alle Umleitungsdomänen auflisten. Um einem Assistenten den Zugriff zu entziehen, ohne die anderen zu beeinträchtigen, erstellen Sie für jeden Assistenten einen separaten MCP-Server. Alle Server verwenden dieselbe MCP-Server-URL.
 
 Sie benötigen nur die MCP-Server-URL. Claude und ChatGPT erkennen automatisch die Learning Manager OAuth-Endpunkte. Zeigen Sie für die manuelle Einrichtung [OAuth-Endpunkte für den Learning Manager-MCP-Server &#x200B;](#oauth-endpoints-reference) an.
+
+>[!AVAILABILITY]
+>
+>Unterstützte AI-Clients: Der Adobe Learning Manager MCP-Server unterstützt derzeit ChatGPT und Claude. Microsoft 365 Copilot wird nicht unterstützt.
+
 
 ## MCP-Client anschließen
 
@@ -228,7 +233,7 @@ Claude und ChatGPT entdecken diese automatisch. Hier finden Sie eine Liste der C
 | Autorisierungs-URL | [https://\[alm-host\]/oauth/o/authorize](https://[alm-host]/oauth/o/authorize) |
 | Token-URL | [https://\[alm-host\]/oauth/token](https://[alm-host]/oauth/token) |
 | URL aktualisieren | [https://\[alm-host\]/oauth/token/refresh](https://[alm-host]/oauth/token/refresh) |
-| Autorisierungsserver-Basis | &lbrack;https://\[alm-host](https://[alm-host)\] |
+| Autorisierungsserver-Basis | [https://\[alm-host\]](https://[alm-host]) |
 | Ressource | [https://\[alm-host\]/v1/mcp](https://[alm-host]/v1/mcp) |
 | Umfang | Teilnehmer:write |
 
